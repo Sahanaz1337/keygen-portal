@@ -157,29 +157,53 @@ export default function DevelopersPage() {
 }
 
 function Ed25519KeyField({ base64Value }: { base64Value: string }) {
-  const { hex, base64 } = useMemo(() => {
-    const hexValue = atob(base64Value)
-    return { hex: hexValue, base64: base64Value }
+  const hex = useMemo(() => {
+    const isHex = /^[0-9a-f]{64}$/i
+    if (isHex.test(base64Value)) return base64Value.toLowerCase()
+    try {
+      const decoded = atob(base64Value)
+      if (isHex.test(decoded)) return decoded.toLowerCase()
+      const bytes = Array.from(decoded, (byte) =>
+        byte.charCodeAt(0).toString(16).padStart(2, "0"),
+      ).join("")
+      if (bytes.length === 64) return bytes
+      const prefix = "302a300506032b6570032100"
+      if (bytes.startsWith(prefix) && bytes.length === prefix.length + 64) {
+        return bytes.slice(prefix.length)
+      }
+    } catch {
+      return null
+    }
+    return null
   }, [base64Value])
+  const base64 = /^[0-9a-f]{64}$/i.test(base64Value)
+    ? btoa(base64Value)
+    : base64Value
 
   return (
     <div className="space-y-2">
       <TooltipBadge
-        value="Ed25519 128-bit Verify Key"
+        value="Ed25519 验签公钥"
         tooltip={AccountKeyDescriptions.ed25519}
         variant="outline"
-        className="border-none p-0 text-content-loud"
+        className="border-none p-0 text-sm font-semibold text-content-loud"
       />
       <Tabs defaultValue="hex">
         <TabsSwitch
           options={[
             { value: "hex", label: "十六进制" },
-            { value: "base64", label: "Base64 DER" },
+            { value: "base64", label: "Base64" },
           ]}
           borderless
         />
         <TabsContent value="hex">
-          <ClipboardValue value={hex} />
+          {hex ? (
+            <ClipboardValue value={hex} />
+          ) : (
+            <p className="py-2 text-sm text-content-muted">
+              公钥格式无法识别。
+            </p>
+          )}
         </TabsContent>
         <TabsContent value="base64">
           <ClipboardValue value={base64} />
@@ -198,10 +222,10 @@ function EcdsaKeyField({ base64Value }: { base64Value: string }) {
   return (
     <div className="space-y-2">
       <TooltipBadge
-        value="ECDSA P-256 Public Key"
+        value="ECDSA P-256 公钥"
         tooltip={AccountKeyDescriptions.ecdsa}
         variant="outline"
-        className="border-none p-0 text-content-loud"
+        className="border-none p-0 text-sm font-semibold text-content-loud"
       />
       <Tabs defaultValue="base64">
         <TabsSwitch
@@ -231,10 +255,10 @@ function RsaKeyField({ base64Value }: { base64Value: string }) {
   return (
     <div className="space-y-2">
       <TooltipBadge
-        value="RSA 2048-bit Public Key"
+        value="RSA 2048 位公钥"
         tooltip={AccountKeyDescriptions.rsa2048}
         variant="outline"
-        className="border-none p-0 text-content-loud"
+        className="border-none p-0 text-sm font-semibold text-content-loud"
       />
       <Tabs defaultValue="base64">
         <TabsSwitch

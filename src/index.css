@@ -1,25 +1,8 @@
+@import "@fontsource-variable/noto-sans-sc";
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
 
 @custom-variant dark (&:is(.dark *));
-
-@font-face {
-  font-family: "Portal PingFang SC";
-  src: local("PingFang SC Regular"), local("PingFangSC-Regular");
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "Portal PingFang SC";
-  src: local("PingFang SC Medium"), local("PingFangSC-Medium");
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: "Portal PingFang SC";
-  src: local("PingFang SC Semibold"), local("PingFangSC-Semibold");
-  font-weight: 600;
-}
 
 @theme {
   --font-owners-wide: var(--portal-font);
@@ -31,7 +14,7 @@
 :root {
   color-scheme: light;
   --portal-font:
-    "Portal PingFang SC", "PingFang SC", "Microsoft YaHei UI",
+    "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei UI",
     "Noto Sans CJK SC", "Segoe UI", system-ui, sans-serif;
   --radius: 0.875rem;
   --background: #f6f6f6;

@@ -71,11 +71,11 @@ export const AccountKeyDescriptions: Readonly<{
   rsa2048: string
 }> = {
   ed25519:
-    "Your account's Ed25519 verify key, used to verify signed license files, API responses, and webhooks.",
+    "用于验证授权文件、API 响应和 Webhook 的签名。",
   ecdsa:
-    "Your account's ECDSA P-256 public key, used to verify signed license files, API responses, and webhooks.",
+    "用于验证授权文件、API 响应和 Webhook 的签名。",
   rsa2048:
-    "Your account's RSA 2048-bit public key, used to verify signed license files, API responses, and webhooks.",
+    "用于验证授权文件、API 响应和 Webhook 的签名。",
 } as const
 
 export type AccountSettingAttributes = {

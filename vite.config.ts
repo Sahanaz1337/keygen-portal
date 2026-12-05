@@ -2,10 +2,14 @@ import { defineConfig, loadEnv, type PluginOption } from "vite"
 import { TanStackRouterVite } from "@tanstack/router-plugin/vite"
 import tsconfigPaths from "vite-tsconfig-paths"
 import { execSync } from "node:child_process"
+import { readFileSync } from "node:fs"
+import { createRequire } from "node:module"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import svgr from "vite-plugin-svgr"
 import { sentryVitePlugin } from "@sentry/vite-plugin"
+
+const require = createRequire(import.meta.url)
 
 function resolveAppVersion(): string {
   try {
@@ -16,6 +20,21 @@ function resolveAppVersion(): string {
       .trim()
   } catch {
     return String(Date.now())
+  }
+}
+
+function fontLicense(): PluginOption {
+  return {
+    name: "portal-font-license",
+    generateBundle() {
+      this.emitFile({
+        type: "asset",
+        name: "NotoSansSC-OFL.txt",
+        source: readFileSync(
+          require.resolve("@fontsource-variable/noto-sans-sc/LICENSE"),
+        ),
+      })
+    },
   }
 }
 
@@ -54,6 +73,7 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       appVersion(version),
+      fontLicense(),
       TanStackRouterVite({ target: "react", autoCodeSplitting: true }),
       tsconfigPaths(),
       tailwindcss(),

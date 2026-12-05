@@ -96,6 +96,29 @@ export class Client {
     }
   }
 
+  async readPortalOperations(signal: AbortSignal): Promise<unknown> {
+    const { token, environment } = this.credentials({ root: true })
+    if (
+      config.isDemo ||
+      !config.isTokenAuthenticated ||
+      !token ||
+      environment
+    ) {
+      throw new Error("unavailable")
+    }
+    const response = await fetch("/_portal/operations", {
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+      credentials: "omit",
+      cache: "no-store",
+      redirect: "error",
+      signal,
+    })
+    if (response.status === 401) throw new Error("signed-out")
+    if (response.status === 403) throw new Error("forbidden")
+    if (!response.ok) throw new Error("unavailable")
+    return response.json()
+  }
+
   async request<T = unknown>(
     endpoint: string,
     options: RequestInit & {

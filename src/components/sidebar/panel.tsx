@@ -2,6 +2,8 @@ import { useEffect, useState, type CSSProperties } from "react"
 import { Link, useLocation, useMatchRoute } from "@tanstack/react-router"
 
 import { cn } from "@/lib/utils"
+import { UserRole } from "@/types/users"
+import { useGetCurrentUser } from "@/queries/users"
 import { VIEWS, ViewId, type View, type ViewRoute } from "@/lib/views"
 import { Button } from "@/components/ui/button"
 import {
@@ -97,9 +99,11 @@ function useActiveView(): View {
 
 function useVisibleViews(): View[] {
   const { canAll } = usePermissions()
+  const { data: me } = useGetCurrentUser()
   const { code } = useEnvironment()
 
   const isRouteVisible = (route: ViewRoute): boolean => {
+    if (route.adminOnly && me?.attributes.role !== UserRole.Admin) return false
     if (route.ee && keygen.config.isCE) return false
     if (route.globalOnly && code != null) return false
     return route.requires == null || canAll(route.requires)

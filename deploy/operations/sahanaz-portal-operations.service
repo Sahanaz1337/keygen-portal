@@ -1,0 +1,23 @@
+[Unit]
+Description=Serve Keygen-authenticated portal operations data
+After=network.target
+
+[Service]
+DynamicUser=yes
+User=sahanaz-portal-ops-reader
+SupplementaryGroups=sahanaz-portal-operations
+ExecStart=/usr/bin/python3 -B /opt/sahanaz-portal-operations/portal_operations.py serve
+Restart=on-failure
+RestartSec=2s
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

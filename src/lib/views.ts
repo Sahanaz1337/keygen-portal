@@ -4,6 +4,7 @@ import {
   type LucideIcon,
   Key,
   Home,
+  Activity,
   Shield,
   Webhook,
   Package,
@@ -21,6 +22,7 @@ export enum ViewId {
   Webhooks = "webhooks",
   Access = "access",
   Security = "security",
+  Operations = "operations",
   Settings = "settings",
 }
 
@@ -31,6 +33,7 @@ export type ViewRoute = {
   requires?: readonly Permission[]
   ee?: boolean
   globalOnly?: boolean
+  adminOnly?: boolean
 }
 
 export type View = {
@@ -212,6 +215,20 @@ export const VIEWS: View[] = [
         params: { accountId: keygen.config.id },
         requires: ["request-log.read"],
         ee: true,
+      },
+    ]),
+  },
+  {
+    id: ViewId.Operations,
+    label: "Operations",
+    icon: Activity,
+    routes: linkOptions([
+      {
+        to: "/$accountId/app/operations",
+        label: "Operations",
+        params: { accountId: keygen.config.id },
+        globalOnly: true,
+        adminOnly: true,
       },
     ]),
   },
