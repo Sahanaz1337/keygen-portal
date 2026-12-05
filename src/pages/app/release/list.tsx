@@ -12,6 +12,7 @@ import { useListReleases, type ReleaseFilters } from "@/queries/releases"
 import { useResourceNavigate } from "@/hooks/use-resource-navigate"
 
 import * as Releases from "@/components/releases"
+import PublishedRelease from "@/components/releases/published-release"
 import Can from "@/components/can"
 import DataTable from "@/components/data-table"
 import Pagination from "@/components/pagination"
@@ -50,13 +51,18 @@ export default function ReleasesList() {
             disabled={releasesLoading}
             onClick={() => setOpen(true)}
           >
-            新建版本
+            新建 Keygen 版本
           </Button>
         </Can>
         <Releases.Form.Create open={open} onOpenChange={setOpen} />
       </PageHeader>
 
+      <PublishedRelease />
+
       <div className="min-w-0 overflow-hidden border-b border-accent px-2 pt-2 pb-2.5 md:px-4">
+        <h2 className="mb-2 text-sm font-semibold text-content-loud">
+          Keygen 版本
+        </h2>
         <Releases.FilterBar filters={filters} onChange={setFilters} />
       </div>
 
