@@ -65,6 +65,7 @@ export default function ReleasesList() {
       </div>
 
       <DataTable<Release>
+        className="overflow-hidden"
         data={releases}
         pagination={pagination}
         columns={columns}
