@@ -9,11 +9,11 @@ const DIGIT_KEYS = Array.from(
   (_, i) => i,
 ) as readonly number[]
 
-const otpVariants = cva("flex items-center", {
+const otpVariants = cva("grid grid-cols-6 items-center gap-1.5", {
   variants: {
     size: {
-      default: "gap-2",
-      lg: "justify-between md:gap-2",
+      default: "w-full max-w-64",
+      lg: "w-full max-w-[22rem] sm:gap-2",
     },
   },
   defaultVariants: {
@@ -21,11 +21,11 @@ const otpVariants = cva("flex items-center", {
   },
 })
 
-const digitVariants = cva("text-center", {
+const digitVariants = cva("min-w-0 w-full px-0 text-center", {
   variants: {
     size: {
-      default: "h-9 w-9",
-      lg: "h-15 w-12 md:h-16 md:w-13",
+      default: "h-10",
+      lg: "h-12 md:h-16",
     },
   },
   defaultVariants: {
@@ -112,7 +112,11 @@ export default function OtpInput({
   }
 
   return (
-    <div className={otpVariants({ size, className })}>
+    <div
+      role="group"
+      aria-label="六位验证码"
+      className={otpVariants({ size, className })}
+    >
       {DIGIT_KEYS.map((i) => (
         <Input
           key={i}
@@ -125,6 +129,7 @@ export default function OtpInput({
           autoComplete="one-time-code"
           autoFocus={autoFocus && i === 0}
           maxLength={1}
+          aria-label={`第 ${i + 1} 位验证码`}
           aria-invalid={error ? "true" : "false"}
           variant={error ? "destructive" : "default"}
           fieldSize={size === "lg" ? "xl" : "default"}
