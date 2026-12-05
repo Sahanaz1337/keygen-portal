@@ -43,7 +43,7 @@ export default function ReleasesList() {
   const [open, setOpen] = useState(false)
 
   return (
-    <section className="flex h-screen flex-col">
+    <section className="flex h-full min-h-0 flex-col">
       <PageHeader title="版本管理">
         <Can permission="release.create">
           <Button
@@ -56,8 +56,6 @@ export default function ReleasesList() {
         </Can>
         <Releases.Form.Create open={open} onOpenChange={setOpen} />
       </PageHeader>
-
-      <PublishedRelease />
 
       <div className="min-w-0 overflow-hidden border-b border-accent px-2 pt-2 pb-2.5 md:px-4">
         <h2 className="mb-2 text-sm font-semibold text-content-loud">
@@ -82,6 +80,7 @@ export default function ReleasesList() {
           isLoading={releasesLoading}
         />
       </PageFooter>
+      <PublishedRelease />
     </section>
   )
 }

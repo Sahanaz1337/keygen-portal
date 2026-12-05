@@ -52,7 +52,7 @@ export default function VersionInput({
     separatorIdx !== -1 ? value.slice(separatorIdx + separator.length) : ""
 
   function handleMainChange(next: string) {
-    if (preValue) {
+    if (preValue && !next.includes(separator)) {
       onChange(`${next}${separator}${preValue}`)
     } else {
       onChange(next)
@@ -107,6 +107,7 @@ export default function VersionInput({
               }
             }}
             placeholder="1.2.3"
+            aria-label="版本号"
             disabled={disabled}
             autoFocus={autoFocus}
             autoComplete="off"
@@ -148,6 +149,7 @@ export default function VersionInput({
                 }
               }}
               placeholder="1"
+              aria-label="预发行序号"
               disabled={disabled}
               autoComplete="off"
               className="min-w-[2ch] flex-1 bg-transparent pr-3 text-sm caret-content-loud outline-none placeholder:text-content-subdued"

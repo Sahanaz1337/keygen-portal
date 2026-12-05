@@ -1,10 +1,14 @@
-import { useCallback, useRef } from "react"
+import { useCallback, useLayoutEffect, useRef } from "react"
 
 export function useSubmitOnce<T extends (...args: never[]) => unknown>(
   handler: T,
 ) {
   const submittedRef = useRef(false)
   const handlerRef = useRef(handler)
+
+  useLayoutEffect(() => {
+    handlerRef.current = handler
+  }, [handler])
 
   const submit = useCallback((...args: Parameters<T>) => {
     if (submittedRef.current) {

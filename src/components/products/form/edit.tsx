@@ -1,4 +1,4 @@
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useParams } from "@tanstack/react-router"
@@ -16,6 +16,9 @@ import { recordToMetadataPairs } from "@/schemas/metadata"
 import * as keygen from "@/keygen"
 import * as Forms from "@/components/forms"
 import * as Products from "@/components/products"
+import { useGetCurrentUser } from "@/queries/users"
+import { UserRole } from "@/types/users"
+import BridgeOption from "./bridge-option"
 
 interface EditProductFormProps {
   open: boolean
@@ -28,6 +31,14 @@ export default function EditProductForm({
 }: EditProductFormProps) {
   const { id } = useParams({ from: "/$accountId/app/products/$id" })
   const { data: product } = useGetProduct(id)
+  const { data: user } = useGetCurrentUser()
+  const [bridgeOverride, setBridgeOverride] = useState<boolean | null>(null)
+  const showBridge =
+    product &&
+    keygen.config.isCE &&
+    import.meta.env.VITE_PORTAL_BRIDGE_PRODUCTS === "true" &&
+    user?.attributes.role === UserRole.Admin
+  const registered = product?.attributes.metadata?.portalBridgeManaged
 
   const updateProduct = useUpdateProduct(product?.id ?? "")
 
@@ -53,17 +64,30 @@ export default function EditProductForm({
 
   const handleSubmit = useCallback(
     async (values: Schemas.Products.UpdateValues) => {
-      await updateProduct.mutateAsync(values)
+      await updateProduct.mutateAsync(
+        showBridge && bridgeOverride !== null
+          ? {
+              ...values,
+              metadata: {
+                ...values.metadata,
+                portalBridgeManaged: bridgeOverride,
+              },
+            }
+          : values,
+      )
       toast({ message: "已更新产品", variant: "success" })
     },
-    [updateProduct],
+    [bridgeOverride, showBridge, updateProduct],
   )
 
   return (
     <Forms.Provider form={form}>
       <Forms.Container.Dialog
         open={open}
-        onOpenChange={onOpenChange}
+        onOpenChange={(next) => {
+          if (!next) setBridgeOverride(null)
+          onOpenChange(next)
+        }}
         dialogTitle="编辑产品"
         className="md:w-[min(52rem,calc(100vw-2rem))]"
       >
@@ -92,6 +116,14 @@ export default function EditProductForm({
             </Forms.Section.Column>
           </Forms.Section.Columns>
 
+          {showBridge && (
+            <BridgeOption
+              managed={
+                bridgeOverride ?? (registered === true || registered === "true")
+              }
+              onChange={setBridgeOverride}
+            />
+          )}
           <Separator className="my-5" />
 
           <Forms.Section.Columns>

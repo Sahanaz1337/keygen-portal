@@ -1,0 +1,95 @@
+import { z } from "zod"
+
+const repositoryPattern =
+  /^[a-z\d](?:[a-z\d-]{0,38})\/(?!\.{1,2}$)[a-z\d_.-]{1,100}$/i
+const tagPattern = /^[a-z\d][a-z\d._+-]{0,95}$/i
+
+export function githubRepository(input: string) {
+  const value = input.trim()
+  const match = /^https:\/\/github\.com\/([^?#]+)\/?$/i.exec(value)
+  const repository = match ? match[1].replace(/\/$/, "") : value
+  return repositoryPattern.test(repository) ? repository : null
+}
+
+export function githubReleaseLink(repository: string, tag: string) {
+  if (!repositoryPattern.test(repository) || !tagPattern.test(tag)) return null
+  return `https://github.com/${repository}/releases/tag/${encodeURIComponent(tag)}`
+}
+
+export function readGitHubReleaseMetadata(
+  metadata: Record<string, unknown> | undefined,
+) {
+  const repository = metadata?.portalGitHubRepository
+  const tag = metadata?.portalGitHubTag
+  return typeof repository === "string" &&
+    typeof tag === "string" &&
+    githubReleaseLink(repository, tag)
+    ? { repository, tag }
+    : null
+}
+
+const responseShape = z.object({
+  tag_name: z.string(),
+  draft: z.literal(false),
+  published_at: z.string().datetime(),
+  html_url: z.string(),
+  assets: z.array(
+    z.object({
+      name: z.string(),
+      browser_download_url: z.string(),
+    }),
+  ),
+})
+
+export async function fetchGitHubRelease(
+  repository: string,
+  version: string,
+  signal: AbortSignal,
+) {
+  if (!repositoryPattern.test(repository)) throw new Error("repository")
+  const value = version.trim()
+  if (!tagPattern.test(value)) throw new Error("version")
+  const tags = [
+    ...new Set([value, value.startsWith("v") ? value.slice(1) : `v${value}`]),
+  ]
+  for (const tag of tags) {
+    const link = githubReleaseLink(repository, tag)
+    if (!link) continue
+    const endpoint = `https://api.github.com/repos/${repository}/releases/tags/${encodeURIComponent(tag)}`
+    const response = await fetch(endpoint, {
+      headers: { Accept: "application/vnd.github+json" },
+      credentials: "omit",
+      redirect: "error",
+      cache: "no-store",
+      referrerPolicy: "no-referrer",
+      signal,
+    })
+    if (response.status === 404) continue
+    if (response.status === 403 || response.status === 429)
+      throw new Error("rate-limited")
+    if (!response.ok) throw new Error("unavailable")
+    const result = responseShape.parse(await response.json())
+    if (
+      result.tag_name !== tag ||
+      result.html_url.toLowerCase() !== link.toLowerCase()
+    ) {
+      throw new Error("release-mismatch")
+    }
+    const assetBase = `https://github.com/${repository}/releases/download/${encodeURIComponent(tag)}/`
+    return {
+      repository,
+      tag,
+      link,
+      version: value,
+      assets: result.assets.flatMap(({ name, browser_download_url }) => {
+        if (!name || name === "." || name === ".." || /[/\\]/.test(name))
+          return []
+        const url = assetBase + encodeURIComponent(name)
+        return url.toLowerCase() === browser_download_url.toLowerCase()
+          ? [{ name, url }]
+          : []
+      }),
+    }
+  }
+  throw new Error("not-found")
+}

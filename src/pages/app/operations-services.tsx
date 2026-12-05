@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router"
 import { z } from "zod"
 
 import Can from "@/components/can"
+import PortalHelp from "@/components/portal-help"
 import CreateProductForm from "@/components/products/form/create"
 import { Button } from "@/components/ui/button"
 import config from "@/keygen/config"
@@ -31,15 +32,19 @@ export const bridgeEndpoint = z.object({
 const surface = "rounded-xl border border-accent bg-background-1 p-4"
 
 export function BridgeOverview({
+  section,
   products,
   ingress,
 }: {
+  section: "ingress" | "products"
   products?: z.infer<typeof bridgeProduct>[]
   ingress?: z.infer<typeof bridgeEndpoint>[]
 }) {
   const [open, setOpen] = useState(false)
-  return (
-    <>
+  const registered = products?.filter((item) => item.managed)
+  const unregistered = products?.filter((item) => !item.managed)
+  if (section === "ingress") {
+    return (
       <section className={surface}>
         <h2 className="font-semibold">主备入口</h2>
         {ingress?.length ? (
@@ -65,9 +70,20 @@ export function BridgeOverview({
           </p>
         ) : null}
       </section>
+    )
+  }
+  return (
+    <div className="space-y-4">
       <section className={surface}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold">Bridge 产品与卡密引用</h2>
+          <h2 className="flex items-center gap-1 font-semibold">
+            已登记产品
+            <PortalHelp label="Bridge 产品接入说明">
+              可在新建或编辑 Keygen
+              产品时选择登记。登记影响总控列表，默认资产和卡密权限以 Bridge
+              服务端配置为准。
+            </PortalHelp>
+          </h2>
           <Can permission="product.create">
             <Button
               size="sm"
@@ -92,9 +108,9 @@ export function BridgeOverview({
           以 Keygen 产品编号关联授权记录。默认核心资产与已有卡密引用来自 Bridge
           数据库。
         </p>
-        {products?.length ? (
+        {registered?.length ? (
           <ul className="mt-3 grid gap-3 md:grid-cols-2">
-            {products.map((item) => (
+            {registered.map((item) => (
               <li
                 key={item.id}
                 className="min-w-0 rounded-lg bg-background-2 p-3 text-sm"
@@ -114,9 +130,7 @@ export function BridgeOverview({
                 <p className="mt-1 text-xs text-content-muted">
                   {item.defaultCoreAssets > 0
                     ? "已配置默认核心资产"
-                    : item.managed
-                      ? "已登记，等待配置资产"
-                      : "暂无默认核心资产"}
+                    : "已登记，等待配置资产"}
                 </p>
                 <dl className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] gap-x-2 gap-y-1">
                   <dt>默认核心资产</dt>
@@ -131,18 +145,51 @@ export function BridgeOverview({
           </ul>
         ) : (
           <p className="mt-3 text-sm text-content-muted">
-            {products ? "当前账户暂无产品。" : "暂时无法读取产品关联数据。"}
+            {products
+              ? "当前账户暂无已登记产品。"
+              : "暂时无法读取产品关联数据。"}
           </p>
         )}
       </section>
-    </>
+      {unregistered && unregistered.length > 0 && (
+        <section className={surface}>
+          <h2 className="font-semibold">可登记的 Keygen 产品</h2>
+          <p className="mt-2 text-sm text-content-muted">
+            打开产品并编辑，在「接入 Bridge 总控」中选择登记。
+          </p>
+          <ul className="mt-2 divide-y divide-accent">
+            {unregistered.map((item) => (
+              <li
+                key={item.id}
+                className="flex flex-wrap items-center justify-between gap-x-3 py-2 text-sm"
+              >
+                <Link
+                  to="/$accountId/app/products/$id"
+                  params={{ accountId: config.id, id: item.id }}
+                  className="font-medium wrap-anywhere hover:underline"
+                >
+                  {item.name}
+                </Link>
+                {item.defaultCoreAssets > 0 && (
+                  <span className="text-xs text-content-muted">
+                    已有 Bridge 默认资产
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
   )
 }
 
 export function PostgresOverview({
   databases,
+  connectionAlert,
 }: {
   databases?: z.infer<typeof databaseHealth>[]
+  connectionAlert: number
 }) {
   return (
     <section className={surface}>
@@ -163,6 +210,12 @@ export function PostgresOverview({
                   {(database.bytes / 1024 ** 2).toFixed(1)} MiB
                 </dd>
               </dl>
+              {connectionAlert > 0 &&
+                database.connections >= connectionAlert && (
+                  <p className="mt-2 text-sm text-destructive">
+                    连接数已达到提醒阈值（{connectionAlert}）
+                  </p>
+                )}
             </li>
           ))}
         </ul>

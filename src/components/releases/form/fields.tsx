@@ -268,7 +268,7 @@ function VersionField({
             label="版本"
             variant={fieldVariant}
             tooltip={descriptions.version}
-            hint="Must be a valid semver"
+            hint="填写语义化版本号"
           >
             <FormControl>
               <VersionInput
@@ -315,7 +315,7 @@ function TagField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="例如 v1.0.0 or a commit SHA"
+                placeholder="例如 v1.0.0 或提交 SHA"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />

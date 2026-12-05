@@ -21,6 +21,7 @@ import { useGetCurrentUser } from "@/queries/users"
 import { UserRole } from "@/types/users"
 import DocumentationLink from "@/components/documentation-link"
 import { BadgeGroup, BadgeGroupItem } from "@/components/badge-group"
+import BridgeOption from "./bridge-option"
 
 interface CreateProductFormProps {
   open: boolean
@@ -68,10 +69,15 @@ export default function CreateProductForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Products.CreateValues) => {
       const product = await createProduct.mutateAsync(
-        showBridge && bridgeManaged
+        showBridge &&
+          (bridgeManaged ||
+            Object.hasOwn(values.metadata ?? {}, "portalBridgeManaged"))
           ? {
               ...values,
-              metadata: { ...values.metadata, portalBridgeManaged: true },
+              metadata: {
+                ...values.metadata,
+                portalBridgeManaged: bridgeManaged,
+              },
             }
           : values,
       )
@@ -129,6 +135,12 @@ export default function CreateProductForm({
               />
             </Forms.Field.CardSelector>
 
+            {showBridge && (
+              <BridgeOption
+                managed={bridgeManaged}
+                onChange={setBridgeManaged}
+              />
+            )}
             <DocumentationLink page="products" />
           </Forms.Section.Step>
 
@@ -191,22 +203,6 @@ export default function CreateProductForm({
               />
             </Forms.Section.Card>
 
-            {showBridge && (
-              <label className="mx-4 my-3 flex min-h-11 items-start gap-3 rounded-xl border border-accent p-3 text-sm">
-                <input
-                  type="checkbox"
-                  className="mt-1 size-4 shrink-0"
-                  checked={bridgeManaged}
-                  onChange={(event) => setBridgeManaged(event.target.checked)}
-                />
-                <span>
-                  <strong className="block">纳入 Bridge 产品管理</strong>
-                  <span className="text-content-muted">
-                    登记后在总控查看产品编号、默认资产与卡密关联。
-                  </span>
-                </span>
-              </label>
-            )}
             <DocumentationLink page="products" />
           </Forms.Section.Step>
         </Forms.Layout.Wizard>

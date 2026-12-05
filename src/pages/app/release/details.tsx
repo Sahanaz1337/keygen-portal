@@ -46,6 +46,7 @@ import {
   CircleDashed,
   FlaskConical,
   EllipsisVertical,
+  ExternalLink,
 } from "lucide-react"
 
 import { Artifact } from "@/types/artifacts"
@@ -83,6 +84,10 @@ import { useBreadcrumbBackNavigate } from "@/hooks/use-breadcrumb-back-navigate"
 import { toast } from "@/lib/toast"
 import { truncateId } from "@/lib/truncate"
 import { copyToClipboard } from "@/lib/clipboard"
+import {
+  githubReleaseLink,
+  readGitHubReleaseMetadata,
+} from "@/lib/github-release"
 
 import * as Releases from "@/components/releases"
 import * as Property from "@/components/property"
@@ -166,6 +171,8 @@ function ArtifactRow({ artifact }: { artifact: Artifact }) {
 export default function ReleaseDetails() {
   const { id } = useParams({ from: "/$accountId/app/releases/$id" })
   const { data: release, isLoading, isFetching, isError } = useGetRelease(id)
+  const github = readGitHubReleaseMetadata(release?.attributes.metadata)
+  const githubLink = github && githubReleaseLink(github.repository, github.tag)
   const deleteRelease = useRemoveRelease(id)
   const publishRelease = usePublishRelease(id)
   const yankRelease = useYankRelease(id)
@@ -611,6 +618,20 @@ export default function ReleaseDetails() {
                     </span>
                   )}
                 </CollapsibleCard>
+
+                {github && githubLink && (
+                  <CollapsibleCard title="GitHub 发行">
+                    <a
+                      href={githubLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm wrap-anywhere hover:underline"
+                    >
+                      {github.tag}{" "}
+                      <ExternalLink className="size-3.5" aria-hidden="true" />
+                    </a>
+                  </CollapsibleCard>
+                )}
 
                 <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={release} />

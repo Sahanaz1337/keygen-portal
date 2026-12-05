@@ -46,7 +46,7 @@ export default function PublishedRelease() {
   return (
     <section
       aria-label="GitHub 发行"
-      className="mx-2 mt-3 rounded-xl border border-accent bg-background-1 px-4 py-3 md:mx-4"
+      className="mx-2 my-2 shrink-0 rounded-xl border border-accent bg-background-1 px-4 py-3 md:mx-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>

@@ -19,6 +19,8 @@ import {
   bridgeProduct,
   databaseHealth,
 } from "./operations-services"
+import { useMonitoringSettings } from "@/hooks/use-monitoring-settings"
+import { MonitoringSettings } from "./monitoring-settings"
 
 const operations = {
   challenge: "设备认证请求",
@@ -178,10 +180,28 @@ function accessRows(items: Request[]): RequestRow[] {
   }))
 }
 
-export default function OperationsPage() {
+const pageTitles = {
+  diagnostics: "运行诊断",
+  bridge: "Bridge 入口与监控",
+  "bridge-products": "Bridge 产品接入",
+  postgres: "PostgreSQL 数据库状态",
+  "postgres-settings": "PostgreSQL 监控设置",
+} as const
+
+export default function OperationsPage({
+  view = "diagnostics",
+}: {
+  view?: keyof typeof pageTitles
+}) {
   const [source, setSource] = useState("")
   const [failures, setFailures] = useState(false)
   const { data: me } = useGetCurrentUser()
+  const isBridge = view === "bridge" || view === "bridge-products"
+  const controls = useMonitoringSettings(
+    isBridge ? "bridge" : "postgres",
+    `${config.id}:${me?.id ?? ""}`,
+  )
+  const { settings } = controls
   const query = useQuery({
     queryKey: ["portal-operations", config.id, me?.id],
     queryFn: async ({ signal }) =>
@@ -189,13 +209,23 @@ export default function OperationsPage() {
     enabled: !config.isDemo && !!me,
     gcTime: 0,
     retry: false,
-    refetchInterval: 60_000,
+    refetchInterval:
+      view === "diagnostics" ? 60_000 : settings.refresh * 60_000 || false,
   })
   const data = query.isError ? undefined : query.data
+  const ingress = data?.bridgeIngress
+  const first = ingress?.find((item) => item.host === settings.firstIngress)
+  const orderedIngress = first
+    ? [first, ...(ingress ?? []).filter((item) => item !== first)]
+    : ingress
+  const databases = data?.postgres
+  const selectedDatabase = databases?.find(
+    (item) => item.name === settings.database,
+  )
 
   return (
     <section className="flex h-full min-h-0 flex-col">
-      <PageHeader title="运行诊断">
+      <PageHeader title={pageTitles[view]}>
         <Button
           size="sm"
           variant="outline"
@@ -236,7 +266,44 @@ export default function OperationsPage() {
             </p>
           </div>
         )}
-        {data && (
+        {data && view !== "diagnostics" && (
+          <div className="mx-auto w-full max-w-6xl space-y-4">
+            <time
+              className="block text-xs text-content-muted"
+              dateTime={data.sampledAt}
+            >
+              采集于 {formatTime(data.sampledAt)}
+            </time>
+            {view === "bridge" && (
+              <>
+                <BridgeOverview section="ingress" ingress={orderedIngress} />
+                <MonitoringSettings
+                  controls={controls}
+                  ingress={ingress ?? []}
+                />
+              </>
+            )}
+            {view === "bridge-products" && (
+              <BridgeOverview
+                section="products"
+                products={data.bridgeProducts}
+              />
+            )}
+            {view === "postgres" && (
+              <PostgresOverview
+                databases={selectedDatabase ? [selectedDatabase] : databases}
+                connectionAlert={settings.connectionAlert}
+              />
+            )}
+            {view === "postgres-settings" && (
+              <MonitoringSettings
+                controls={controls}
+                databases={databases ?? []}
+              />
+            )}
+          </div>
+        )}
+        {data && view === "diagnostics" && (
           <Tabs defaultValue="overview" className="mx-auto w-full max-w-6xl">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <TabsList
@@ -246,8 +313,6 @@ export default function OperationsPage() {
                 <TabsTrigger value="overview">服务概览</TabsTrigger>
                 <TabsTrigger value="requests">请求日志</TabsTrigger>
                 <TabsTrigger value="activations">激活记录</TabsTrigger>
-                <TabsTrigger value="bridge">Bridge</TabsTrigger>
-                <TabsTrigger value="postgres">PostgreSQL</TabsTrigger>
               </TabsList>
               <time
                 className="text-xs text-content-muted"
@@ -392,15 +457,6 @@ export default function OperationsPage() {
               </section>
             </TabsContent>
 
-            <TabsContent value="bridge" className="space-y-3">
-              <BridgeOverview
-                products={data.bridgeProducts}
-                ingress={data.bridgeIngress}
-              />
-            </TabsContent>
-            <TabsContent value="postgres">
-              <PostgresOverview databases={data.postgres} />
-            </TabsContent>
             <TabsContent value="activations" className="space-y-4">
               {data.authorizationEvents !== undefined && (
                 <section className={surface}>

@@ -1,4 +1,4 @@
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useParams } from "@tanstack/react-router"
@@ -23,6 +23,11 @@ import { toast } from "@/lib/toast"
 
 import * as Forms from "@/components/forms"
 import * as Releases from "@/components/releases"
+import GitHubReleaseLookup from "@/components/releases/github-release-lookup"
+import {
+  readGitHubReleaseMetadata,
+  type fetchGitHubRelease,
+} from "@/lib/github-release"
 
 interface EditReleaseFormProps {
   open: boolean
@@ -35,6 +40,10 @@ export default function EditReleaseForm({
 }: EditReleaseFormProps) {
   const { id } = useParams({ from: "/$accountId/app/releases/$id" })
   const { data: release } = useGetRelease(id)
+  const [github, setGitHub] = useState<Awaited<
+    ReturnType<typeof fetchGitHubRelease>
+  > | null>()
+  const savedGitHub = readGitHubReleaseMetadata(release?.attributes.metadata)
   const { data: releaseConstraints = [] } = useListReleaseConstraints(
     release?.id ?? "",
   )
@@ -109,7 +118,19 @@ export default function EditReleaseForm({
           packageId: selectedPackageId,
         })
 
-      await updateRelease.mutateAsync(values)
+      if (github === undefined) {
+        await updateRelease.mutateAsync(values)
+      } else {
+        const metadata = { ...values.metadata }
+        if (github) {
+          metadata.portalGitHubRepository = github.repository
+          metadata.portalGitHubTag = github.tag
+        } else {
+          delete metadata.portalGitHubRepository
+          delete metadata.portalGitHubTag
+        }
+        await updateRelease.mutateAsync({ ...values, metadata })
+      }
       toast({ message: "已更新版本", variant: "success" })
     },
     [
@@ -120,12 +141,19 @@ export default function EditReleaseForm({
       detachConstraints,
       changePackage,
       currentPackageId,
+      github,
     ],
   )
 
   return (
     <Forms.Provider form={form}>
-      <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
+      <Forms.Container.Dialog
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) setGitHub(undefined)
+          onOpenChange(next)
+        }}
+      >
         <Forms.Layout.Sheet
           title="编辑版本"
           onSubmit={handleSubmit}
@@ -156,6 +184,21 @@ export default function EditReleaseForm({
             </Forms.Section.Column>
           </Forms.Section.Columns>
 
+          {release && (
+            <Forms.Section.Card title="GitHub 发行（可选）">
+              <div className="px-3 pb-3">
+                <GitHubReleaseLookup
+                  version={release.attributes.version}
+                  initialRepository={
+                    savedGitHub?.repository ??
+                    import.meta.env.VITE_PORTAL_RELEASE_REPOSITORY
+                  }
+                  linked={github === undefined ? !!savedGitHub : !!github}
+                  onLink={setGitHub}
+                />
+              </div>
+            </Forms.Section.Card>
+          )}
           <Separator className="my-8" />
 
           <Releases.Form.Fields

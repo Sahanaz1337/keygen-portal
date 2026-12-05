@@ -1,4 +1,4 @@
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 
@@ -26,6 +26,8 @@ import * as Forms from "@/components/forms"
 import * as Releases from "@/components/releases"
 import DocumentationLink from "@/components/documentation-link"
 import { BadgeGroup, BadgeGroupItem } from "@/components/badge-group"
+import GitHubReleaseLookup from "@/components/releases/github-release-lookup"
+import type { fetchGitHubRelease } from "@/lib/github-release"
 
 interface CreateReleaseFormProps {
   open: boolean
@@ -61,6 +63,10 @@ export default function CreateReleaseForm({
   const attachConstraints = useAttachReleaseConstraints()
   const changePackage = useChangeReleasePackage()
   const navigateToResource = useResourceNavigate()
+  const [github, setGitHub] = useState<Awaited<
+    ReturnType<typeof fetchGitHubRelease>
+  > | null>(null)
+  const version = useWatch({ control: form.control, name: "version" })
 
   const selectedChannel = useWatch({
     control: form.control,
@@ -69,7 +75,18 @@ export default function CreateReleaseForm({
 
   const handleSubmit = useCallback(
     async (values: Schemas.Releases.CreateValues) => {
-      const release = await createRelease.mutateAsync(values)
+      const release = await createRelease.mutateAsync(
+        github && github.version === values.version
+          ? {
+              ...values,
+              metadata: {
+                ...values.metadata,
+                portalGitHubRepository: github.repository,
+                portalGitHubTag: github.tag,
+              },
+            }
+          : values,
+      )
 
       const entitlementIds = values.constraints?.attach ?? []
       const packageId = values.packageId
@@ -95,12 +112,24 @@ export default function CreateReleaseForm({
 
       await navigateToResource(release)
     },
-    [createRelease, attachConstraints, changePackage, navigateToResource],
+    [
+      createRelease,
+      attachConstraints,
+      changePackage,
+      github,
+      navigateToResource,
+    ],
   )
 
   return (
     <Forms.Provider form={form}>
-      <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
+      <Forms.Container.Dialog
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) setGitHub(null)
+          onOpenChange(next)
+        }}
+      >
         <Forms.Layout.Wizard
           onBack={() => onOpenChange(false)}
           onSubmit={handleSubmit}
@@ -110,7 +139,7 @@ export default function CreateReleaseForm({
             changePackage.isPending
           }
           description={
-            <BadgeGroup prefix="Creating a new" suffix="release">
+            <BadgeGroup prefix="新建 Keygen 版本">
               {selectedChannel === ReleaseChannel.Stable ? (
                 <BadgeGroupItem>
                   <Package />
@@ -188,6 +217,19 @@ export default function CreateReleaseForm({
               </Forms.Section.Columns>
             </Forms.Section.Card>
 
+            <Forms.Section.Card title="GitHub 发行（可选）">
+              <div className="px-3 pb-3">
+                <GitHubReleaseLookup
+                  version={version ?? ""}
+                  initialRepository={
+                    github?.repository ??
+                    import.meta.env.VITE_PORTAL_RELEASE_REPOSITORY
+                  }
+                  linked={!!github && github.version === version?.trim()}
+                  onLink={setGitHub}
+                />
+              </div>
+            </Forms.Section.Card>
             <DocumentationLink page="releases" />
           </Forms.Section.Step>
 

@@ -5,6 +5,8 @@ import {
   Key,
   Home,
   Activity,
+  Database,
+  Network,
   Shield,
   Webhook,
   Package,
@@ -23,6 +25,8 @@ export enum ViewId {
   Access = "access",
   Security = "security",
   Operations = "operations",
+  Bridge = "bridge",
+  Postgres = "postgres",
   Settings = "settings",
 }
 
@@ -226,6 +230,48 @@ export const VIEWS: View[] = [
       {
         to: "/$accountId/app/operations",
         label: "Operations",
+        params: { accountId: keygen.config.id },
+        globalOnly: true,
+        adminOnly: true,
+      },
+    ]),
+  },
+  {
+    id: ViewId.Bridge,
+    label: "Bridge",
+    icon: Network,
+    routes: linkOptions([
+      {
+        to: "/$accountId/app/bridge",
+        label: "入口与监控",
+        params: { accountId: keygen.config.id },
+        globalOnly: true,
+        adminOnly: true,
+      },
+      {
+        to: "/$accountId/app/bridge-products",
+        label: "产品接入",
+        params: { accountId: keygen.config.id },
+        globalOnly: true,
+        adminOnly: true,
+      },
+    ]),
+  },
+  {
+    id: ViewId.Postgres,
+    label: "PostgreSQL",
+    icon: Database,
+    routes: linkOptions([
+      {
+        to: "/$accountId/app/postgres",
+        label: "数据库状态",
+        params: { accountId: keygen.config.id },
+        globalOnly: true,
+        adminOnly: true,
+      },
+      {
+        to: "/$accountId/app/postgres-settings",
+        label: "监控设置",
         params: { accountId: keygen.config.id },
         globalOnly: true,
         adminOnly: true,
