@@ -14,13 +14,13 @@ export function useEnvironmentTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("name", {
-        header: "Name",
+        header: "名称",
       }),
       column.attr("code", {
-        header: "Code",
+        header: "代码",
       }),
       column.attr("isolationStrategy", {
-        header: "Isolation Strategy",
+        header: "隔离策略",
       }),
     ],
     [],

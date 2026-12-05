@@ -77,7 +77,7 @@ export default function CreateEnvironmentForm({
           }
         >
           <Forms.Section.Step
-            crumb="Isolation strategy"
+            crumb="隔离策略"
             fields={["isolationStrategy"]}
           >
             <Forms.Field.CardSelector title="隔离策略">
@@ -97,7 +97,7 @@ export default function CreateEnvironmentForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Environment attributes"
+            crumb="环境属性"
             fields={["name", "code"]}
           >
             <Forms.Field.Title>

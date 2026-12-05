@@ -35,10 +35,10 @@ export function useTokenTableColumns() {
         },
       }),
       column.attr("name", {
-        header: "Name",
+        header: "名称",
       }),
       column.rel("bearer", {
-        header: "Bearer",
+        header: "持有者",
         enableSorting: false,
         cell: (info) => (
           <Tables.PolymorphicBearerCell linkage={info.getValue()?.data} />
@@ -46,7 +46,7 @@ export function useTokenTableColumns() {
       }),
       column.attr("expiry", {
         sortingFn: "datetime",
-        header: "Expiry",
+        header: "到期时间",
         cell: (info) => {
           const value = info.getValue()
           return value ? (
@@ -58,12 +58,12 @@ export function useTokenTableColumns() {
       }),
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
       column.attr("updated", {
         sortingFn: "datetime",
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
     ],

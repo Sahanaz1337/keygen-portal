@@ -64,7 +64,7 @@ export default function PolicyOnboardingForm({
           className="md:h-[56vh]!"
         >
           <Forms.Section.Step
-            crumb="Policy attributes"
+            crumb="授权策略属性"
             fields={["name", "product.id"]}
           >
             <div className="flex flex-col">

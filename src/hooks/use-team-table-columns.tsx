@@ -18,13 +18,13 @@ export function useTeamTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("fullName", {
-        header: "Name",
+        header: "名称",
       }),
       column.attr("email", {
-        header: "Email",
+        header: "电子邮箱",
       }),
       column.attr("role", {
-        header: "Role",
+        header: "角色",
         cell: (info) => {
           const role = info.getValue()
           return UserRoleLabels[role] ?? role
@@ -39,12 +39,12 @@ export function useTeamTableColumns() {
       }),
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
       column.attr("updated", {
         sortingFn: "datetime",
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
     ],

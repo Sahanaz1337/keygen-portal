@@ -18,10 +18,10 @@ export function useComponentTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("name", {
-        header: "Name",
+        header: "名称",
       }),
       column.attr("fingerprint", {
-        header: "Fingerprint",
+        header: "设备指纹",
         cell: (info) => (
           <ClipboardButton
             value={info.getValue()}
@@ -32,22 +32,22 @@ export function useComponentTableColumns() {
       }),
       column.rel("machine", {
         sortingFn: "alphanumeric",
-        header: "Machine",
+        header: "设备",
         cell: (info) => <Tables.MachineCell id={info.getValue()?.data?.id} />,
       }),
       column.rel("license", {
         sortingFn: "alphanumeric",
-        header: "License",
+        header: "卡密",
         cell: (info) => <Tables.LicenseCell id={info.getValue()?.data?.id} />,
       }),
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
       column.attr("updated", {
         sortingFn: "datetime",
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
     ],

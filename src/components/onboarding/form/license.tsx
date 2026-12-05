@@ -61,7 +61,7 @@ export default function LicenseOnboardingForm({
           className="md:h-[54vh]!"
         >
           <Forms.Section.Step
-            crumb="License attributes"
+            crumb="卡密属性"
             fields={["policyId", "name", "key"]}
           >
             <div className="flex flex-col">

@@ -62,7 +62,7 @@ export default function CreatePackageForm({
           errorMessage="软件包创建失败"
           className="md:h-[52vh]!"
         >
-          <Forms.Section.Step crumb="Package engine" fields={["engine"]}>
+          <Forms.Section.Step crumb="软件包引擎" fields={["engine"]}>
             <Forms.Field.CardSelector title="软件包引擎" optional>
               <Packages.Form.Fields schema="create" include={["engine"]} />
             </Forms.Field.CardSelector>
@@ -71,7 +71,7 @@ export default function CreatePackageForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Package attributes"
+            crumb="软件包属性"
             fields={["name", "productId", "key"]}
           >
             <Forms.Field.Title>
@@ -107,7 +107,7 @@ export default function CreatePackageForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Additional configuration"
+            crumb="附加设置"
             fields={["metadata"]}
           >
             <Forms.Section.Card title="软件包属性">

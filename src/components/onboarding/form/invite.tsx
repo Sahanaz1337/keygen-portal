@@ -86,7 +86,7 @@ export default function InviteOnboardingForm({
           errorMessage="邀请团队成员失败"
           submitLabel="提交"
         >
-          <Forms.Section.Step crumb="Invite teammates" fields={["invites"]}>
+          <Forms.Section.Step crumb="邀请团队成员" fields={["invites"]}>
             <div className="flex flex-col gap-4 p-6">
               <Notice className="max-w-3xl">
                 <Notice.Title>

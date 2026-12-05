@@ -625,7 +625,7 @@ function TemplatesForm({
           }
         >
           <Forms.Section.Step
-            crumb="General attributes"
+            crumb="基本属性"
             fields={["name", "product.id"]}
           >
             <Forms.Field.Title>
@@ -773,7 +773,7 @@ function TemplatesForm({
 
           {selection.metered.includes(MeteredTemplates.ProcessBased) && (
             <Forms.Section.Step
-              crumb="Process-based configuration"
+              crumb="进程授权设置"
               fields={[
                 "maxProcesses",
                 "machineLeasingStrategy",
@@ -809,7 +809,7 @@ function TemplatesForm({
 
           {selection.metered.includes(MeteredTemplates.LeaseBased) && (
             <Forms.Section.Step
-              crumb="Lease-based configuration"
+              crumb="租约设置"
               fields={[
                 "heartbeatDuration",
                 "heartbeatBasis",
@@ -872,7 +872,7 @@ function TemplatesForm({
 
           {selection.advanced && (
             <Forms.Section.Step
-              crumb="Advanced configuration"
+              crumb="高级配置"
               fields={[
                 "strict",
                 "floating",
@@ -978,7 +978,7 @@ function ScratchForm({
           errorMessage={errorMessage}
         >
           <Forms.Section.Step
-            crumb="General attributes"
+            crumb="基本属性"
             fields={[
               "name",
               "product.id",
@@ -1174,7 +1174,7 @@ function ScratchForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Entitlements"
+            crumb="权益"
             fields={["entitlements.attach", "entitlements.create"]}
           >
             <Forms.Section.Stacking>

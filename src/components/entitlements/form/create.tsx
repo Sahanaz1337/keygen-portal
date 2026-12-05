@@ -56,7 +56,7 @@ export default function CreateEntitlementForm({
           errorMessage="权益创建失败"
         >
           <Forms.Section.Step
-            crumb="Entitlement attributes"
+            crumb="权益属性"
             fields={["name", "code", "metadata"]}
           >
             <Forms.Field.Title>

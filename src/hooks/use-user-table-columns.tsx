@@ -24,13 +24,13 @@ export function useUserTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("fullName", {
-        header: "Name",
+        header: "名称",
       }),
       column.attr("email", {
-        header: "Email",
+        header: "电子邮箱",
       }),
       column.attr("status", {
-        header: "Status",
+        header: "状态",
         cell: (info) => {
           const status = info.getValue()
           return (
@@ -41,7 +41,7 @@ export function useUserTableColumns() {
         },
       }),
       column.attr("role", {
-        header: "Role",
+        header: "角色",
         cell: (info) => {
           const role = info.getValue()
           return UserRoleLabels[role] || role
@@ -49,12 +49,12 @@ export function useUserTableColumns() {
       }),
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
       column.attr("updated", {
         sortingFn: "datetime",
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
     ],

@@ -89,7 +89,7 @@ export default function CreateArtifactForm({
             className="md:h-[52vh]!"
           >
             <Forms.Section.Step
-              crumb="Artifact attributes"
+              crumb="发行文件属性"
               fields={["filename", "releaseId", "filetype", "filesize"]}
             >
               <Forms.Field.Title>
@@ -130,7 +130,7 @@ export default function CreateArtifactForm({
             </Forms.Section.Step>
 
             <Forms.Section.Step
-              crumb="Additional configuration"
+              crumb="附加设置"
               fields={["platform", "arch", "signature", "checksum", "metadata"]}
             >
               <Forms.Section.Card title="附加设置">

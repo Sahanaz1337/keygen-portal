@@ -57,7 +57,7 @@ export default function CreateComponentForm({
           errorMessage="组件创建失败"
         >
           <Forms.Section.Step
-            crumb="Component attributes"
+            crumb="组件属性"
             fields={["name", "fingerprint", "machineId", "metadata"]}
           >
             <Forms.Field.Title>

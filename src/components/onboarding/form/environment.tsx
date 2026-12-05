@@ -71,7 +71,7 @@ export default function EnvironmentOnboardingForm({
           submitLabel="提交"
         >
           <Forms.Section.Step
-            crumb="Environment attributes"
+            crumb="环境属性"
             fields={["name", "code"]}
           >
             <Notice className="m-4 mb-0 max-w-3xl">

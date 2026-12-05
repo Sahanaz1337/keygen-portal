@@ -190,7 +190,7 @@ export default function CheckOutLicenseForm({
             </Forms.Section.Step>
 
             <Forms.Section.Step
-              crumb="Time to live"
+              crumb="有效时长"
               fields={["ttlMode", "ttl"]}
             >
               <Forms.Section.Card title="有效时长">
@@ -200,7 +200,7 @@ export default function CheckOutLicenseForm({
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="TTL"
+                        label="有效时长（TTL）"
                         variant="stacking"
                         tooltip="A time-to-live (TTL) defines how long before the license file expires.
                                   If no TTL is set, the license file will default to a TTL of 30 days."
@@ -265,7 +265,7 @@ export default function CheckOutLicenseForm({
             </Forms.Section.Step>
 
             <Forms.Section.Step
-              crumb="Additional configuration"
+              crumb="附加设置"
               fields={["encrypt", "algorithm"]}
             >
               <Forms.Section.Card title="附加选项">

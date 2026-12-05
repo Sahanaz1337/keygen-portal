@@ -16,10 +16,10 @@ export function useProductTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("name", {
-        header: "Name",
+        header: "名称",
       }),
       column.attr("code", {
-        header: "Code",
+        header: "代码",
       }),
       column.attr("url", {
         header: "URL",
@@ -35,12 +35,12 @@ export function useProductTableColumns() {
         ),
       }),
       column.attr("created", {
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),
       column.attr("updated", {
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),

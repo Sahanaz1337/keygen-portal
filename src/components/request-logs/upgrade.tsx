@@ -20,9 +20,7 @@ export default function RequestLogsUpgrade({
   const { isCloud } = useCloud()
 
   const title = isCloud ? "请求日志需要企业方案" : "请求日志需要企业版"
-  const description = isCloud
-    ? "查看历史请求记录需要请求日志数据源。"
-    : "查看历史请求记录需要请求日志数据源。"
+  const description = "查看历史请求记录需要请求日志数据源。"
 
   return (
     <LockedOverlay

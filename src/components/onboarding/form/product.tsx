@@ -65,7 +65,7 @@ export default function ProductOnboardingForm({
           submitLabel="创建产品"
         >
           <Forms.Section.Step
-            crumb="Create a product"
+            crumb="创建产品"
             fields={["name", "code"]}
           >
             <div className="flex flex-col gap-4 p-6">

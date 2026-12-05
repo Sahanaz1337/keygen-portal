@@ -59,7 +59,7 @@ export default function CreateGroupForm({
           className="md:h-[52vh]!"
         >
           <Forms.Section.Step
-            crumb="Group attributes"
+            crumb="分组属性"
             fields={[
               "name",
               "maxUsers",

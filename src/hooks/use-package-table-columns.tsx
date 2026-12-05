@@ -17,13 +17,13 @@ export function usePackageTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("name", {
-        header: "Name",
+        header: "名称",
       }),
       column.attr("key", {
-        header: "Key",
+        header: "卡密",
       }),
       column.attr("engine", {
-        header: "Engine",
+        header: "引擎",
         cell: (info) => {
           const value = info.getValue()
           if (!value) return <Tables.EmptyCell />
@@ -32,16 +32,16 @@ export function usePackageTableColumns() {
       }),
       column.rel("product", {
         sortingFn: "alphanumeric",
-        header: "Product",
+        header: "产品",
         cell: (info) => <Tables.ProductCell id={info.getValue()?.data?.id} />,
       }),
       column.attr("created", {
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),
       column.attr("updated", {
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),

@@ -18,7 +18,7 @@ export function useMachineTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("fingerprint", {
-        header: "Fingerprint",
+        header: "设备指纹",
         cell: (info) => (
           <ClipboardButton
             value={info.getValue()}
@@ -28,26 +28,26 @@ export function useMachineTableColumns() {
         ),
       }),
       column.attr("name", {
-        header: "Name",
+        header: "名称",
       }),
       column.rel("license", {
         sortingFn: "alphanumeric",
-        header: "License",
+        header: "卡密",
         cell: (info) => <Tables.LicenseCell id={info.getValue()?.data?.id} />,
       }),
       column.rel("product", {
         sortingFn: "alphanumeric",
-        header: "Product",
+        header: "产品",
         cell: (info) => <Tables.ProductCell id={info.getValue()?.data?.id} />,
       }),
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
       column.attr("updated", {
         sortingFn: "datetime",
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
     ],

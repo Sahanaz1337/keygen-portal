@@ -52,7 +52,7 @@ export default function CreateWebhookEndpointForm({
           errorMessage="Webhook 端点创建失败"
         >
           <Forms.Section.Step
-            crumb="Endpoint attributes"
+            crumb="端点属性"
             fields={[
               "url",
               "subscriptions",

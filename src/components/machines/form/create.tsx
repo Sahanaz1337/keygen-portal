@@ -94,7 +94,7 @@ export default function CreateMachineForm({
           errorMessage="设备激活失败"
         >
           <Forms.Section.Step
-            crumb="General attributes"
+            crumb="基本属性"
             fields={["name", "fingerprint", "licenseId"]}
           >
             <Forms.Field.Title>
@@ -130,7 +130,7 @@ export default function CreateMachineForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Hardware attributes"
+            crumb="硬件属性"
             fields={["ip", "hostname", "platform", "cores", "memory", "disk"]}
           >
             <Forms.Section.Card title="硬件属性">
@@ -156,7 +156,7 @@ export default function CreateMachineForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Additional configuration"
+            crumb="附加设置"
             fields={["groupId", "ownerId", "metadata"]}
           >
             <Forms.Section.Card title="附加设置">

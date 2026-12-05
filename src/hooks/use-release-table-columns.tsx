@@ -17,30 +17,30 @@ export function useReleaseTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("name", {
-        header: "Name",
+        header: "名称",
       }),
       column.attr("version", {
-        header: "Version",
+        header: "版本",
       }),
       column.attr("tag", {
-        header: "Tag",
+        header: "标签",
       }),
       column.attr("channel", {
-        header: "Channel",
+        header: "渠道",
         cell: (info) => ReleaseChannelLabels[info.getValue()],
       }),
       column.rel("product", {
         sortingFn: "alphanumeric",
-        header: "Product",
+        header: "产品",
         cell: (info) => <Tables.ProductCell id={info.getValue()?.data?.id} />,
       }),
       column.attr("created", {
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),
       column.attr("updated", {
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),

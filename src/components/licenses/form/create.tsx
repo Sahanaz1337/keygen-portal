@@ -182,7 +182,7 @@ export default function CreateLicenseForm({
           errorMessage="卡密创建失败"
         >
           <Forms.Section.Step
-            crumb="General attributes"
+            crumb="基本属性"
             fields={["name", "key", "policyId"]}
           >
             <Forms.Field.Title>
@@ -217,7 +217,7 @@ export default function CreateLicenseForm({
             <DocumentationLink page="licenses" />
           </Forms.Section.Step>
 
-          <Forms.Section.Step crumb="License expiration" fields={["expiry"]}>
+          <Forms.Section.Step crumb="卡密到期" fields={["expiry"]}>
             <Forms.Section.Card title="卡密到期">
               <Licenses.Form.Fields
                 schema="create"
@@ -230,7 +230,7 @@ export default function CreateLicenseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="License limits"
+            crumb="卡密限额"
             fields={[
               "maxMachines",
               "maxProcesses",
@@ -274,7 +274,7 @@ export default function CreateLicenseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Relationships"
+            crumb="关联信息"
             fields={[
               "entitlements.attach",
               "entitlements.create",
@@ -319,7 +319,7 @@ export default function CreateLicenseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="License permissions"
+            crumb="卡密权限"
             fields={["permissions"]}
           >
             <Forms.Section.Card title="卡密权限">
@@ -338,7 +338,7 @@ export default function CreateLicenseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Additional configuration"
+            crumb="附加设置"
             fields={["protected", "suspended", "metadata"]}
           >
             <Forms.Section.Card title="附加设置">

@@ -16,10 +16,10 @@ export function usePlatformTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("key", {
-        header: "Key",
+        header: "卡密",
       }),
       column.attr("created", {
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),

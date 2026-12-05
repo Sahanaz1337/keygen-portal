@@ -79,7 +79,7 @@ export default function CreateUserForm({
           errorMessage="用户创建失败"
         >
           <Forms.Section.Step
-            crumb="Account attributes"
+            crumb="账户属性"
             fields={["email", "password"]}
           >
             <Forms.Field.Title>
@@ -104,7 +104,7 @@ export default function CreateUserForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Profile attributes"
+            crumb="档案属性"
             fields={["firstName", "lastName", "role"]}
           >
             <Forms.Section.Card title="档案属性">
@@ -129,7 +129,7 @@ export default function CreateUserForm({
             <DocumentationLink page="users" />
           </Forms.Section.Step>
 
-          <Forms.Section.Step crumb="User permissions" fields={["permissions"]}>
+          <Forms.Section.Step crumb="用户权限" fields={["permissions"]}>
             <Forms.Section.Card title="用户权限">
               {keygen.config.isCE ? (
                 <Permissions.Upgrade />
@@ -146,7 +146,7 @@ export default function CreateUserForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Additional configuration"
+            crumb="附加设置"
             fields={["groupId", "metadata"]}
           >
             <Forms.Section.Card title="附加设置">

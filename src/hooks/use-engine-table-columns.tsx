@@ -16,15 +16,15 @@ export function useEngineTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("key", {
-        header: "Key",
+        header: "卡密",
       }),
       column.attr("created", {
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),
       column.attr("updated", {
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),

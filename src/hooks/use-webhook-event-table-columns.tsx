@@ -34,7 +34,7 @@ export function useWebhookEventTableColumns() {
         ),
       }),
       column.attr("event", {
-        header: "Event",
+        header: "事件",
         cell: (info) => {
           const event = info.getValue()
 
@@ -46,7 +46,7 @@ export function useWebhookEventTableColumns() {
         },
       }),
       column.attr("status", {
-        header: "Status",
+        header: "状态",
         cell: (info) => {
           const status = info.getValue()
 
@@ -76,12 +76,12 @@ export function useWebhookEventTableColumns() {
       }),
       column.attr("created", {
         sortingFn: "datetime",
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
       column.attr("updated", {
         sortingFn: "datetime",
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
       }),
     ],

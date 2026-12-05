@@ -96,7 +96,7 @@ export default function CreateProductForm({
           className="md:h-[52vh]!"
         >
           <Forms.Section.Step
-            crumb="Distribution strategy"
+            crumb="发行策略"
             fields={["distributionStrategy"]}
           >
             <Forms.Field.CardSelector title="发行策略">
@@ -110,7 +110,7 @@ export default function CreateProductForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Attributes"
+            crumb="属性"
             fields={["name", "code", "url", "platforms"]}
           >
             <Forms.Field.Title>
@@ -146,7 +146,7 @@ export default function CreateProductForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Product permissions"
+            crumb="产品权限"
             fields={["permissions"]}
           >
             <Forms.Section.Card title="产品权限">
@@ -165,7 +165,7 @@ export default function CreateProductForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Additional configuration"
+            crumb="附加设置"
             fields={["metadata"]}
           >
             <Forms.Section.Card title="附加设置">

@@ -97,12 +97,12 @@ export default function CreateTokenForm({
             errorMessage="令牌创建失败"
           >
             {fixedBearerKind == null && (
-              <Forms.Section.Step crumb="Bearer type" fields={["bearerKind"]}>
+              <Forms.Section.Step crumb="持有者类型" fields={["bearerKind"]}>
                 <Tokens.Form.Fields include={["bearerKind"]} />
               </Forms.Section.Step>
             )}
 
-            <Forms.Section.Step crumb="Attributes" fields={ATTRIBUTE_FIELDS}>
+            <Forms.Section.Step crumb="属性" fields={ATTRIBUTE_FIELDS}>
               <Forms.Field.Title>
                 <Tokens.Form.Fields
                   include={["name"]}
@@ -137,7 +137,7 @@ export default function CreateTokenForm({
             </Forms.Section.Step>
 
             <Forms.Section.Step
-              crumb="Token permissions"
+              crumb="令牌权限"
               fields={["permissions"]}
             >
               <Forms.Section.Card title="令牌权限">

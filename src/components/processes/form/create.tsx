@@ -57,7 +57,7 @@ export default function CreateProcessForm({
           errorMessage="启动进程失败"
         >
           <Forms.Section.Step
-            crumb="Process attributes"
+            crumb="进程属性"
             fields={["pid", "machineId", "metadata"]}
           >
             <Forms.Field.Title>

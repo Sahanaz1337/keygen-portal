@@ -142,7 +142,7 @@ export default function CreateReleaseForm({
           errorMessage="版本创建失败"
           className="md:h-[52vh]!"
         >
-          <Forms.Section.Step crumb="Release channel" fields={["channel"]}>
+          <Forms.Section.Step crumb="发行渠道" fields={["channel"]}>
             <Forms.Field.CardSelector title="发行渠道">
               <Releases.Form.Fields schema="create" include={["channel"]} />
             </Forms.Field.CardSelector>
@@ -151,7 +151,7 @@ export default function CreateReleaseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Release attributes"
+            crumb="版本属性"
             fields={["name", "productId", "version", "tag", "backdated"]}
           >
             <Forms.Field.Title>
@@ -192,7 +192,7 @@ export default function CreateReleaseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Relationships"
+            crumb="关联信息"
             fields={["constraints.attach", "packageId"]}
           >
             <Forms.Section.Card title="关联信息">
@@ -212,7 +212,7 @@ export default function CreateReleaseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Additional configuration"
+            crumb="附加设置"
             fields={["description", "metadata"]}
           >
             <Forms.Section.Card title="版本属性">

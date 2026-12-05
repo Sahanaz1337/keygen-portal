@@ -25,13 +25,13 @@ export function useArtifactTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("filename", {
-        header: "Filename",
+        header: "文件名",
       }),
       column.attr("filetype", {
-        header: "Filetype",
+        header: "文件类型",
       }),
       column.attr("filesize", {
-        header: "Filesize",
+        header: "文件大小",
         cell: (info) => {
           const value = info.getValue()
           if (value == null) return <Tables.EmptyCell />
@@ -39,13 +39,13 @@ export function useArtifactTableColumns() {
         },
       }),
       column.attr("platform", {
-        header: "Platform",
+        header: "平台",
       }),
       column.attr("arch", {
-        header: "Arch",
+        header: "架构",
       }),
       column.attr("status", {
-        header: "Status",
+        header: "状态",
         cell: (info) => {
           const status = info.getValue()
           return (
@@ -56,12 +56,12 @@ export function useArtifactTableColumns() {
         },
       }),
       column.attr("created", {
-        header: "Created",
+        header: "创建时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),
       column.attr("updated", {
-        header: "Updated",
+        header: "更新时间",
         cell: (info) => <TimestampCell value={info.getValue()} />,
         sortingFn: "datetime",
       }),
