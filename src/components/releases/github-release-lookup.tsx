@@ -5,7 +5,11 @@ import { ExternalLink } from "lucide-react"
 import PortalHelp from "@/components/portal-help"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { fetchGitHubRelease, githubRepository } from "@/lib/github-release"
+import {
+  fetchGitHubRelease,
+  githubReleaseLookupError,
+  githubRepository,
+} from "@/lib/github-release"
 
 type Result = Awaited<ReturnType<typeof fetchGitHubRelease>>
 
@@ -37,7 +41,7 @@ export default function GitHubReleaseLookup({
     lookup.variables?.repository === normalized &&
     lookup.variables?.version === version.trim()
   const release = sameInput ? lookup.data : undefined
-  const error = sameInput ? lookup.error?.message : undefined
+  const error = sameInput ? lookup.error : null
 
   return (
     <div className="min-w-0 space-y-2">
@@ -92,11 +96,7 @@ export default function GitHubReleaseLookup({
       </div>
       {error && (
         <p role="alert" className="text-sm text-destructive">
-          {error === "not-found"
-            ? "未找到这个版本的公开发行。"
-            : error === "rate-limited"
-              ? "GitHub 请求暂时受限，请稍后再试。"
-              : "获取 GitHub 发行失败。"}
+          {githubReleaseLookupError(error)}
         </p>
       )}
       {release && (

@@ -349,8 +349,9 @@ export function useGetCurrentUser() {
 export function useUpdateCurrentUser() {
   const queryClient = useQueryClient()
 
-  return useMutation<User, APIError, Schemas.Users.UpdateValues>({
-    mutationFn: async (values) => {
+  type Update = Schemas.Users.UpdateValues
+  return useMutation<User, APIError, Update | ((current: User) => Update)>({
+    mutationFn: async (update) => {
       const getResponse = await keygen.profiles.me()
 
       if (getResponse.errors) {
@@ -359,6 +360,7 @@ export function useUpdateCurrentUser() {
 
       const current = getResponse.data
 
+      const values = typeof update === "function" ? update(current) : update
       const changes = diff(
         current.attributes,
         values,

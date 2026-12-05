@@ -3,14 +3,22 @@ import { useQuery } from "@tanstack/react-query"
 import { z } from "zod"
 
 import { Button } from "@/components/ui/button"
+import ReleaseDisplayEditor from "./release-display-editor"
 import { useEnvironment } from "@/hooks/use-environment"
 import client from "@/keygen/client"
 import config from "@/keygen/config"
+import {
+  githubReleaseLink,
+  githubRepository,
+  releaseDisplayKey,
+  releaseDisplayPreference,
+} from "@/lib/github-release"
 import { useGetCurrentUser } from "@/queries/users"
 import { UserRole } from "@/types/users"
 
-const repository = import.meta.env.VITE_PORTAL_RELEASE_REPOSITORY?.trim()
-const isConfigured = !!repository && /^[\w.-]+\/[\w.-]+$/.test(repository)
+const serverRepository = githubRepository(
+  import.meta.env.VITE_PORTAL_RELEASE_REPOSITORY ?? "",
+)
 
 const observedRelease = z.object({
   release: z
@@ -24,24 +32,29 @@ const observedRelease = z.object({
 export default function PublishedRelease() {
   const { code } = useEnvironment()
   const { data: user } = useGetCurrentUser()
+  const preference = releaseDisplayPreference.safeParse(
+    user?.attributes.metadata?.[releaseDisplayKey],
+  )
+  const pinned = preference.success ? preference.data : null
   const enabled =
-    isConfigured &&
-    !config.isDemo &&
-    !code &&
-    user?.attributes.role === UserRole.Admin
+    !config.isDemo && !code && user?.attributes.role === UserRole.Admin
+  const followServer = enabled && !pinned && !!serverRepository
   const query = useQuery({
     queryKey: ["observed-release", config.id, user?.id],
     queryFn: async ({ signal }) =>
       observedRelease.parse(await client.readPortalOperations(signal)).release,
-    enabled,
+    enabled: followServer,
     gcTime: 0,
     retry: false,
     refetchInterval: 60_000,
   })
   if (!enabled) return null
 
-  const release = query.data
-  const history = `https://github.com/${repository}/releases`
+  const release = pinned ?? query.data
+  const repository = pinned?.repository ?? serverRepository
+  const history = repository && `https://github.com/${repository}/releases`
+  const releaseLink =
+    release && repository && githubReleaseLink(repository, release.tag)
 
   return (
     <section
@@ -53,10 +66,10 @@ export default function PublishedRelease() {
           <h2 className="text-sm font-semibold text-content-loud">
             GitHub 发行
           </h2>
-          {release ? (
+          {release && releaseLink ? (
             <>
               <a
-                href={`${history}/tag/${encodeURIComponent(release.tag)}`}
+                href={releaseLink}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-1 inline-flex items-center gap-1.5 text-lg font-semibold text-content-loud hover:underline"
@@ -65,16 +78,16 @@ export default function PublishedRelease() {
                 <ExternalLink className="size-3.5" aria-hidden="true" />
               </a>
               <p className="text-xs text-content-muted">
-                监测时间{" "}
+                {pinned ? "固定显示 · 同步于" : "自动跟随 · 监测于"}{" "}
                 <time dateTime={release.observedAt}>
                   {new Date(release.observedAt).toLocaleString("zh-CN")}
                 </time>
-                {query.isError && " · 本次刷新失败"}
+                {!pinned && query.isError && " · 本次刷新失败"}
               </p>
             </>
           ) : (
             <p role="status" className="mt-1 text-sm text-content-muted">
-              {query.isPending
+              {followServer && query.isPending
                 ? "正在读取发行版本…"
                 : query.isError
                   ? "获取发行版本失败。"
@@ -82,11 +95,20 @@ export default function PublishedRelease() {
             </p>
           )}
         </div>
-        <Button variant="outline" size="sm" asChild>
-          <a href={history} target="_blank" rel="noreferrer">
-            查看发行历史
-          </a>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <ReleaseDisplayEditor
+            currentRepository={repository}
+            currentTag={release?.tag ?? ""}
+            pinned={!!pinned}
+          />
+          {history && (
+            <Button variant="outline" size="sm" asChild>
+              <a href={history} target="_blank" rel="noreferrer">
+                查看发行历史
+              </a>
+            </Button>
+          )}
+        </div>
       </div>
     </section>
   )

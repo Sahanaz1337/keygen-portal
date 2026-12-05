@@ -16,6 +16,25 @@ export function githubReleaseLink(repository: string, tag: string) {
   return `https://github.com/${repository}/releases/tag/${encodeURIComponent(tag)}`
 }
 
+export function githubReleaseLookupError(error: Error | null) {
+  return error?.message === "not-found"
+    ? "未找到这个版本的公开发行。"
+    : error?.message === "rate-limited"
+      ? "GitHub 请求暂时受限，请稍后再试。"
+      : "获取 GitHub 发行失败。"
+}
+
+export const releaseDisplayKey = "portalReleaseDisplay"
+export const releaseDisplayPreference = z
+  .object({
+    repository: z.string(),
+    tag: z.string(),
+    observedAt: z.string().datetime(),
+  })
+  .refine(({ repository, tag }) => githubReleaseLink(repository, tag) !== null)
+
+export type ReleaseDisplayPreference = z.infer<typeof releaseDisplayPreference>
+
 export function readGitHubReleaseMetadata(
   metadata: Record<string, unknown> | undefined,
 ) {

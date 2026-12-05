@@ -1,4 +1,11 @@
 import PortalHelp from "@/components/portal-help"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import type { useMonitoringSettings } from "@/hooks/use-monitoring-settings"
 
 export function MonitoringSettings({
@@ -22,53 +29,79 @@ export function MonitoringSettings({
         </PortalHelp>
       </h2>
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-sm">
-          自动刷新
-          <select
-            className={field}
-            value={settings.refresh}
-            onChange={(event) => setRefresh(event.target.value)}
-          >
-            <option value={1}>每 1 分钟</option>
-            <option value={2}>每 2 分钟</option>
-            <option value={5}>每 5 分钟</option>
-            <option value={0}>手动刷新</option>
-          </select>
-        </label>
+        <div className="grid gap-1.5 text-sm">
+          <label htmlFor="monitoring-refresh">自动刷新</label>
+          <Select value={String(settings.refresh)} onValueChange={setRefresh}>
+            <SelectTrigger id="monitoring-refresh" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="1">每 1 分钟</SelectItem>
+              <SelectItem value="2">每 2 分钟</SelectItem>
+              <SelectItem value="5">每 5 分钟</SelectItem>
+              <SelectItem value="0">手动刷新</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
         {ingress && (
-          <label className="grid gap-1.5 text-sm">
-            优先显示入口
-            <select
-              className={field}
-              value={settings.firstIngress}
-              onChange={(event) => update({ firstIngress: event.target.value })}
+          <div className="grid gap-1.5 text-sm">
+            <label htmlFor="monitoring-ingress">优先显示入口</label>
+            <Select
+              value={
+                ingress.some(({ host }) => host === settings.firstIngress)
+                  ? `host:${settings.firstIngress}`
+                  : "default"
+              }
+              onValueChange={(value) =>
+                update({
+                  firstIngress: value === "default" ? "" : value.slice(5),
+                })
+              }
             >
-              <option value="">按服务器顺序</option>
-              {ingress.map(({ host, label }) => (
-                <option key={host} value={host}>
-                  {label} · {host}
-                </option>
-              ))}
-            </select>
-          </label>
+              <SelectTrigger id="monitoring-ingress" className="w-full min-w-0">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="default">按服务器顺序</SelectItem>
+                {ingress.map(({ host, label }) => (
+                  <SelectItem key={host} value={`host:${host}`}>
+                    {label} · {host}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         )}
         {databases && (
           <>
-            <label className="grid gap-1.5 text-sm">
-              显示数据库
-              <select
-                className={field}
-                value={settings.database}
-                onChange={(event) => update({ database: event.target.value })}
+            <div className="grid gap-1.5 text-sm">
+              <label htmlFor="monitoring-database">显示数据库</label>
+              <Select
+                value={
+                  databases.some(({ name }) => name === settings.database)
+                    ? `db:${settings.database}`
+                    : "all"
+                }
+                onValueChange={(value) =>
+                  update({ database: value === "all" ? "" : value.slice(3) })
+                }
               >
-                <option value="">全部数据库</option>
-                {databases.map(({ name }) => (
-                  <option key={name} value={name}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
+                <SelectTrigger
+                  id="monitoring-database"
+                  className="w-full min-w-0"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">全部数据库</SelectItem>
+                  {databases.map(({ name }) => (
+                    <SelectItem key={name} value={`db:${name}`}>
+                      {name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <label className="grid gap-1.5 text-sm">
               连接数提醒阈值（0 为关闭）
               <input

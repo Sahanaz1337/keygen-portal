@@ -5,6 +5,7 @@ import {
   githubReleaseLink,
   githubRepository,
   readGitHubReleaseMetadata,
+  releaseDisplayPreference,
 } from "./github-release"
 
 const repository = "example/toolkit"
@@ -14,6 +15,22 @@ const base = "https://github.com/example/toolkit/releases"
 afterEach(() => vi.unstubAllGlobals())
 
 describe("public GitHub release links", () => {
+  it("restores only valid account-level display preferences", () => {
+    const saved = { repository, tag, observedAt: "2026-12-01T01:02:03Z" }
+    expect(releaseDisplayPreference.parse(saved)).toEqual(saved)
+    expect(
+      releaseDisplayPreference.safeParse({
+        ...saved,
+        repository: "evil.invalid/a",
+      }).success,
+    ).toBe(false)
+    expect(
+      releaseDisplayPreference.safeParse({ ...saved, tag: "../escape" })
+        .success,
+    ).toBe(false)
+    expect(releaseDisplayPreference.safeParse(null).success).toBe(false)
+  })
+
   it("accepts repository names and repository homepages", () => {
     expect(githubRepository(repository)).toBe(repository)
     expect(githubRepository(`https://github.com/${repository}/`)).toBe(
