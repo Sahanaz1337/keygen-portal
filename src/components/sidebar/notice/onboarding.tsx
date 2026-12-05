@@ -83,8 +83,8 @@ export default function SidebarNoticeOnboarding({
       title="开始使用授权管理"
       description={
         canCreateEnvironment
-          ? "Invite teammates, configure an environment and learn how to create a product, a policy, and your first license."
-          : "Invite teammates and learn how to create a product, a policy, and your first license."
+          ? "邀请团队成员，配置环境，并学习创建产品、授权策略和卡密。"
+          : "邀请团队成员，并学习创建产品、授权策略和卡密。"
       }
       onDismiss={() => dismissOnboarding(accountId)}
       dismissLabel="Dismiss setup guide"

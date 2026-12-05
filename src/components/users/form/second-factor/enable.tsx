@@ -240,8 +240,7 @@ function SetupStep({
                 下载验证器应用
               </h3>
               <p className="text-sm text-content-muted">
-                下载并安装验证器应用，例如 <b>Authy</b>, on your phone or
-                tablet.
+                下载并安装验证器应用，例如 <b>Authy</b>，请在手机或平板上安装。
               </p>
             </div>
 
@@ -260,8 +259,7 @@ function SetupStep({
               {factor.attributes.secret != null && (
                 <div className="mt-10 space-y-2">
                   <p className="text-xs text-content-normal">
-                    Can&apos;t scan the QR code? Enter this secret key into your
-                    authenticator app or password manager instead.
+                    无法扫描二维码时，可将此密钥输入验证器或密码管理器。
                   </p>
                   <ClipboardValue value={factor.attributes.secret} />
                 </div>

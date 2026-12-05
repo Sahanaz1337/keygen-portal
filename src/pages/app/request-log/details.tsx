@@ -64,7 +64,7 @@ export default function RequestLogDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`Request Log: ${id}`} />
+      <DocumentTitle title={`请求日志 ${id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -116,7 +116,7 @@ export default function RequestLogDetails() {
                     tooltip={
                       HTTPStatusCodeDescriptions[
                         requestLog.attributes.status as HTTPStatusCode
-                      ] ?? "The HTTP response status code."
+                      ] ?? "HTTP 响应状态码。"
                     }
                     className="gap-0 px-1 font-mono text-xs hover:gap-1"
                   />

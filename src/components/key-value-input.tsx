@@ -41,7 +41,7 @@ export default function KeyValueInput<
   TFormValues extends Record<string, unknown>,
 >({
   name,
-  addLabel = "New Key/Value Pair",
+  addLabel = "添加键值对",
   keyPlaceholder = "Key",
   valuePlaceholder = "Value",
   disabled,

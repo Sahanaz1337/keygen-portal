@@ -67,6 +67,10 @@ def walk(page, base):
             )
             if urlsplit(page.url).path.rstrip("/") != f"/demo{path}".rstrip("/"):
                 raise AssertionError("Unexpected redirect")
+            if page.locator('a[href*="keygen.sh/pricing"]').count():
+                raise AssertionError("Upgrade link is present")
+            if re.search("企业版|企业方案|查看价格|EE offering", main.inner_text()):
+                raise AssertionError("Upgrade message is present")
             if errors:
                 raise AssertionError(type(errors[0]).__name__)
             if page.evaluate("document.documentElement.scrollWidth > window.innerWidth"):

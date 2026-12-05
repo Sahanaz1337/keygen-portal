@@ -163,10 +163,7 @@ export default function CheckOutMachineForm({
             submitLabel="签出设备文件"
             description="正在签出设备文件"
           >
-            <Forms.Section.Step
-              crumb="Include relationships"
-              fields={["include"]}
-            >
+            <Forms.Section.Step crumb={"包含关联信息"} fields={["include"]}>
               <Forms.Section.Card title="关联信息">
                 <FormField
                   control={form.control}
@@ -194,10 +191,7 @@ export default function CheckOutMachineForm({
               </Forms.Section.Card>
             </Forms.Section.Step>
 
-            <Forms.Section.Step
-              crumb="有效时长"
-              fields={["ttlMode", "ttl"]}
-            >
+            <Forms.Section.Step crumb="有效时长" fields={["ttlMode", "ttl"]}>
               <Forms.Section.Card title="有效时长">
                 <FormField
                   control={form.control}
@@ -207,8 +201,9 @@ export default function CheckOutMachineForm({
                       <Forms.Field.Header
                         label="有效时长（TTL）"
                         variant="stacking"
-                        tooltip="A time-to-live (TTL) defines how long before the machine file expires.
-                                  If no TTL is set, the machine file will default to a TTL of 30 days."
+                        tooltip={
+                          "有效时长（TTL）决定设备文件多久后到期。留空默认为 30 天。"
+                        }
                       >
                         <Select
                           value={field.value}
@@ -333,11 +328,11 @@ export default function CheckOutMachineForm({
                 <p>签出会生成设备文件，可解码后在离线或隔离环境使用。</p>
                 <ul className="list-inside list-disc space-y-2">
                   <li>
-                    You're currently checking out an{" "}
-                    {encryptEnabled ? "已加密" : "未加密"} 设备文件，签名算法为{" "}
+                    当前正在签出 {encryptEnabled ? "已加密" : "未加密"}{" "}
+                    设备文件，签名算法为{" "}
                     {SigningAlgorithmLabels[algorithm as SigningAlgorithm] ??
                       algorithm}
-                    {encryptEnabled && " and encrypted with AES-256-GCM"}.
+                    {encryptEnabled && "并使用 AES-256-GCM 加密"}.
                   </li>
                   {include.length > 0 && (
                     <li>设备文件将包含以下关联项。 {include.join(", ")}.</li>

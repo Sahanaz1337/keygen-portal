@@ -109,9 +109,7 @@ export default function DevelopersPage() {
                 </Motion.Resize>
               ) : (
                 <span className="text-sm text-content-subdued">
-                  Cannot access developer settings. This could be due to
-                  insufficient permissions or an issue with your account. Please
-                  contact your administrator for assistance.
+                  无法访问开发者设置。请联系管理员检查权限或账户状态。
                 </span>
               )}
             </div>
@@ -122,10 +120,8 @@ export default function DevelopersPage() {
               </h2>
               <div className="flex flex-col space-y-2 text-sm text-content-muted">
                 <p>
-                  You can use your public keys to verify certain license files,
-                  license keys, webhooks and API response signatures. Please
-                  note that formatting must be exact, newlines and all,
-                  especially for PEM encoded keys.
+                  公钥可用于验证卡密文件、签名卡密、Webhook 和 API
+                  响应的签名。复制时请保留完整格式和换行，特别是 PEM 公钥。
                 </p>
                 <p>使用复制按钮复制完整公钥。</p>
               </div>
@@ -148,9 +144,7 @@ export default function DevelopersPage() {
                   </div>
                 ) : (
                   <span className="text-sm text-content-subdued">
-                    Cannot access public keys. This could be due to insufficient
-                    permissions or an issue with your account. Please contact
-                    your administrator for assistance.
+                    无法访问公钥。请联系管理员检查权限或账户状态。
                   </span>
                 )}
               </div>

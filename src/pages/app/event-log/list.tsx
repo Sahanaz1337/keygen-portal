@@ -2,13 +2,6 @@ import { useCallback } from "react"
 import { useNavigate } from "@tanstack/react-router"
 
 import { ScrollArea } from "@/components/ui/scroll-area"
-import {
-  TableHeader,
-  TableHead,
-  TableRow,
-  TableBody,
-  TableCell,
-} from "@/components/ui/table"
 
 import { cursorFromLink, useCursorSearch } from "@/hooks/use-cursors"
 import { useEdition } from "@/hooks/use-edition"
@@ -19,116 +12,12 @@ import { type EventLog } from "@/types/event-logs"
 
 import { useListEventLogs, type EventLogFilters } from "@/queries/event-logs"
 
-import { cn } from "@/lib/utils"
-
 import * as keygen from "@/keygen"
 import * as EventLogs from "@/components/event-logs"
 import DataTable from "@/components/data-table"
 import PageFooter from "@/components/page-footer"
 import PageHeader from "@/components/page-header"
 import Pagination from "@/components/pagination"
-
-const EVENT_LOG_SKELETON_COLUMNS = [
-  "Timestamp",
-  "Event",
-  "Resource",
-  "Whodunnit",
-  "Request",
-] as const
-
-const EVENT_LOG_SKELETON_ROWS = [
-  ["w-44", "w-52", "w-28", "w-28", "w-28"],
-  ["w-40", "w-64", "w-28", "w-20", "w-28"],
-  ["w-44", "w-56", "w-20", "w-28", "w-28"],
-  ["w-36", "w-48", "w-20", "w-20", "w-28"],
-  ["w-36", "w-56", "w-28", "w-28", "w-28"],
-  ["w-36", "w-48", "w-20", "w-20", "w-28"],
-  ["w-40", "w-72", "w-28", "w-28", "w-28"],
-  ["w-44", "w-56", "w-28", "w-28", "w-28"],
-  ["w-44", "w-60", "w-28", "w-28", "w-28"],
-  ["w-40", "w-72", "w-28", "w-28", "w-28"],
-  ["w-44", "w-44", "w-28", "w-20", "w-28"],
-  ["w-44", "w-60", "w-28", "w-28", "w-28"],
-  ["w-36", "w-56", "w-28", "w-28", "w-28"],
-  ["w-44", "w-64", "w-28", "w-28", "w-28"],
-  ["w-36", "w-36", "w-28", "w-28", "w-28"],
-  ["w-40", "w-52", "w-28", "w-20", "w-28"],
-  ["w-44", "w-44", "w-28", "w-20", "w-28"],
-  ["w-44", "w-64", "w-28", "w-28", "w-28"],
-  ["w-36", "w-56", "w-28", "w-28", "w-28"],
-  ["w-36", "w-48", "w-20", "w-20", "w-28"],
-  ["w-40", "w-72", "w-28", "w-28", "w-28"],
-  ["w-44", "w-56", "w-28", "w-28", "w-28"],
-  ["w-40", "w-64", "w-28", "w-28", "w-28"],
-  ["w-36", "w-56", "w-28", "w-28", "w-28"],
-  ["w-44", "w-48", "w-28", "w-28", "w-28"],
-  ["w-44", "w-60", "w-28", "w-28", "w-20"],
-  ["w-44", "w-60", "w-28", "w-28", "w-28"],
-  ["w-40", "w-52", "w-20", "w-20", "w-28"],
-  ["w-44", "w-44", "w-28", "w-20", "w-28"],
-  ["w-36", "w-48", "w-28", "w-28", "w-20"],
-  ["w-36", "w-44", "w-20", "w-28", "w-20"],
-  ["w-24", "w-36", "w-20", "w-28", "w-20"],
-] as const
-
-function StaticSkeleton({ className }: { className?: string }) {
-  return <span className={className} />
-}
-
-function EventLogTableSkeleton() {
-  return (
-    <div className="relative min-w-full px-2">
-      <table className="min-w-full border-separate border-spacing-0 text-sm">
-        <TableHeader>
-          <TableRow>
-            {EVENT_LOG_SKELETON_COLUMNS.map((column) => (
-              <TableHead
-                key={column}
-                className="border-b border-accent bg-background text-sm select-none md:text-xs"
-              >
-                <div className="flex h-6 items-center px-1 text-xs text-content-muted">
-                  {column}
-                </div>
-              </TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {EVENT_LOG_SKELETON_ROWS.map((row, rowIndex) => (
-            <TableRow key={rowIndex} className="pointer-events-none">
-              {row.map((width, columnIndex) => (
-                <TableCell
-                  key={columnIndex}
-                  className="border-b border-accent bg-background"
-                >
-                  {columnIndex === 1 ? (
-                    <StaticSkeleton
-                      className={cn(
-                        "block h-[14px] animate-none rounded-[3px] bg-secondary/20",
-                        width,
-                      )}
-                    />
-                  ) : columnIndex === 0 ? (
-                    <StaticSkeleton
-                      className={cn("block h-3 rounded-sm bg-accent", width)}
-                    />
-                  ) : (
-                    <StaticSkeleton
-                      className={cn(
-                        "block h-5 rounded-sm bg-content-subdued/30",
-                        width,
-                      )}
-                    />
-                  )}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))}
-        </TableBody>
-      </table>
-    </div>
-  )
-}
 
 export default function EventLogList() {
   const pagination = useCursorSearch()
@@ -187,17 +76,7 @@ export default function EventLogList() {
         <EventLogs.FilterBar filters={filters} onChange={setFilters} />
       </div>
 
-      <div className="min-h-0 flex-1 overflow-hidden">
-        {isEE ? (
-          eventLogList
-        ) : (
-          <EventLogs.Upgrade className="h-full">
-            <ScrollArea className="h-full overflow-auto">
-              <EventLogTableSkeleton />
-            </ScrollArea>
-          </EventLogs.Upgrade>
-        )}
-      </div>
+      <div className="min-h-0 flex-1 overflow-hidden">{eventLogList}</div>
 
       <PageFooter>
         <Pagination

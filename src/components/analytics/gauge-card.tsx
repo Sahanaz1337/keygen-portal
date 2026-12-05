@@ -77,7 +77,7 @@ export default function GaugeCard({
                   className="-m-1 size-6 text-content-subdued hover:text-content-normal"
                 >
                   <Info className="size-3.5" />
-                  <span className="sr-only">What is {title}?</span>
+                  <span className="sr-only">了解 {title}?</span>
                 </Button>
               </TooltipTrigger>
               <TooltipContent

@@ -31,7 +31,7 @@ export function useTeamTableColumns() {
         },
       }),
       column.rel("secondFactors", {
-        header: "2FA",
+        header: "双重验证",
         cell: (info) => {
           const row = info.row.original
           return <Tables.SecondFactorCell userId={row.id} />

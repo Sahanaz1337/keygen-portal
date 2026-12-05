@@ -170,7 +170,7 @@ export default function PolicyDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`Policy: ${policy?.attributes.name || id}`} />
+      <DocumentTitle title={`授权策略 ${policy?.attributes.name || id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -591,7 +591,7 @@ export default function PolicyDetails() {
                   </CollapsibleCard>
                 )}
 
-                {isMobile && (
+                {isMobile && !keygen.config.isCE && (
                   <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
@@ -638,7 +638,9 @@ export default function PolicyDetails() {
               <TabsSwitch
                 options={[
                   { value: "overview", label: "概览", icon: Menu },
-                  { value: "events", label: "事件", icon: GitFork },
+                  ...(!keygen.config.isCE
+                    ? [{ value: "events", label: "事件", icon: GitFork }]
+                    : []),
                 ]}
               />
             </SidebarHeader>
@@ -745,15 +747,17 @@ export default function PolicyDetails() {
                 )}
               </TabsContent>
 
-              <TabsContent
-                value="events"
-                className="flex min-h-0 flex-1 flex-col p-0"
-              >
-                <EventLogs.Feed
-                  compact
-                  filters={{ resource: { type: "policy", id } }}
-                />
-              </TabsContent>
+              {!keygen.config.isCE && (
+                <TabsContent
+                  value="events"
+                  className="flex min-h-0 flex-1 flex-col p-0"
+                >
+                  <EventLogs.Feed
+                    compact
+                    filters={{ resource: { type: "policy", id } }}
+                  />
+                </TabsContent>
+              )}
             </SidebarContent>
             <SidebarFooter className="p-4">
               <Button
@@ -797,7 +801,7 @@ export default function PolicyDetails() {
       />
 
       <ConfirmationModal
-        title={`Delete ${policy?.attributes.name}`}
+        title={`删除 ${policy?.attributes.name}`}
         description="确定删除此授权策略吗？"
         open={open.delete}
         disabled={policyLoading || productLoading}

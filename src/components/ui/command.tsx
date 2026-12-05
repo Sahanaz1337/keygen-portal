@@ -42,8 +42,8 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title = "命令菜单",
+  description = "搜索命令…",
   shouldFilter,
   filter,
   value,

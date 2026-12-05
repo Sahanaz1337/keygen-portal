@@ -69,15 +69,9 @@ export default function PolicyOnboardingForm({
           >
             <div className="flex flex-col">
               <Notice className="m-4 mb-2 max-w-3xl">
-                <Notice.Title>
-                  Policies define behavior for different license types
-                </Notice.Title>
+                <Notice.Title>授权策略定义不同卡密的使用规则</Notice.Title>
                 <Notice.Description>
-                  Policies can be for a number of different things, from
-                  different "tiers" for your product (e.g. Basic vs Pro) to
-                  fine-grained feature policies. You can add more advanced
-                  policies later, but for now, let's create a simple policy to
-                  get started.
+                  授权策略可适用于不同产品档位，也可控制具体功能。先创建基础策略，之后可补充高级配置。
                 </Notice.Description>
               </Notice>
 
@@ -122,8 +116,7 @@ export default function PolicyOnboardingForm({
 
               <Notice className="mx-4 max-w-3xl">
                 <Notice.Description>
-                  Learn how to set up a policy that meets your licensing
-                  requirements by reviewing our guide{" "}
+                  参阅指南，了解如何按自己的授权需求设置策略。{" "}
                   <Button
                     asChild
                     size="link"
@@ -135,7 +128,7 @@ export default function PolicyOnboardingForm({
                       target="_blank"
                       rel="noreferrer"
                     >
-                      on choosing a licensing model
+                      选择授权模型
                     </a>
                   </Button>
                   .

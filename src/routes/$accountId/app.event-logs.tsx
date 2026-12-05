@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router"
+import * as keygen from "@/keygen"
+import { createFileRoute, notFound } from "@tanstack/react-router"
 
 import { type EventLogFilters } from "@/queries/event-logs"
 import { type EventLogResourceFilter } from "@/types/event-logs"
@@ -64,6 +65,8 @@ export const Route = createFileRoute("/$accountId/app/event-logs")({
   head: titleHead("Event Logs"),
   component: () => <Page.App.EventLogs />,
   validateSearch,
-  beforeLoad: ({ context }) =>
-    requirePermission(context.queryClient, "event-log.read"),
+  beforeLoad: ({ context }) => {
+    if (keygen.config.isCE) return notFound({ throw: true })
+    return requirePermission(context.queryClient, "event-log.read")
+  },
 })

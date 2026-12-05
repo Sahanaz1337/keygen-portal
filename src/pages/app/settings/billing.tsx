@@ -261,8 +261,7 @@ export default function BillingPage() {
                 账单
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Change plans, add or edit payment methods, edit your address,
-                add your tax ID, and view and download past receipts.
+                管理方案、付款方式和账单资料，并查看过往收据。
               </p>
             </div>
             <div className="flex h-fit justify-end overflow-hidden rounded border border-accent bg-background-1 shadow-sm dark:border-none">

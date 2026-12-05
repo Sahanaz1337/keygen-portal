@@ -275,9 +275,7 @@ export default function Learn() {
                 快速入门
               </h2>
               <p className="text-sm text-content-normal">
-                Get started with Keygen immediately by inviting teammates,
-                configuring an environment, and learning how to create a
-                product, a basic policy, and your first license.
+                邀请团队成员、配置环境，并学习创建产品、授权策略和卡密。
               </p>
             </div>
             <Carousel
@@ -287,7 +285,9 @@ export default function Learn() {
             >
               <OnboardingCard
                 title="邀请团队成员"
-                description="Teammates get their own login credentials and permissions, and can help manage your products, policies, and licenses."
+                description={
+                  "团队成员有独立账号和权限，可协助管理产品、策略和卡密。"
+                }
                 state={stepState("invite")}
                 actionLabel="邀请团队成员"
                 disabledTooltip={permissionTooltip("invite")}
@@ -311,7 +311,7 @@ export default function Learn() {
 
               <OnboardingCard
                 title="创建产品"
-                description="Products represent the items you sell, license, and distribute."
+                description={"产品用于管理你发行和授权的项目。"}
                 state={stepState("product")}
                 actionLabel="新建产品"
                 disabledTooltip={permissionTooltip("product")}
@@ -320,7 +320,7 @@ export default function Learn() {
 
               <OnboardingCard
                 title="创建授权策略"
-                description="Policies define behavior for the different license types that your product offers."
+                description={"授权策略定义产品不同卡密的使用规则。"}
                 state={stepState("policy")}
                 actionLabel="新建授权策略"
                 disabledTooltip={permissionTooltip("policy")}
@@ -338,7 +338,7 @@ export default function Learn() {
 
               <OnboardingCard
                 title="验证卡密"
-                description="Validate your license key with a live API call, and view the new license's attributes and configuration."
+                description={"通过真实 API 请求验证卡密，并查看其属性和配置。"}
                 state={stepState("validate")}
                 actionLabel="验证卡密"
                 onAction={() => {
@@ -397,9 +397,8 @@ export default function Learn() {
                 技术信息
               </h2>
               <p className="text-sm text-content-normal">
-                Learn how to integrate the Keygen API into your product, and how
-                to use the Keygen Portal to manage your products, policies, and
-                licenses.
+                了解怎样把 Keygen API
+                集成到产品，并在后台管理产品、授权策略和卡密。
               </p>
             </div>
             <Carousel>
@@ -407,8 +406,7 @@ export default function Learn() {
                 <div className="flex h-full flex-col justify-between gap-4">
                   <h3 className="font-owners-wide text-content-muted">文档</h3>
                   <p className="text-sm text-content-normal">
-                    See the official documentation and API reference, which
-                    covers everything more extensively.
+                    可查看官方文档和 API 参考，了解完整用法。
                   </p>
                   <div className="flex flex-col gap-4 md:flex-row">
                     <Button

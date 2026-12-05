@@ -89,15 +89,9 @@ export default function InviteOnboardingForm({
           <Forms.Section.Step crumb="邀请团队成员" fields={["invites"]}>
             <div className="flex flex-col gap-4 p-6">
               <Notice className="max-w-3xl">
-                <Notice.Title>
-                  Teammates get their own login credentials and permissions.
-                </Notice.Title>
+                <Notice.Title>团队成员使用各自的登录凭据和权限。</Notice.Title>
                 <Notice.Description>
-                  Having separate internal users can be helpful for managing
-                  your products, policies, and licenses without giving them full
-                  administrative access. Invited teammates will receive an email
-                  to set their password. You can also do this later from the
-                  Team page.
+                  单独的团队账户可按权限管理产品、策略和卡密。受邀成员将收到密码设置邮件。也可稍后在团队页面操作。
                 </Notice.Description>
               </Notice>
 

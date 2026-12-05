@@ -142,7 +142,7 @@ export function NumberInputSegment({
               : "bg-secondary text-white hover:text-white/75 dark:bg-secondary/20 dark:text-secondary dark:hover:text-secondary-light",
           )}
         >
-          {value || "edit..."}
+          {value || "编辑…"}
         </button>
       </PopoverTrigger>
       <PopoverContent

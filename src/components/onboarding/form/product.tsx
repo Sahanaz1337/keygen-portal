@@ -64,22 +64,12 @@ export default function ProductOnboardingForm({
           errorMessage="产品创建失败"
           submitLabel="创建产品"
         >
-          <Forms.Section.Step
-            crumb="创建产品"
-            fields={["name", "code"]}
-          >
+          <Forms.Section.Step crumb="创建产品" fields={["name", "code"]}>
             <div className="flex flex-col gap-4 p-6">
               <Notice className="max-w-3xl">
-                <Notice.Title>
-                  Products represent the items you sell, license, and
-                  distribute.
-                </Notice.Title>
+                <Notice.Title>产品用于管理你发行和授权的项目。</Notice.Title>
                 <Notice.Description>
-                  The product resource is used to segment policies and licenses,
-                  in the case where you sell multiple products. This allows you
-                  to keep licenses and policies between multiple products
-                  organized. If you don't sell more than 1 product, this will be
-                  a one-time step.
+                  可按产品管理各自的授权策略和卡密。只有一个产品时，只需设置一次。
                 </Notice.Description>
               </Notice>
 

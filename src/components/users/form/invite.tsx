@@ -9,7 +9,6 @@ import { useCreateUser, useForgotPassword } from "@/queries/users"
 
 import { usePermissions } from "@/hooks/use-permissions"
 
-import { cn } from "@/lib/utils"
 import { toast } from "@/lib/toast"
 import { permissionsForRole } from "@/lib/permissions"
 
@@ -18,7 +17,6 @@ import * as Schemas from "@/schemas"
 import * as keygen from "@/keygen"
 import * as Users from "@/components/users"
 import * as Forms from "@/components/forms"
-import * as Permissions from "@/components/permissions"
 import { Notice } from "@/components/notice"
 
 interface InviteUserFormProps {
@@ -60,7 +58,9 @@ export default function InviteUserForm({
           errorMessage="发送邀请失败"
           submitLabel="发送邀请"
           isPending={createUser.isPending || resetPassword.isPending}
-          className={cn(keygen.config.isCE ? "md:h-[70vh]!" : "md:h-[54vh]!")}
+          className={
+            keygen.config.isCE ? "md:h-auto! md:max-h-[65dvh]" : "md:h-[54vh]!"
+          }
         >
           <Forms.Section.Columns>
             <Forms.Section.Column>
@@ -77,12 +77,9 @@ export default function InviteUserForm({
             </Forms.Section.Column>
           </Forms.Section.Columns>
 
-          <Separator dashed className="my-8" />
-
-          {keygen.config.isCE ? (
-            <Permissions.Upgrade />
-          ) : (
+          {!keygen.config.isCE && (
             <>
+              <Separator dashed className="my-6" />
               <Users.Form.Fields
                 schema="invite"
                 include={["internalPermissions"]}
@@ -90,14 +87,9 @@ export default function InviteUserForm({
               />
 
               <Notice className="mt-4">
-                <Notice.Title>
-                  New teammates start with the same permissions you have.
-                </Notice.Title>
+                <Notice.Title>新成员默认继承你的权限。</Notice.Title>
                 <Notice.Description>
-                  We recommend narrowing these permissions to only what this
-                  teammate needs. Permissions required for Portal access are
-                  flagged, and removing them will lock the teammate out of
-                  Portal.
+                  请按工作需要分配权限。移除已标记的必需权限后，该成员将无法进入管理后台。
                 </Notice.Description>
               </Notice>
             </>

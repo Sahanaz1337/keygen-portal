@@ -41,7 +41,7 @@ export default function Timestamp({
   display = "relative",
   precise = false,
   hint = false,
-  emptyLabel = "Not set",
+  emptyLabel = "未设置",
   className,
 }: TimestampProps) {
   const isMobile = useMobile()

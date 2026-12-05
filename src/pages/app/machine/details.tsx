@@ -128,7 +128,7 @@ export default function MachineDetails() {
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`Machine: ${machine?.attributes.name || truncateId(id)}`}
+        title={`设备 ${machine?.attributes.name || truncateId(id)}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
@@ -574,7 +574,7 @@ export default function MachineDetails() {
                   </CollapsibleCard>
                 )}
 
-                {isMobile && (
+                {isMobile && !keygen.config.isCE && (
                   <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
@@ -621,7 +621,9 @@ export default function MachineDetails() {
               <TabsSwitch
                 options={[
                   { value: "overview", label: "概览", icon: Menu },
-                  { value: "events", label: "事件", icon: GitFork },
+                  ...(!keygen.config.isCE
+                    ? [{ value: "events", label: "事件", icon: GitFork }]
+                    : []),
                 ]}
               />
             </SidebarHeader>
@@ -655,15 +657,17 @@ export default function MachineDetails() {
                 )}
               </TabsContent>
 
-              <TabsContent
-                value="events"
-                className="flex min-h-0 flex-1 flex-col p-0"
-              >
-                <EventLogs.Feed
-                  compact
-                  filters={{ resource: { type: "machine", id } }}
-                />
-              </TabsContent>
+              {!keygen.config.isCE && (
+                <TabsContent
+                  value="events"
+                  className="flex min-h-0 flex-1 flex-col p-0"
+                >
+                  <EventLogs.Feed
+                    compact
+                    filters={{ resource: { type: "machine", id } }}
+                  />
+                </TabsContent>
+              )}
             </SidebarContent>
             <SidebarFooter className="p-4">
               <Button
@@ -690,7 +694,7 @@ export default function MachineDetails() {
       />
 
       <ConfirmationModal
-        title={`Reset heartbeat for ${machine?.attributes.name || truncateId(id)}`}
+        title={`重置心跳 ${machine?.attributes.name || truncateId(id)}`}
         description={
           machine?.attributes.requireHeartbeat
             ? `Are you sure you want to reset the heartbeat monitor for this machine? Because the policy requires a heartbeat, this will cause the machine to be deactivated automatically after ${formatTtlLabel(machine.attributes.heartbeatDuration)} unless the machine begins sending a heartbeat again.`
@@ -705,7 +709,7 @@ export default function MachineDetails() {
       />
 
       <ConfirmationModal
-        title={`Deactivate ${machine?.attributes.name || truncateId(id)}`}
+        title={`停用 ${machine?.attributes.name || truncateId(id)}`}
         description="确定停用这台设备吗？此操作无法撤销。"
         open={open.delete}
         disabled={machineLoading}

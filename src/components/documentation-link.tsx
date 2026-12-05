@@ -32,10 +32,10 @@ export default function DocumentationLink({
           target="_blank"
           rel="noreferrer"
         >
-          {children || "documentation"}
+          {children || "文档"}
         </a>
       </Button>
-      {!message && " for more information."}
+      {!message && "了解更多信息。"}
     </p>
   )
 }

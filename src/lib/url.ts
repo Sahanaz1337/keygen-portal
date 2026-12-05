@@ -7,5 +7,3 @@ export const PORTAL_SOURCE_URL = "https://github.com/keygen-sh/keygen-portal"
 
 export const TERMS_URL = "https://keygen.sh/terms"
 export const PRIVACY_URL = "https://keygen.sh/privacy"
-
-export const PRICING_URL = "https://keygen.sh/pricing"

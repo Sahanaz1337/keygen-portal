@@ -37,7 +37,7 @@ const CONTENT: Record<HeroVariant, HeroContent> = {
     headline: "Let's get you back in",
     subtitle: keygen.config.supportEmail ? (
       <span>
-        Still having issues? Reach out to{" "}
+        问题仍未解决？请联系{" "}
         <Button
           size="link"
           variant="link"

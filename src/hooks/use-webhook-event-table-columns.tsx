@@ -26,7 +26,7 @@ export function useWebhookEventTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("endpoint", {
-        header: "Endpoint",
+        header: "端点",
         cell: (info) => (
           <span className="font-mono text-xs text-content-normal">
             {info.getValue()}
@@ -61,7 +61,7 @@ export function useWebhookEventTableColumns() {
         },
       }),
       column.attr("lastResponseCode", {
-        header: "Last Response Code",
+        header: "最近响应状态码",
         cell: (info) => {
           const code = info.getValue()
 

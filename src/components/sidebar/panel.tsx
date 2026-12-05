@@ -230,7 +230,11 @@ export default function SidebarPanel(): React.ReactElement {
   const favorites = allFavorites.filter((favorite) =>
     favorite.kind === "route"
       ? allVisibleRoutes.some((route) => route.to === favorite.to)
-      : favorite.accountId === accountId,
+      : favorite.accountId === accountId &&
+        (!keygen.config.isCE ||
+          !/\/app\/(?:event-logs|request-logs|permissions)(?:[/?#]|$)/.test(
+            favorite.path,
+          )),
   )
   const hasFavorites = favorites.length > 0
 
@@ -502,7 +506,7 @@ export default function SidebarPanel(): React.ReactElement {
                           className: "bg-background-2 text-content-loud",
                         }}
                       >
-                        <span>{label}</span>
+                        <span>{portalLabel(label)}</span>
                       </Link>
                     </FavoriteReorderItem>
                   )
@@ -515,11 +519,7 @@ export default function SidebarPanel(): React.ReactElement {
         <SidebarFooter className="w-60 border-none p-4">
           <SidebarNotice.Onboarding
             fallback={
-              hasUpdate ? (
-                <SidebarNotice.NewVersion onReload={reload} />
-              ) : (
-                <SidebarNotice.Billing />
-              )
+              hasUpdate ? <SidebarNotice.NewVersion onReload={reload} /> : null
             }
           />
         </SidebarFooter>

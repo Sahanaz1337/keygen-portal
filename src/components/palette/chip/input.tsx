@@ -45,7 +45,7 @@ export default function Input({
   invalidChipIndexes,
   focusKey,
   focusSignal,
-  placeholder = "Search...",
+  placeholder = "搜索…",
   bordered = true,
   showIcon = true,
 }: InputProps) {

@@ -217,10 +217,9 @@ function EeCombobox(): React.ReactElement {
           notice={
             <Notice>
               <p>
-                You're currently authenticated in the{" "}
-                <strong>{currentEnvironment.name}</strong> environment. To
-                switch to <strong>{pendingEnvironment.name}</strong>, re-enter
-                your password.
+                当前已登录 <strong>{currentEnvironment.name}</strong>{" "}
+                环境。若要切换到 <strong>{pendingEnvironment.name}</strong>
+                ，请重新输入密码。
               </p>
             </Notice>
           }

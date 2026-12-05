@@ -68,7 +68,7 @@ export default function EventLogDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`Event Log: ${id}`} />
+      <DocumentTitle title={`事件日志 ${id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">

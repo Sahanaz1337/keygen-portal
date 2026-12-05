@@ -128,7 +128,7 @@ export default function FieldHeader({
           <div className="flex items-center gap-2">
             {(hint || optional) && (isMobile || variant === "stacking") && (
               <span className="text-xs text-content-subdued">
-                {hint ?? "Optional"}
+                {hint ?? "可选"}
               </span>
             )}
             {action}

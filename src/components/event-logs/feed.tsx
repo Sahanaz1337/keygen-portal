@@ -23,7 +23,6 @@ import Timestamp from "@/components/timestamp"
 import Pagination from "@/components/pagination"
 import GoToButton from "@/components/go-to-button"
 import ResourceLink from "@/components/resource-link"
-import EventLogsUpgrade from "@/components/event-logs/upgrade"
 
 interface EventLogFeedProps {
   filters?: EventLogFilters
@@ -184,13 +183,7 @@ export default function EventLogFeed({
     { enabled: isEE && can("event-log.read") },
   )
 
-  if (!isEE) {
-    return (
-      <EventLogsUpgrade className={cn("min-h-0 flex-1", className)}>
-        <Skeletons.EventLogs compact={compact} />
-      </EventLogsUpgrade>
-    )
-  }
+  if (!isEE) return null
 
   if (!can("event-log.read")) {
     return (

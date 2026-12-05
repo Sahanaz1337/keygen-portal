@@ -141,7 +141,7 @@ export default function TeamDetails() {
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`Team member: ${user?.attributes.fullName || user?.attributes.email || id}`}
+        title={`团队成员 ${user?.attributes.fullName || user?.attributes.email || id}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
@@ -439,7 +439,7 @@ export default function TeamDetails() {
                   </CollapsibleCard>
                 )}
 
-                {isMobile && (
+                {isMobile && !keygen.config.isCE && (
                   <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
@@ -486,7 +486,9 @@ export default function TeamDetails() {
               <TabsSwitch
                 options={[
                   { value: "overview", label: "概览", icon: Menu },
-                  { value: "events", label: "事件", icon: GitFork },
+                  ...(!keygen.config.isCE
+                    ? [{ value: "events", label: "事件", icon: GitFork }]
+                    : []),
                 ]}
               />
             </SidebarHeader>
@@ -520,15 +522,17 @@ export default function TeamDetails() {
                 )}
               </TabsContent>
 
-              <TabsContent
-                value="events"
-                className="flex min-h-0 flex-1 flex-col p-0"
-              >
-                <EventLogs.Feed
-                  compact
-                  filters={{ resource: { type: "user", id } }}
-                />
-              </TabsContent>
+              {!keygen.config.isCE && (
+                <TabsContent
+                  value="events"
+                  className="flex min-h-0 flex-1 flex-col p-0"
+                >
+                  <EventLogs.Feed
+                    compact
+                    filters={{ resource: { type: "user", id } }}
+                  />
+                </TabsContent>
+              )}
             </SidebarContent>
             <SidebarFooter className="p-4">
               <Button
@@ -551,7 +555,7 @@ export default function TeamDetails() {
       />
 
       <ConfirmationModal
-        title={`Delete ${user?.attributes.fullName || user?.attributes.email}`}
+        title={`删除 ${user?.attributes.fullName || user?.attributes.email}`}
         description="确定删除这个用户吗？此操作无法撤销，关联的卡密和设备也会被删除。"
         open={open.delete}
         disabled={userLoading}

@@ -136,7 +136,7 @@ export default function Terminal({
         console.error(error)
         setEntries((prev) => [
           ...prev,
-          { kind: "output", text: "error: command failed" },
+          { kind: "output", text: "错误：命令执行失败" },
         ])
       } finally {
         setRunning(false)

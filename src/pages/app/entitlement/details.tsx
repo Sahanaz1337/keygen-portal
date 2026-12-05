@@ -1,3 +1,4 @@
+import * as keygen from "@/keygen"
 import { useState } from "react"
 import { useParams, notFound } from "@tanstack/react-router"
 
@@ -110,9 +111,7 @@ export default function EntitlementDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle
-        title={`Entitlement: ${entitlement?.attributes.name || id}`}
-      />
+      <DocumentTitle title={`权益 ${entitlement?.attributes.name || id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -289,7 +288,9 @@ export default function EntitlementDetails() {
               <TabsSwitch
                 options={[
                   { value: "overview", label: "概览", icon: Menu },
-                  { value: "events", label: "事件", icon: GitFork },
+                  ...(!keygen.config.isCE
+                    ? [{ value: "events", label: "事件", icon: GitFork }]
+                    : []),
                 ]}
               />
             </SidebarHeader>
@@ -322,15 +323,17 @@ export default function EntitlementDetails() {
                 )}
               </TabsContent>
 
-              <TabsContent
-                value="events"
-                className="flex min-h-0 flex-1 flex-col p-0"
-              >
-                <EventLogs.Feed
-                  compact
-                  filters={{ resource: { type: "entitlement", id } }}
-                />
-              </TabsContent>
+              {!keygen.config.isCE && (
+                <TabsContent
+                  value="events"
+                  className="flex min-h-0 flex-1 flex-col p-0"
+                >
+                  <EventLogs.Feed
+                    compact
+                    filters={{ resource: { type: "entitlement", id } }}
+                  />
+                </TabsContent>
+              )}
             </SidebarContent>
             <SidebarFooter className="p-4">
               <Button
@@ -352,7 +355,7 @@ export default function EntitlementDetails() {
       />
 
       <ConfirmationModal
-        title={`Delete ${entitlement?.attributes.name}`}
+        title={`删除 ${entitlement?.attributes.name}`}
         description="确定删除此权益吗？"
         open={open.delete}
         disabled={entitlementLoading}

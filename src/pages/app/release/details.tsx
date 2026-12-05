@@ -246,7 +246,7 @@ export default function ReleaseDetails() {
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`Release: ${release?.attributes.name || truncateId(id)}`}
+        title={`版本 ${release?.attributes.name || truncateId(id)}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
@@ -643,7 +643,7 @@ export default function ReleaseDetails() {
                   </CollapsibleCard>
                 )}
 
-                {isMobile && (
+                {isMobile && !keygen.config.isCE && (
                   <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
@@ -690,7 +690,9 @@ export default function ReleaseDetails() {
               <TabsSwitch
                 options={[
                   { value: "overview", label: "概览", icon: Menu },
-                  { value: "events", label: "事件", icon: GitFork },
+                  ...(!keygen.config.isCE
+                    ? [{ value: "events", label: "事件", icon: GitFork }]
+                    : []),
                 ]}
               />
             </SidebarHeader>
@@ -722,15 +724,17 @@ export default function ReleaseDetails() {
                 )}
               </TabsContent>
 
-              <TabsContent
-                value="events"
-                className="flex min-h-0 flex-1 flex-col p-0"
-              >
-                <EventLogs.Feed
-                  compact
-                  filters={{ resource: { type: "release", id } }}
-                />
-              </TabsContent>
+              {!keygen.config.isCE && (
+                <TabsContent
+                  value="events"
+                  className="flex min-h-0 flex-1 flex-col p-0"
+                >
+                  <EventLogs.Feed
+                    compact
+                    filters={{ resource: { type: "release", id } }}
+                  />
+                </TabsContent>
+              )}
             </SidebarContent>
             <SidebarFooter className="p-4">
               <Button
@@ -752,7 +756,7 @@ export default function ReleaseDetails() {
       />
 
       <ConfirmationModal
-        title={`Delete ${release?.attributes.name || truncateId(id)}`}
+        title={`删除 ${release?.attributes.name || truncateId(id)}`}
         description="确定删除此版本吗？"
         open={open.delete}
         disabled={deleteRelease.isPending}
@@ -764,7 +768,7 @@ export default function ReleaseDetails() {
       />
 
       <ConfirmationModal
-        title={`Publish ${release?.attributes.name || truncateId(id)}`}
+        title={`发布 ${release?.attributes.name || truncateId(id)}`}
         description="确定发布此版本吗？发布后有权益的用户可访问。"
         open={open.publish}
         disabled={publishRelease.isPending}
@@ -775,7 +779,7 @@ export default function ReleaseDetails() {
       />
 
       <ConfirmationModal
-        title={`Yank ${release?.attributes.name || truncateId(id)}`}
+        title={`撤下 ${release?.attributes.name || truncateId(id)}`}
         description="确定撤下此版本吗？撤下后用户将无法访问此版本。"
         open={open.yank}
         disabled={yankRelease.isPending}

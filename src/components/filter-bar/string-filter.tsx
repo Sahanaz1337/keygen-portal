@@ -145,7 +145,7 @@ function StringInputSegment({
             <Input
               ref={inputRef}
               fieldSize="sm"
-              placeholder={placeholder ?? "Enter a value..."}
+              placeholder={placeholder ?? "输入值…"}
               value={internalValue}
               onChange={(e) => setInternalValue(e.target.value)}
               onKeyDown={(e) => {

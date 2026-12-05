@@ -624,10 +624,7 @@ function TemplatesForm({
             </BadgeGroup>
           }
         >
-          <Forms.Section.Step
-            crumb="基本属性"
-            fields={["name", "product.id"]}
-          >
+          <Forms.Section.Step crumb="基本属性" fields={["name", "product.id"]}>
             <Forms.Field.Title>
               <Policies.Form.Fields
                 schema="create"
@@ -654,8 +651,8 @@ function TemplatesForm({
             <Forms.Section.Step
               crumb={
                 selection.timing === TimingTemplates.Timed
-                  ? "Timed configuration"
-                  : "Perpetual-fallback configuration"
+                  ? "定时授权设置"
+                  : "永久回退授权设置"
               }
               fields={[
                 "duration",
@@ -698,7 +695,7 @@ function TemplatesForm({
             selection.metered.includes(MeteredTemplates.ProcessBased) ||
             selection.metered.includes(MeteredTemplates.LeaseBased)) && (
             <Forms.Section.Step
-              crumb="Node-locked configuration"
+              crumb={"设备绑定设置"}
               fields={[
                 "maxMachines",
                 "maxCores",
@@ -759,10 +756,7 @@ function TemplatesForm({
           )}
 
           {selection.access.includes(AccessTemplates.UserLocked) && (
-            <Forms.Section.Step
-              crumb="User-locked configuration"
-              fields={["maxUsers"]}
-            >
+            <Forms.Section.Step crumb={"用户绑定设置"} fields={["maxUsers"]}>
               <Forms.Section.Card title="用户限额">
                 <Policies.Form.Fields schema="create" include={["maxUsers"]} />
               </Forms.Section.Card>
@@ -843,7 +837,7 @@ function TemplatesForm({
 
           {selection.metered.includes(MeteredTemplates.FeatureBased) && (
             <Forms.Section.Step
-              crumb="Feature-based configuration"
+              crumb={"功能授权设置"}
               fields={["entitlements.attach", "entitlements.create"]}
             >
               <Forms.Section.Card title="权益">
@@ -858,10 +852,7 @@ function TemplatesForm({
           )}
 
           {selection.metered.includes(MeteredTemplates.UsageBased) && (
-            <Forms.Section.Step
-              crumb="Usage-based configuration"
-              fields={["maxUses"]}
-            >
+            <Forms.Section.Step crumb={"按用量授权设置"} fields={["maxUses"]}>
               <Forms.Section.Card title="使用限额">
                 <Policies.Form.Fields schema="create" include={["maxUses"]} />
               </Forms.Section.Card>
@@ -1003,7 +994,7 @@ function ScratchForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Timed attributes"
+            crumb={"定时授权属性"}
             fields={[
               "duration",
               "transferStrategy",
@@ -1032,7 +1023,7 @@ function ScratchForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Node-locked attributes"
+            crumb={"设备绑定属性"}
             fields={[
               "requireHeartbeat",
               "heartbeatDuration",
@@ -1083,7 +1074,7 @@ function ScratchForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Requirements"
+            crumb={"要求"}
             fields={[
               "strict",
               "floating",
@@ -1141,7 +1132,7 @@ function ScratchForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step
-            crumb="Scope"
+            crumb={"作用域"}
             fields={[
               "requireProductScope",
               "requirePolicyScope",

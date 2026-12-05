@@ -82,7 +82,7 @@ export default function TeamPage() {
             <p className="mt-0.25 text-sm text-content-subdued">
               Invite up to
               <Badge className="mx-1.5 min-h-4 min-w-4 text-xs text-content-muted">
-                {maxAdmins ?? "Unlimited"}
+                {maxAdmins ?? "不限"}
               </Badge>
               while on the
               <Badge className="mx-1.5 min-h-4 min-w-4 text-xs text-content-muted">
@@ -105,7 +105,7 @@ export default function TeamPage() {
           <span>
             Invite up to
             <Badge className="mx-1.5 min-h-4 min-w-4 text-xs text-content-muted">
-              {maxAdmins ?? "Unlimited"}
+              {maxAdmins ?? "不限"}
             </Badge>
             while on the
             <Badge className="mx-1.5 min-h-4 min-w-4 text-xs text-content-muted">

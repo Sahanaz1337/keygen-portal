@@ -112,7 +112,7 @@ export default function PackageDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`Package: ${pkg?.attributes.name}`} />
+      <DocumentTitle title={`软件包 ${pkg?.attributes.name}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -326,7 +326,7 @@ export default function PackageDetails() {
                   </CollapsibleCard>
                 )}
 
-                {isMobile && (
+                {isMobile && !keygen.config.isCE && (
                   <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
@@ -373,7 +373,9 @@ export default function PackageDetails() {
               <TabsSwitch
                 options={[
                   { value: "overview", label: "概览", icon: Menu },
-                  { value: "events", label: "事件", icon: GitFork },
+                  ...(!keygen.config.isCE
+                    ? [{ value: "events", label: "事件", icon: GitFork }]
+                    : []),
                 ]}
               />
             </SidebarHeader>
@@ -405,15 +407,17 @@ export default function PackageDetails() {
                 )}
               </TabsContent>
 
-              <TabsContent
-                value="events"
-                className="flex min-h-0 flex-1 flex-col p-0"
-              >
-                <EventLogs.Feed
-                  compact
-                  filters={{ resource: { type: "package", id } }}
-                />
-              </TabsContent>
+              {!keygen.config.isCE && (
+                <TabsContent
+                  value="events"
+                  className="flex min-h-0 flex-1 flex-col p-0"
+                >
+                  <EventLogs.Feed
+                    compact
+                    filters={{ resource: { type: "package", id } }}
+                  />
+                </TabsContent>
+              )}
             </SidebarContent>
             <SidebarFooter className="p-4">
               <Button
@@ -435,7 +439,7 @@ export default function PackageDetails() {
       />
 
       <ConfirmationModal
-        title={`Delete ${pkg?.attributes.name}`}
+        title={`删除 ${pkg?.attributes.name}`}
         description="确定删除此软件包吗？其版本和发行文件也会立即删除。"
         open={open.delete}
         disabled={deletePackage.isPending}

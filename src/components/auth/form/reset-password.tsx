@@ -94,7 +94,7 @@ export default function ResetPasswordForm() {
       } else if (pointer.toLowerCase().includes("password")) {
         form.setError("password", {
           type: "manual",
-          message: apiError?.detail || "Please choose a different password.",
+          message: apiError?.detail || "请选择其他密码。",
         })
       } else if (apiError?.code === AuthErrorCode.EnvironmentInvalid) {
         toast({ message: "找不到环境。", variant: "error" })

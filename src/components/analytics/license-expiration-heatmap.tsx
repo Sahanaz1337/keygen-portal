@@ -403,7 +403,7 @@ export default function LicenseExpirationHeatmap({
             {!isMobile && !expanded && (
               <div className="group flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm">
                 <span className="min-w-0 flex-1 truncate text-content-muted">
-                  Click to load licenses…
+                  点击加载卡密…
                 </span>
               </div>
             )}

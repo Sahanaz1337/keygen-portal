@@ -1,6 +1,5 @@
 import { useState } from "react"
 
-import { Button } from "@/components/ui/button"
 import {
   Tooltip,
   TooltipContent,
@@ -37,7 +36,6 @@ import {
   HEATMAP_RANGE_OPTIONS,
   LEADERBOARD_RANGE_OPTIONS,
 } from "@/lib/analytics"
-import { PRICING_URL } from "@/lib/url"
 
 import GaugeCard from "./gauge-card"
 import CommunityAnalytics from "./community-analytics"
@@ -54,16 +52,6 @@ const requestUsagePercentFormatter = new Intl.NumberFormat(undefined, {
   style: "percent",
 })
 
-function UpgradeButton() {
-  return (
-    <Button size="sm" asChild>
-      <a href={PRICING_URL} target="_blank" rel="noreferrer">
-        查看价格
-      </a>
-    </Button>
-  )
-}
-
 function AnalyticsPermissionLockedOverlay() {
   return (
     <LockedOverlay
@@ -74,25 +62,6 @@ function AnalyticsPermissionLockedOverlay() {
     >
       <Skeletons.AnalyticsCharts.Dashboard static />
     </LockedOverlay>
-  )
-}
-
-function AnalyticsUpgrade({ upgradeRequired }: { upgradeRequired: boolean }) {
-  const title = upgradeRequired
-    ? "Analytics is a paid offering"
-    : "Analytics is an EE offering"
-  const description = upgradeRequired
-    ? "View historical analytics across your account. Upgrade to a paid tier to unlock deeper insights."
-    : "View historical analytics across your account. Upgrade to Keygen EE to unlock deeper insights."
-
-  return (
-    <LockedOverlay
-      sticky
-      icon={<Lock className="size-4" />}
-      title={title}
-      description={description}
-      action={<UpgradeButton />}
-    />
   )
 }
 
@@ -116,7 +85,7 @@ function RequestUsageSummary({
     <>
       <span className="flex items-center justify-end gap-1 text-xs leading-snug font-normal text-content-subdued">
         <span className="text-right">
-          You've made{" "}
+          今日已发送{" "}
           <span className="font-semibold text-content-muted">
             {formattedCount}
           </span>{" "}
@@ -127,7 +96,7 @@ function RequestUsageSummary({
               <span className="font-semibold text-content-muted">
                 {formattedPercent}
               </span>{" "}
-              of your daily limit of{" "}
+              每日上限{" "}
               <span className="font-semibold text-content-muted">
                 {formattedLimit}
               </span>
@@ -144,15 +113,14 @@ function RequestUsageSummary({
             align="end"
             className="max-w-64 bg-background-4 text-pretty text-content-muted"
           >
-            These stats are not account-wide but per-environment. You're
-            currently viewing activity for the{" "}
+            当前显示以下环境的活动数据。{" "}
             {environmentName != null ? (
               <span className="font-semibold">{environmentName}</span>
             ) : (
               "全局"
             )}{" "}
-            environment.
-            {hasLimit && " Your limit applies to all environments combined."}
+            环境。
+            {hasLimit && "限额按全部环境合计。"}
           </TooltipContent>
         </Tooltip>
       </span>
@@ -165,14 +133,12 @@ function AnalyticsContent({
   canUseActivity,
   canUseEvents,
   canUseLeaderboards,
-  upgradeRequired,
   requestDailyLimit,
 }: {
   canUseGaugeSparks: boolean
   canUseActivity: boolean
   canUseEvents: boolean
   canUseLeaderboards: boolean
-  upgradeRequired: boolean
   requestDailyLimit?: number | null
 }) {
   const isMobile = useMobile()
@@ -216,11 +182,6 @@ function AnalyticsContent({
     0,
   )
   const showRequestUsage = activityCanLoad && !requestGaugeLoading
-  const hasLockedAnalytics =
-    !canUseActivity || !canUseEvents || !canUseLeaderboards
-  const shouldShowAnalyticsUpgrade =
-    hasLockedAnalytics && activityVisibility.hasEntered
-
   return (
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -270,20 +231,17 @@ function AnalyticsContent({
       </section>
 
       <div className="relative">
-        {shouldShowAnalyticsUpgrade && (
-          <AnalyticsUpgrade upgradeRequired={upgradeRequired} />
-        )}
-
         <div className="space-y-6">
-          <section ref={activityVisibility.ref} className="space-y-3">
-            <SectionHeader
-              title="请求与验证"
-              icon={Activity}
-              rangeDays={activityRangeDays}
-              options={SPARK_RANGE_OPTIONS}
-              onRangeChange={setActivityRangeSelection}
-            />
-            {canUseActivity ? (
+          {canUseActivity && (
+            <section ref={activityVisibility.ref} className="space-y-3">
+              <SectionHeader
+                title="请求与验证"
+                icon={Activity}
+                rangeDays={activityRangeDays}
+                options={SPARK_RANGE_OPTIONS}
+                onRangeChange={setActivityRangeSelection}
+              />
+
               <div className="grid gap-4 xl:grid-cols-2">
                 <ActivityChart
                   title="请求"
@@ -309,43 +267,39 @@ function AnalyticsContent({
                   isLoading={!activityCanLoad || validationsLoading}
                 />
               </div>
-            ) : (
-              <Skeletons.AnalyticsCharts.Activity />
-            )}
-          </section>
+            </section>
+          )}
 
-          <section ref={eventVisibility.ref} className="space-y-3">
-            <SectionHeader
-              title="事件"
-              icon={Activity}
-              rangeDays={eventRangeDays}
-              options={SPARK_RANGE_OPTIONS}
-              onRangeChange={setEventRangeDays}
-            />
-            {canUseEvents ? (
+          {canUseEvents && (
+            <section ref={eventVisibility.ref} className="space-y-3">
+              <SectionHeader
+                title="事件"
+                icon={Activity}
+                rangeDays={eventRangeDays}
+                options={SPARK_RANGE_OPTIONS}
+                onRangeChange={setEventRangeDays}
+              />
+
               <EventCharts range={eventRange} enabled={eventCanLoad} />
-            ) : (
-              <Skeletons.AnalyticsCharts.Events />
-            )}
-          </section>
+            </section>
+          )}
 
-          <section ref={leaderboardVisibility.ref} className="space-y-3">
-            <SectionHeader
-              title="统计排行"
-              icon={BarChart3}
-              rangeDays={leaderboardRangeDays}
-              options={LEADERBOARD_RANGE_OPTIONS}
-              onRangeChange={setLeaderboardRangeDays}
-            />
-            {canUseLeaderboards ? (
+          {canUseLeaderboards && (
+            <section ref={leaderboardVisibility.ref} className="space-y-3">
+              <SectionHeader
+                title="统计排行"
+                icon={BarChart3}
+                rangeDays={leaderboardRangeDays}
+                options={LEADERBOARD_RANGE_OPTIONS}
+                onRangeChange={setLeaderboardRangeDays}
+              />
+
               <Leaderboards
                 range={leaderboardRange}
                 enabled={leaderboardCanLoad}
               />
-            ) : (
-              <Skeletons.AnalyticsCharts.Leaderboards />
-            )}
-          </section>
+            </section>
+          )}
         </div>
       </div>
     </div>
@@ -384,7 +338,6 @@ export default function Dashboard() {
       canUseActivity={!isCE}
       canUseEvents={!isCE && !isFreePlan}
       canUseLeaderboards={!isCE && !isFreePlan}
-      upgradeRequired={isFreePlan}
       requestDailyLimit={isCloud ? plan?.attributes.maxReqs : null}
     />
   )

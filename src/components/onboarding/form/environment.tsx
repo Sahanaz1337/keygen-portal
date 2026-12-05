@@ -70,10 +70,7 @@ export default function EnvironmentOnboardingForm({
           errorMessage="环境创建失败"
           submitLabel="提交"
         >
-          <Forms.Section.Step
-            crumb="环境属性"
-            fields={["name", "code"]}
-          >
+          <Forms.Section.Step crumb="环境属性" fields={["name", "code"]}>
             <Notice className="m-4 mb-0 max-w-3xl">
               <Notice.Title>可用环境隔离生产数据与集成测试数据。</Notice.Title>
               <Notice.Description>
@@ -100,9 +97,7 @@ export default function EnvironmentOnboardingForm({
                 />
                 <Notice className="mt-4 w-fit">
                   <Notice.Description>
-                    The code is a unique identifier for the environment, and is
-                    typically used in API requests to specify which environment
-                    to use.
+                    环境代码是唯一标识，可在 API 请求中指定所用环境。
                   </Notice.Description>
                 </Notice>
               </>
@@ -111,9 +106,9 @@ export default function EnvironmentOnboardingForm({
             <DocumentationLink
               page="environments"
               section="isolation-strategies"
-              message="For more information on isolation strategies and their effects, see"
+              message={"了解隔离策略及其影响，请参阅"}
             >
-              Notes on isolation.
+              隔离说明。
             </DocumentationLink>
           </Forms.Section.Step>
         </Forms.Layout.Wizard>

@@ -11,7 +11,7 @@ interface FormsSectionToggledProps {
 }
 
 export default function FormsSectionToggled({
-  label = "Advanced configuration",
+  label = "高级配置",
   children,
 }: FormsSectionToggledProps) {
   const [showAdvanced, setShowAdvanced] = useState(false)

@@ -12,7 +12,6 @@ import { settleRelationships } from "@/lib/relationships"
 
 import * as keygen from "@/keygen"
 import * as Forms from "@/components/forms"
-import * as Permissions from "@/components/permissions"
 import * as Users from "@/components/users"
 import DocumentationLink from "@/components/documentation-link"
 
@@ -78,10 +77,7 @@ export default function CreateUserForm({
           description="新建用户"
           errorMessage="用户创建失败"
         >
-          <Forms.Section.Step
-            crumb="账户属性"
-            fields={["email", "password"]}
-          >
+          <Forms.Section.Step crumb="账户属性" fields={["email", "password"]}>
             <Forms.Field.Title>
               <Users.Form.Fields
                 schema="create"
@@ -129,26 +125,21 @@ export default function CreateUserForm({
             <DocumentationLink page="users" />
           </Forms.Section.Step>
 
-          <Forms.Section.Step crumb="用户权限" fields={["permissions"]}>
-            <Forms.Section.Card title="用户权限">
-              {keygen.config.isCE ? (
-                <Permissions.Upgrade />
-              ) : (
+          {!keygen.config.isCE && (
+            <Forms.Section.Step crumb="用户权限" fields={["permissions"]}>
+              <Forms.Section.Card title="用户权限">
                 <Users.Form.Fields
                   schema="create"
                   include={["permissions"]}
                   fieldVariant="stacking"
                 />
-              )}
-            </Forms.Section.Card>
+              </Forms.Section.Card>
 
-            <DocumentationLink page="users" />
-          </Forms.Section.Step>
+              <DocumentationLink page="users" />
+            </Forms.Section.Step>
+          )}
 
-          <Forms.Section.Step
-            crumb="附加设置"
-            fields={["groupId", "metadata"]}
-          >
+          <Forms.Section.Step crumb="附加设置" fields={["groupId", "metadata"]}>
             <Forms.Section.Card title="附加设置">
               <Forms.Section.Columns>
                 <Forms.Section.Column>

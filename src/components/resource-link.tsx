@@ -178,7 +178,7 @@ export interface ResourceLinkProps {
 
 export default function ResourceLink({
   linkage,
-  emptyLabel = "None",
+  emptyLabel = "无",
   buttonClassName,
   truncate,
 }: ResourceLinkProps): ReactElement {

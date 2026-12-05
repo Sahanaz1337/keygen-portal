@@ -16,7 +16,6 @@ import { toast } from "@/lib/toast"
 
 import * as Forms from "@/components/forms"
 import * as Products from "@/components/products"
-import * as Permissions from "@/components/permissions"
 import DocumentationLink from "@/components/documentation-link"
 import { BadgeGroup, BadgeGroupItem } from "@/components/badge-group"
 
@@ -145,29 +144,21 @@ export default function CreateProductForm({
             <DocumentationLink page="products" />
           </Forms.Section.Step>
 
-          <Forms.Section.Step
-            crumb="产品权限"
-            fields={["permissions"]}
-          >
-            <Forms.Section.Card title="产品权限">
-              {keygen.config.isCE ? (
-                <Permissions.Upgrade />
-              ) : (
+          {!keygen.config.isCE && (
+            <Forms.Section.Step crumb="产品权限" fields={["permissions"]}>
+              <Forms.Section.Card title="产品权限">
                 <Products.Form.Fields
                   schema="create"
                   include={["permissions"]}
                   fieldVariant="stacking"
                 />
-              )}
-            </Forms.Section.Card>
+              </Forms.Section.Card>
 
-            <DocumentationLink page="products" />
-          </Forms.Section.Step>
+              <DocumentationLink page="products" />
+            </Forms.Section.Step>
+          )}
 
-          <Forms.Section.Step
-            crumb="附加设置"
-            fields={["metadata"]}
-          >
+          <Forms.Section.Step crumb="附加设置" fields={["metadata"]}>
             <Forms.Section.Card title="附加设置">
               <Products.Form.Fields
                 schema="create"

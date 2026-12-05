@@ -33,11 +33,11 @@ export const MetadataSchema = z.record(MetadataValueSchema).default({})
 export type MetadataType = (typeof METADATA_TYPES)[number]
 
 export const MetadataTypeLabels: Readonly<Record<MetadataType, string>> = {
-  string: "String",
-  integer: "Integer",
-  float: "Float",
-  boolean: "Boolean",
-  null: "Null",
+  string: "文本",
+  integer: "整数",
+  float: "小数",
+  boolean: "布尔值",
+  null: "空值",
   json: "JSON",
 } as const
 

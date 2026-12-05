@@ -5,7 +5,7 @@ interface EmptyCellProps {
 }
 
 export default function EmptyCell({
-  label = "Not set",
+  label = "未设置",
 }: EmptyCellProps): React.ReactElement {
   return <Badge variant="disabled">{label}</Badge>
 }

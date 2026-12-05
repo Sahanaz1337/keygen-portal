@@ -430,7 +430,7 @@ function SignatureField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="Ed25519ph signature (base64)"
+                placeholder={"Ed25519ph 签名（Base64）"}
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -470,7 +470,7 @@ function ChecksumField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="SHA-512 checksum (base64)"
+                placeholder={"SHA-512 校验和（Base64）"}
                 autoFocus={autoFocus}
                 autoComplete="off"
               />

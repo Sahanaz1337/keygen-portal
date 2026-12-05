@@ -68,9 +68,7 @@ export default function LicenseOnboardingForm({
               <Notice className="m-4 mb-2 max-w-3xl">
                 <Notice.Title>卡密控制产品访问权限</Notice.Title>
                 <Notice.Description>
-                  Each license resource will implement a policy, which will
-                  define the "rules" which that license must follow to remain
-                  valid.
+                  每张卡密遵循一项授权策略。该策略定义卡密生效所需的规则。
                 </Notice.Description>
               </Notice>
 

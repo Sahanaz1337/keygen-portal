@@ -33,7 +33,7 @@ export default function PolicyEntitlementsDialog({
   id,
   open,
   onOpenChange,
-  title = "Policy entitlements",
+  title = "策略权益",
 }: PolicyEntitlementsDialogProps) {
   const { page, setPage } = usePagination()
   const { cursor, goToPage } = useCursors(page, setPage)

@@ -119,7 +119,7 @@ export default function ProductDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`Product: ${product?.attributes.name || id}`} />
+      <DocumentTitle title={`产品 ${product?.attributes.name || id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -414,7 +414,7 @@ export default function ProductDetails() {
                   </CollapsibleCard>
                 )}
 
-                {isMobile && (
+                {isMobile && !keygen.config.isCE && (
                   <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
@@ -461,7 +461,9 @@ export default function ProductDetails() {
               <TabsSwitch
                 options={[
                   { value: "overview", label: "概览", icon: Menu },
-                  { value: "events", label: "事件", icon: GitFork },
+                  ...(!keygen.config.isCE
+                    ? [{ value: "events", label: "事件", icon: GitFork }]
+                    : []),
                 ]}
               />
             </SidebarHeader>
@@ -493,15 +495,17 @@ export default function ProductDetails() {
                 )}
               </TabsContent>
 
-              <TabsContent
-                value="events"
-                className="flex min-h-0 flex-1 flex-col p-0"
-              >
-                <EventLogs.Feed
-                  compact
-                  filters={{ resource: { type: "product", id } }}
-                />
-              </TabsContent>
+              {!keygen.config.isCE && (
+                <TabsContent
+                  value="events"
+                  className="flex min-h-0 flex-1 flex-col p-0"
+                >
+                  <EventLogs.Feed
+                    compact
+                    filters={{ resource: { type: "product", id } }}
+                  />
+                </TabsContent>
+              )}
             </SidebarContent>
             <SidebarFooter className="p-4">
               <Button
@@ -523,7 +527,7 @@ export default function ProductDetails() {
       />
 
       <ConfirmationModal
-        title={`Delete ${product?.attributes.name}`}
+        title={`删除 ${product?.attributes.name}`}
         description="确定删除此产品吗？"
         open={open.delete}
         disabled={deleteProduct.isPending}

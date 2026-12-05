@@ -15,7 +15,6 @@ import { recordToMetadataPairs } from "@/schemas/metadata"
 
 import * as keygen from "@/keygen"
 import * as Forms from "@/components/forms"
-import * as Permissions from "@/components/permissions"
 import * as Products from "@/components/products"
 
 interface EditProductFormProps {
@@ -65,7 +64,8 @@ export default function EditProductForm({
       <Forms.Container.Dialog
         open={open}
         onOpenChange={onOpenChange}
-        size={keygen.config.isCE ? "fullscreen" : "default"}
+        dialogTitle="编辑产品"
+        className="md:w-[min(52rem,calc(100vw-2rem))]"
       >
         <Forms.Layout.Sheet
           title="编辑产品"
@@ -73,9 +73,9 @@ export default function EditProductForm({
           errorMessage="产品更新失败"
           isPending={updateProduct.isPending}
           submitLabel="更新"
-          size={keygen.config.isCE ? "fullscreen" : "default"}
+          className="md:h-auto! md:max-h-[65dvh]"
         >
-          <Forms.Section.Columns title="属性">
+          <Forms.Section.Columns title="基本信息">
             <Forms.Section.Column>
               <Products.Form.Fields
                 schema="edit"
@@ -92,20 +92,18 @@ export default function EditProductForm({
             </Forms.Section.Column>
           </Forms.Section.Columns>
 
-          <Separator className="my-8" />
+          <Separator className="my-5" />
 
           <Forms.Section.Columns>
-            <Forms.Section.Column>
-              {keygen.config.isCE ? (
-                <Permissions.Upgrade />
-              ) : (
+            {!keygen.config.isCE && (
+              <Forms.Section.Column>
                 <Products.Form.Fields
                   schema="edit"
                   include={["permissions"]}
                   fieldVariant="stacking"
                 />
-              )}
-            </Forms.Section.Column>
+              </Forms.Section.Column>
+            )}
             <Forms.Section.Column>
               <Products.Form.Fields
                 schema="edit"

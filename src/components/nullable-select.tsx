@@ -33,7 +33,7 @@ export default function NullableSelect<T extends string>({
   onChange,
   invalid,
   clearLabel = "Clear",
-  placeholder = "Select one...",
+  placeholder = "请选择…",
   className,
   disabled = false,
   disabledTooltip,

@@ -46,7 +46,7 @@ export default function MetadataInput<
   TFormValues extends Record<string, unknown>,
 >({
   name,
-  label = "Metadata",
+  label = "元数据",
   tooltip,
   optional,
   disabled,

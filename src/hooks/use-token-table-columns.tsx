@@ -21,7 +21,7 @@ export function useTokenTableColumns() {
         cell: (info) => <ClipboardButton value={info.getValue()} />,
       }),
       column.attr("kind", {
-        header: "Type",
+        header: "类型",
         cell: (info) => {
           const kind = info.getValue()
           return (

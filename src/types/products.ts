@@ -57,12 +57,12 @@ export type ProductsListResponse = APIResponse<Product[]>
 export const ProductAttributeDescriptions: Readonly<
   Record<keyof Writable<ProductAttributes>, string>
 > = {
-  name: "A human-readable name for the product.",
-  code: "This can be used to lookup the product by a human-readable identifier.",
-  distributionStrategy: "The distribution strategy for releases.",
+  name: "用于显示的产品名称。",
+  code: "可使用此代码查询产品。",
+  distributionStrategy: "控制版本的分发方式。",
   url: "",
   platforms: "",
-  permissions: "The permissions for the product.",
+  permissions: "产品具备的权限。",
   metadata:
     "Store arbitrary key/value data on the product for book keeping purposes, additional product info, etc.",
 } as const
@@ -75,8 +75,7 @@ export const ProductFormFieldDescriptions: typeof ProductAttributeDescriptions =
 export const ProductCreateFormFieldDescriptions: typeof ProductFormFieldDescriptions =
   {
     ...ProductFormFieldDescriptions,
-    permissions:
-      "The permissions for the product. Leave blank to use defaults.",
+    permissions: "产品具备的权限。 Leave blank to use defaults.",
   }
 
 export const ProductEditFormFieldDescriptions: typeof ProductFormFieldDescriptions =

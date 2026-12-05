@@ -123,7 +123,7 @@ export default function General() {
 
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                You
+                你自己
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
                 管理个人设置和资料。

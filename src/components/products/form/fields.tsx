@@ -239,7 +239,7 @@ function UrlField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="URL"
+            label="网址"
             variant={fieldVariant}
             tooltip={descriptions.url}
             optional

@@ -33,7 +33,7 @@ export default function LicenseEntitlementsDialog({
   id,
   open,
   onOpenChange,
-  title = "License entitlements",
+  title = "卡密权益",
 }: LicenseEntitlementsDialogProps) {
   const { page, setPage } = usePagination()
   const { cursor, goToPage } = useCursors(page, setPage)

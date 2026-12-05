@@ -136,7 +136,7 @@ export function DatePickerSegment({
               : "bg-secondary text-white hover:text-white/75 dark:bg-secondary/20 dark:text-secondary dark:hover:text-secondary-light",
           )}
         >
-          {displayValue || "select..."}
+          {displayValue || "请选择…"}
         </button>
       </PopoverTrigger>
       <PopoverContent

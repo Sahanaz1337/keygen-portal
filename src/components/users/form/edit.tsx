@@ -15,7 +15,6 @@ import { toast } from "@/lib/toast"
 import { recordToMetadataPairs } from "@/schemas/metadata"
 
 import * as Forms from "@/components/forms"
-import * as Permissions from "@/components/permissions"
 import * as Users from "@/components/users"
 
 interface EditUserFormProps {
@@ -107,17 +106,15 @@ export default function EditUserForm({
           <Separator className="my-8" />
 
           <Forms.Section.Columns>
-            <Forms.Section.Column>
-              {keygen.config.isCE ? (
-                <Permissions.Upgrade />
-              ) : (
+            {!keygen.config.isCE && (
+              <Forms.Section.Column>
                 <Users.Form.Fields
                   schema="edit"
                   include={[isInternal ? "internalPermissions" : "permissions"]}
                   fieldVariant="stacking"
                 />
-              )}
-            </Forms.Section.Column>
+              </Forms.Section.Column>
+            )}
             <Forms.Section.Column>
               <Users.Form.Fields
                 schema="edit"

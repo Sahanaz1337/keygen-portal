@@ -78,7 +78,7 @@ export interface ResourceConfig<T extends SearchOption = SearchOption> {
 export const licensesConfig: ResourceConfig<License> = {
   getLabel: getLicenseLabel,
   placeholder: "选择卡密…",
-  searchPlaceholder: "Search by ID or name...",
+  searchPlaceholder: "按 ID 或名称搜索…",
   emptyMessage: (
     <span className="flex items-center gap-2">
       暂无卡密
@@ -98,7 +98,7 @@ export const licensesConfig: ResourceConfig<License> = {
 export const groupsConfig: ResourceConfig<Group> = {
   getLabel: getGroupLabel,
   placeholder: "选择分组…",
-  searchPlaceholder: "Search by ID or name...",
+  searchPlaceholder: "按 ID 或名称搜索…",
   emptyMessage: (
     <span className="flex items-center gap-2">
       暂无分组
@@ -118,7 +118,7 @@ export const groupsConfig: ResourceConfig<Group> = {
 export const usersConfig: ResourceConfig<User> = {
   getLabel: getUserLabel,
   placeholder: "选择所有者…",
-  searchPlaceholder: "Search by ID, email, or name...",
+  searchPlaceholder: "按 ID、邮箱或名称搜索…",
   emptyMessage: (
     <span className="flex items-center gap-2">
       暂无用户
@@ -144,7 +144,7 @@ export const usersConfig: ResourceConfig<User> = {
 export const machinesConfig: ResourceConfig<Machine> = {
   getLabel: getMachineLabel,
   placeholder: "选择设备…",
-  searchPlaceholder: "Search by ID, name, or fingerprint...",
+  searchPlaceholder: "按 ID、名称或指纹搜索…",
   emptyMessage: (
     <span className="flex items-center gap-2">
       暂无设备
@@ -164,7 +164,7 @@ export const machinesConfig: ResourceConfig<Machine> = {
 export const entitlementsConfig: ResourceConfig<Entitlement> = {
   getLabel: getNamedLabel,
   placeholder: "选择权益…",
-  searchPlaceholder: "Search by ID, name, or code...",
+  searchPlaceholder: "按 ID、名称或代码搜索…",
   emptyMessage: (
     <span className="flex items-center gap-2">
       暂无权益
@@ -184,7 +184,7 @@ export const entitlementsConfig: ResourceConfig<Entitlement> = {
 export const productsConfig: ResourceConfig<Product> = {
   getLabel: getNamedLabel,
   placeholder: "选择产品…",
-  searchPlaceholder: "Search by ID or name...",
+  searchPlaceholder: "按 ID 或名称搜索…",
   emptyMessage: (
     <span className="flex items-center gap-2">
       暂无产品
@@ -204,7 +204,7 @@ export const productsConfig: ResourceConfig<Product> = {
 export const policiesConfig: ResourceConfig<Policy> = {
   getLabel: getNamedLabel,
   placeholder: "选择授权策略…",
-  searchPlaceholder: "Search by ID or name...",
+  searchPlaceholder: "按 ID 或名称搜索…",
   emptyMessage: (
     <span className="flex items-center gap-2">
       暂无授权策略
@@ -224,7 +224,7 @@ export const policiesConfig: ResourceConfig<Policy> = {
 export const packagesConfig: ResourceConfig<Package> = {
   getLabel: getPackageLabel,
   placeholder: "选择软件包…",
-  searchPlaceholder: "Search by ID or name...",
+  searchPlaceholder: "按 ID 或名称搜索…",
   emptyMessage: (
     <span className="flex items-center gap-2">
       暂无软件包
@@ -255,7 +255,7 @@ export const releasesConfig: ResourceConfig<Release> = {
     )
   },
   placeholder: "选择版本…",
-  searchPlaceholder: "Search by ID or name...",
+  searchPlaceholder: "按 ID 或名称搜索…",
   emptyMessage: (
     <span className="flex items-center gap-2">
       暂无版本
@@ -275,7 +275,7 @@ export const releasesConfig: ResourceConfig<Release> = {
 export const platformsConfig: ResourceConfig<Platform> = {
   getLabel: getNamedLabel,
   placeholder: "选择平台…",
-  searchPlaceholder: "Search by ID or name...",
+  searchPlaceholder: "按 ID 或名称搜索…",
   emptyMessage: <span>暂无平台</span>,
   searchQuery: (term) => ({
     query: { id: term, name: term },
@@ -286,7 +286,7 @@ export const platformsConfig: ResourceConfig<Platform> = {
 export const archesConfig: ResourceConfig<Arch> = {
   getLabel: getNamedLabel,
   placeholder: "选择架构…",
-  searchPlaceholder: "Search by ID or name...",
+  searchPlaceholder: "按 ID 或名称搜索…",
   emptyMessage: <span>暂无架构</span>,
   searchQuery: (term) => ({
     query: { id: term, name: term },
@@ -297,7 +297,7 @@ export const archesConfig: ResourceConfig<Arch> = {
 export const requestLogsConfig: ResourceConfig<Arch> = {
   getLabel: getDefaultLabel,
   placeholder: "选择请求…",
-  searchPlaceholder: "Search by ID...",
+  searchPlaceholder: "按 ID 搜索…",
   emptyMessage: <span>暂无请求</span>,
   searchQuery: (term) => ({
     query: { id: term },

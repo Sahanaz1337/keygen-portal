@@ -122,7 +122,7 @@ export default function WebhookEndpointDetails() {
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`Webhook Endpoint: ${webhookEndpoint?.attributes.url || id}`}
+        title={`Webhook 端点 ${webhookEndpoint?.attributes.url || id}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
@@ -448,7 +448,7 @@ export default function WebhookEndpointDetails() {
 
       {webhookEndpoint && (
         <ConfirmationModal
-          title={`Delete ${truncateUrl(webhookEndpoint.attributes.url)}`}
+          title={`删除 ${truncateUrl(webhookEndpoint.attributes.url)}`}
           description="确定删除此Webhook 端点吗？此操作无法撤销。"
           open={open.delete}
           disabled={isLoading || removeWebhookEndpoint.isPending}

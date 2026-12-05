@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 
 export default function EmptyChart({
-  message = "No analytics data for this range.",
+  message = "这个时间范围暂无统计数据。",
   className,
 }: {
   message?: string

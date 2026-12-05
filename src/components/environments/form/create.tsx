@@ -76,10 +76,7 @@ export default function CreateEnvironmentForm({
             </BadgeGroup>
           }
         >
-          <Forms.Section.Step
-            crumb="隔离策略"
-            fields={["isolationStrategy"]}
-          >
+          <Forms.Section.Step crumb="隔离策略" fields={["isolationStrategy"]}>
             <Forms.Field.CardSelector title="隔离策略">
               <Environments.Form.Fields
                 schema="create"
@@ -90,16 +87,13 @@ export default function CreateEnvironmentForm({
             <DocumentationLink
               page="environments"
               section="isolation-strategies"
-              message="For more information on isolation strategies and their effects, see"
+              message={"了解隔离策略及其影响，请参阅"}
             >
-              Notes on isolation.
+              隔离说明。
             </DocumentationLink>
           </Forms.Section.Step>
 
-          <Forms.Section.Step
-            crumb="环境属性"
-            fields={["name", "code"]}
-          >
+          <Forms.Section.Step crumb="环境属性" fields={["name", "code"]}>
             <Forms.Field.Title>
               <Environments.Form.Fields
                 schema="create"

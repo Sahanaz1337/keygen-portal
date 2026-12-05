@@ -13,7 +13,6 @@ import { toast } from "@/lib/toast"
 
 import * as keygen from "@/keygen"
 import * as Forms from "@/components/forms"
-import * as Permissions from "@/components/permissions"
 import * as Tokens from "@/components/tokens"
 import { BadgeGroup, BadgeGroupItem } from "@/components/badge-group"
 
@@ -136,18 +135,13 @@ export default function CreateTokenForm({
               </Forms.Section.Card>
             </Forms.Section.Step>
 
-            <Forms.Section.Step
-              crumb="令牌权限"
-              fields={["permissions"]}
-            >
-              <Forms.Section.Card title="令牌权限">
-                {keygen.config.isCE ? (
-                  <Permissions.Upgrade />
-                ) : (
+            {!keygen.config.isCE && (
+              <Forms.Section.Step crumb="令牌权限" fields={["permissions"]}>
+                <Forms.Section.Card title="令牌权限">
                   <Tokens.Form.Fields include={["permissions"]} />
-                )}
-              </Forms.Section.Card>
-            </Forms.Section.Step>
+                </Forms.Section.Card>
+              </Forms.Section.Step>
+            )}
           </Forms.Layout.Wizard>
         </Forms.Container.Dialog>
       </Forms.Provider>

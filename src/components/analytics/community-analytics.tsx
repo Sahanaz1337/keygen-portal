@@ -1,3 +1,8 @@
+import { Link } from "@tanstack/react-router"
+import config from "@/keygen/config"
+import { useListWebhookEvents } from "@/queries/webhook-events"
+import { WebhookEventStatusLabels } from "@/types/webhook-events"
+import { formatRelativeTime } from "@/lib/timestamps"
 import { useListLicenses } from "@/queries/licenses"
 import { useListMachines } from "@/queries/machines"
 import { usePermissions } from "@/hooks/use-permissions"
@@ -27,9 +32,14 @@ export default function CommunityAnalytics() {
   const { can } = usePermissions()
   const canSeeLicenses = can("license.read")
   const canSeeMachines = can("machine.read")
+  const canSeeDeliveries = can("webhook-event.read")
   const params = { cursor: "", pageSize: PAGE_SIZE }
   const licenses = useListLicenses(params, { enabled: canSeeLicenses })
   const machines = useListMachines(params, { enabled: canSeeMachines })
+  const deliveries = useListWebhookEvents(
+    { cursor: "", pageSize: 8 },
+    { enabled: canSeeDeliveries },
+  )
 
   const now = Date.now()
   const end = now + 30 * DAY_MS
@@ -53,13 +63,12 @@ export default function CommunityAnalytics() {
           授权与设备概览
         </h2>
         <p className="text-sm text-content-subdued">
-          每类最多统计当前权限下可查的前 {PAGE_SIZE}{" "}
-          条记录。此部署未提供历史请求、验证和事件数据源。
+          每类最多统计当前权限下可查的前 {PAGE_SIZE} 条记录。
         </p>
       </div>
-      {!canSeeLicenses && !canSeeMachines && (
+      {!canSeeLicenses && !canSeeMachines && !canSeeDeliveries && (
         <p className="text-sm text-content-muted">
-          当前账号没有读取卡密或设备的权限。
+          当前账号没有读取此概览的权限。
         </p>
       )}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -114,6 +123,52 @@ export default function CommunityAnalytics() {
                       />
                     </div>
                     <span className="tabular-nums">{count}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Status>
+        </AnalyticsCard>
+      )}
+      {canSeeDeliveries && (
+        <AnalyticsCard
+          title="最近 Webhook 投递"
+          action={
+            <Link
+              to="/$accountId/app/webhook-events"
+              params={{ accountId: config.id }}
+              className="text-sm text-content-subdued hover:underline"
+            >
+              查看全部
+            </Link>
+          }
+        >
+          <Status loading={deliveries.isLoading} error={deliveries.isError}>
+            {deliveries.data.length === 0 ? (
+              <p className="text-sm text-content-muted">
+                暂无 Webhook 投递记录
+              </p>
+            ) : (
+              <ul className="divide-y divide-border">
+                {deliveries.data.map(({ id, attributes }) => (
+                  <li
+                    key={id}
+                    className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"
+                  >
+                    <Link
+                      to="/$accountId/app/webhook-events/$id"
+                      params={{ accountId: config.id, id }}
+                      className="min-w-0 break-all hover:underline"
+                    >
+                      {attributes.event}
+                    </Link>
+                    <span className="flex gap-3 text-content-subdued">
+                      <span>
+                        {WebhookEventStatusLabels[attributes.status] ??
+                          "未知状态"}
+                      </span>
+                      <span>{formatRelativeTime(attributes.created)}</span>
+                    </span>
                   </li>
                 ))}
               </ul>

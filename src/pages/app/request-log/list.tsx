@@ -16,7 +16,6 @@ import {
 } from "@/queries/request-logs"
 
 import * as keygen from "@/keygen"
-import * as Skeletons from "@/components/skeletons"
 import * as RequestLogs from "@/components/request-logs"
 import DataTable from "@/components/data-table"
 import PageFooter from "@/components/page-footer"
@@ -80,17 +79,7 @@ export default function RequestLogList() {
         <RequestLogs.FilterBar filters={filters} onChange={setFilters} />
       </div>
 
-      <div className="min-h-0 flex-1 overflow-hidden">
-        {isEE ? (
-          requestLogList
-        ) : (
-          <RequestLogs.Upgrade className="h-full">
-            <ScrollArea className="h-full overflow-auto">
-              <Skeletons.RequestLogs />
-            </ScrollArea>
-          </RequestLogs.Upgrade>
-        )}
-      </div>
+      <div className="min-h-0 flex-1 overflow-hidden">{requestLogList}</div>
 
       <PageFooter>
         <Pagination

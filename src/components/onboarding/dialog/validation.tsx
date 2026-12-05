@@ -232,8 +232,7 @@ export default function ValidationDialog({
                 <Notice className="w-fit">
                   <Notice.Title>通过 Keygen API 验证卡密</Notice.Title>
                   <Notice.Description>
-                    Copy the snippet below and run it from your own terminal, or
-                    paste it into the terminal here.
+                    复制下方命令，并在你的终端或此处运行。
                   </Notice.Description>
                 </Notice>
 
@@ -254,8 +253,8 @@ export default function ValidationDialog({
                   <Notice.Description>
                     <span className="mt-1 block">
                       {environment
-                        ? `Your license is valid and ready. Your new resources live in the environment you created earlier. Switch into it to explore them, or dive deeper into Keygen.`
-                        : "Your license is valid and ready. Explore the resources you've created, or dive deeper into Keygen."}
+                        ? "卡密已通过验证。可切换到之前创建的环境查看新资源，或继续阅读文档。"
+                        : "卡密已通过验证。可查看已创建的资源或继续阅读文档。"}
                     </span>
                     <div className="mt-2 flex items-center gap-2">
                       {environment ? (
@@ -335,8 +334,8 @@ export default function ValidationDialog({
                   <Notice.Title>卡密验证未通过。</Notice.Title>
                   <Notice.Description>
                     API 返回了 {validation.meta.code}; the license{" "}
-                    {validation.meta.detail}. Adjust your policy or license,
-                    then paste the command again to re-run the validation.
+                    {validation.meta.detail}
+                    。调整策略或卡密后，再次运行命令验证。
                   </Notice.Description>
                 </Notice>
               </Motion.Rise>

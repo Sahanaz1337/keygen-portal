@@ -31,7 +31,6 @@ import { settleCreateUsers } from "@/lib/users"
 import * as keygen from "@/keygen"
 import * as Forms from "@/components/forms"
 import * as Licenses from "@/components/licenses"
-import * as Permissions from "@/components/permissions"
 
 interface DuplicateLicenseFormProps {
   open: boolean
@@ -262,18 +261,16 @@ export default function DuplicateLicenseForm({
           <Separator className="my-8" />
 
           <Forms.Section.Columns>
-            <Forms.Section.Column>
-              {keygen.config.isCE ? (
-                <Permissions.Upgrade />
-              ) : (
+            {!keygen.config.isCE && (
+              <Forms.Section.Column>
                 <Licenses.Form.Fields
                   schema="create"
                   mode={mode}
                   include={["permissions"]}
                   fieldVariant="stacking"
                 />
-              )}
-            </Forms.Section.Column>
+              </Forms.Section.Column>
+            )}
             <Forms.Section.Column>
               <Licenses.Form.Fields
                 schema="create"

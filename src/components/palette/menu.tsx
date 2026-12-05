@@ -507,7 +507,7 @@ export default function Menu({ open, onOpenChange }: MenuProps): ReactElement {
         {screen.kind === "find" && !activeFindResource && (
           <Chip.Tip fields={[]}>
             <p>
-              Enter a{" "}
+              输入{" "}
               <button
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
@@ -523,7 +523,7 @@ export default function Menu({ open, onOpenChange }: MenuProps): ReactElement {
               >
                 类型
               </button>{" "}
-              or select an option below.
+              或选择下方选项。
             </p>
           </Chip.Tip>
         )}

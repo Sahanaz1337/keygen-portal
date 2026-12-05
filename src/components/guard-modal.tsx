@@ -143,7 +143,7 @@ export default function GuardModal({
                   </span>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-64 bg-background-4 text-pretty text-content-muted">
-                  Acknowledge the above before dismissing.
+                  确认已阅读后关闭。
                 </TooltipContent>
               </Tooltip>
             ) : (

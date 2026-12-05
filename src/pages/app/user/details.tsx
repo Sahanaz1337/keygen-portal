@@ -183,7 +183,7 @@ export default function UserDetails() {
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`User: ${user?.attributes.fullName || user?.attributes.email || id}`}
+        title={`用户 ${user?.attributes.fullName || user?.attributes.email || id}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
@@ -604,7 +604,7 @@ export default function UserDetails() {
                   </CollapsibleCard>
                 )}
 
-                {isMobile && (
+                {isMobile && !keygen.config.isCE && (
                   <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
@@ -651,7 +651,9 @@ export default function UserDetails() {
               <TabsSwitch
                 options={[
                   { value: "overview", label: "概览", icon: Menu },
-                  { value: "events", label: "事件", icon: GitFork },
+                  ...(!keygen.config.isCE
+                    ? [{ value: "events", label: "事件", icon: GitFork }]
+                    : []),
                 ]}
               />
             </SidebarHeader>
@@ -685,15 +687,17 @@ export default function UserDetails() {
                 )}
               </TabsContent>
 
-              <TabsContent
-                value="events"
-                className="flex min-h-0 flex-1 flex-col p-0"
-              >
-                <EventLogs.Feed
-                  compact
-                  filters={{ resource: { type: "user", id } }}
-                />
-              </TabsContent>
+              {!keygen.config.isCE && (
+                <TabsContent
+                  value="events"
+                  className="flex min-h-0 flex-1 flex-col p-0"
+                >
+                  <EventLogs.Feed
+                    compact
+                    filters={{ resource: { type: "user", id } }}
+                  />
+                </TabsContent>
+              )}
             </SidebarContent>
             <SidebarFooter className="p-4">
               <Button
@@ -716,7 +720,7 @@ export default function UserDetails() {
       />
 
       <ConfirmationModal
-        title={`Delete ${user?.attributes.fullName || user?.attributes.email}`}
+        title={`删除 ${user?.attributes.fullName || user?.attributes.email}`}
         description="确定删除这个用户吗？此操作无法撤销，关联的卡密和设备也会被删除。"
         open={open.delete}
         disabled={userLoading}
@@ -745,7 +749,7 @@ export default function UserDetails() {
       />
 
       <ConfirmationModal
-        title={`Ban ${user?.attributes.fullName || user?.attributes.email}?`}
+        title={`封禁 ${user?.attributes.fullName || user?.attributes.email}?`}
         description="确定封禁该用户吗？封禁后该用户无法通过 API 验证。"
         open={open.ban}
         disabled={banUser.isPending}
@@ -755,7 +759,7 @@ export default function UserDetails() {
       />
 
       <ConfirmationModal
-        title={`Unban ${user?.attributes.fullName || user?.attributes.email}?`}
+        title={`解除封禁 ${user?.attributes.fullName || user?.attributes.email}?`}
         description="确定解除此用户的封禁吗？用户将恢复 API 登录能力。"
         open={open.unban}
         disabled={unbanUser.isPending}

@@ -143,7 +143,7 @@ export default function TokenDetails() {
   return (
     <section className="flex h-screen w-full">
       <DocumentTitle
-        title={`Token: ${token?.attributes.name || truncateId(id)}`}
+        title={`令牌 ${token?.attributes.name || truncateId(id)}`}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
@@ -202,15 +202,12 @@ export default function TokenDetails() {
               {token.attributes.kind === "admin-token" && (
                 <Notice variant="warning" className="mb-8">
                   <Notice.Title>
-                    Admin tokens should be used sparingly for API integrations.
+                    请尽量减少在 API 集成中使用管理员令牌。
                   </Notice.Title>
                   <Notice.Description>
-                    Admin tokens are automatically revoked when the admin's
-                    password is changed, when its second factors are changed, or
-                    when the admin's role or permissions are changed. As such,
-                    we <strong>DO NOT</strong> recommend using admin tokens for
-                    API integrations. Doing so could cause your API integration
-                    to break unexpectedly.
+                    管理员密码、双重验证、角色或权限发生变化时，其令牌会自动撤销。因此{" "}
+                    <strong>请勿</strong> 建议在 API
+                    集成中使用适当权限的令牌，避免因管理员令牌撤销而中断。
                   </Notice.Description>
                 </Notice>
               )}
@@ -261,7 +258,9 @@ export default function TokenDetails() {
                           <Attribute.Value
                             type="raw"
                             value={token.attributes.kind}
-                            tooltip="The kind of token, derived from its bearer (e.g. admin-token, user-token)."
+                            tooltip={
+                              "根据持有者划分的令牌类型，例如管理员令牌、用户令牌。"
+                            }
                           />
                         }
                       />
@@ -409,7 +408,7 @@ export default function TokenDetails() {
                   </CollapsibleCard>
                 )}
 
-                {isMobile && (
+                {isMobile && !keygen.config.isCE && (
                   <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
@@ -455,7 +454,9 @@ export default function TokenDetails() {
               <TabsSwitch
                 options={[
                   { value: "overview", label: "概览", icon: Menu },
-                  { value: "events", label: "事件", icon: GitFork },
+                  ...(!keygen.config.isCE
+                    ? [{ value: "events", label: "事件", icon: GitFork }]
+                    : []),
                 ]}
               />
             </SidebarHeader>
@@ -466,15 +467,17 @@ export default function TokenDetails() {
                 </Property.Section>
               </TabsContent>
 
-              <TabsContent
-                value="events"
-                className="flex min-h-0 flex-1 flex-col p-0"
-              >
-                <EventLogs.Feed
-                  compact
-                  filters={{ resource: { type: "token", id } }}
-                />
-              </TabsContent>
+              {!keygen.config.isCE && (
+                <TabsContent
+                  value="events"
+                  className="flex min-h-0 flex-1 flex-col p-0"
+                >
+                  <EventLogs.Feed
+                    compact
+                    filters={{ resource: { type: "token", id } }}
+                  />
+                </TabsContent>
+              )}
             </SidebarContent>
             <SidebarFooter className="p-4">
               <Button

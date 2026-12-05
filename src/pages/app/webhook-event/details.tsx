@@ -129,7 +129,7 @@ export default function WebhookEventDetails() {
 
   return (
     <section className="flex h-screen w-full">
-      <DocumentTitle title={`Webhook Event: ${id}`} />
+      <DocumentTitle title={`Webhook 事件 ${id}`} />
       <div className="flex min-w-0 flex-1 flex-col">
         <PageHeader>
           <Breadcrumb className="flex-1">
@@ -454,7 +454,7 @@ export default function WebhookEventDetails() {
 
       {webhookEvent && (
         <ConfirmationModal
-          title={`Delete ${webhookEvent.attributes.event}`}
+          title={`删除 ${webhookEvent.attributes.event}`}
           description="确定删除此Webhook 事件吗？此操作无法撤销。"
           open={open.delete}
           disabled={isLoading || removeWebhookEvent.isPending}

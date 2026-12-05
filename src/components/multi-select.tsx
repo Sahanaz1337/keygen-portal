@@ -55,7 +55,7 @@ export default function MultiSelect({
   includeNone,
   includeWildcard,
   requiredOptions = [],
-  placeholder = "Choose...",
+  placeholder = "请选择…",
   disabled,
   autoFocus,
   disabledTooltip,

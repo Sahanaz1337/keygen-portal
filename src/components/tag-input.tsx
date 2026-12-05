@@ -30,7 +30,7 @@ interface TagInputProps {
 export default function TagInput({
   name,
   options,
-  placeholder = "Add item...",
+  placeholder = "添加项目…",
   delimiters = ["Enter", "Tab", ","],
   disabled,
   autoFocus,

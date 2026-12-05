@@ -172,7 +172,7 @@ export default function PermissionSelect({
   includeNone,
   includeWildcard,
   requiredOptions = [],
-  placeholder = "Leave blank to use defaults",
+  placeholder = "留空使用默认值",
   emptyDescription = "Using defaults",
   disabled,
   autoFocus,

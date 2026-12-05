@@ -73,10 +73,10 @@ export const WebhookEventStatusDescriptions: Readonly<
 export const WebhookEventStatusLabels: Readonly<
   Record<WebhookEventStatus, string>
 > = {
-  [WebhookEventStatus.Delivering]: "Delivering",
-  [WebhookEventStatus.Delivered]: "Delivered",
-  [WebhookEventStatus.Failing]: "Failing",
-  [WebhookEventStatus.Failed]: "Failed",
+  [WebhookEventStatus.Delivering]: "投递中",
+  [WebhookEventStatus.Delivered]: "已送达",
+  [WebhookEventStatus.Failing]: "投递异常",
+  [WebhookEventStatus.Failed]: "投递失败",
 } as const
 
 export const WebhookEventStatusVariants: Readonly<
