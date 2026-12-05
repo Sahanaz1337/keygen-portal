@@ -54,6 +54,7 @@ const router = createRouter({
   basepath: keygen.config.basepath,
   context: { queryClient },
   notFoundMode: "root",
+  defaultPendingMinMs: 120,
   defaultNotFoundComponent: () => <Page.NotFound />,
   defaultPendingComponent: () => (
     <div className="flex h-screen w-screen items-center justify-center">

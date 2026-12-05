@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import { Link, useLocation, useMatchRoute } from "@tanstack/react-router"
 
 import { cn } from "@/lib/utils"
@@ -239,9 +239,27 @@ export default function SidebarPanel(): React.ReactElement {
   const hasFavorites = favorites.length > 0
 
   const pathname = useLocation({ select: (location) => location.pathname })
+  const matchRoute = useMatchRoute()
   const isCurrentPageFavorited = favorites.some(
     (favorite) => favorite.kind === "page" && favorite.path === pathname,
   )
+  const selectedRouteIndex = visibleRoutes.findIndex((route) =>
+    matchRoute({
+      to: route.to,
+      params: { accountId },
+      pending: true,
+      fuzzy: !isCurrentPageFavorited,
+    }),
+  )
+  const activeRouteIndex = visibleRoutes.findIndex((route) =>
+    matchRoute({
+      to: route.to,
+      params: { accountId },
+      fuzzy: !isCurrentPageFavorited,
+    }),
+  )
+  const highlightedRouteIndex =
+    selectedRouteIndex < 0 ? activeRouteIndex : selectedRouteIndex
 
   const favoritesReorder = useListReorder((from, to) =>
     reorderFavorites(reorderSubset(allFavorites, favorites, from, to)),
@@ -427,46 +445,53 @@ export default function SidebarPanel(): React.ReactElement {
         </SidebarHeader>
 
         <SidebarContent className="portal-sidebar-nav gap-0 overflow-x-hidden overflow-y-auto">
-          <SidebarGroup>
-            <SidebarMenu>
-              {currentView && (
-                <>
-                  <SidebarGroupLabel>
-                    {portalLabel(currentView.label)}
-                  </SidebarGroupLabel>
-                  {visibleRoutes.map((route) => {
-                    const isFavorite = allFavorites.some(
-                      (favorite) =>
-                        favorite.kind === "route" && favorite.to === route.to,
-                    )
+          {currentView && (
+            <SidebarGroup>
+              <SidebarGroupLabel>
+                {portalLabel(currentView.label)}
+              </SidebarGroupLabel>
+              <SidebarMenu
+                key={currentView.id}
+                className="portal-section-links"
+                data-selected={highlightedRouteIndex >= 0}
+                style={
+                  {
+                    "--portal-selected-row": Math.max(0, highlightedRouteIndex),
+                  } as CSSProperties
+                }
+              >
+                {visibleRoutes.map((route, index) => {
+                  const isFavorite = allFavorites.some(
+                    (favorite) =>
+                      favorite.kind === "route" && favorite.to === route.to,
+                  )
 
-                    return (
-                      <SidebarMenuItem key={route.to}>
-                        <SidebarMenuButton asChild>
-                          <Link
-                            {...route}
-                            params={{ accountId }}
-                            activeOptions={{ exact: isCurrentPageFavorited }}
-                            activeProps={{
-                              className: "bg-background-2 text-content-loud",
-                            }}
-                          >
-                            {portalLabel(route.label)}
-                          </Link>
-                        </SidebarMenuButton>
-                        <SidebarMenuAction
-                          showOnHover={!isFavorite}
-                          onClick={() => toggleFavoriteRoute(route.to)}
+                  return (
+                    <SidebarMenuItem key={route.to}>
+                      <SidebarMenuButton asChild>
+                        <Link
+                          {...route}
+                          params={{ accountId }}
+                          preload="intent"
+                          preloadDelay={60}
+                          data-selected={index === highlightedRouteIndex}
+                          activeOptions={{ exact: isCurrentPageFavorited }}
                         >
-                          <Star className={cn(isFavorite && "fill-current")} />
-                        </SidebarMenuAction>
-                      </SidebarMenuItem>
-                    )
-                  })}
-                </>
-              )}
-            </SidebarMenu>
-          </SidebarGroup>
+                          {portalLabel(route.label)}
+                        </Link>
+                      </SidebarMenuButton>
+                      <SidebarMenuAction
+                        showOnHover={!isFavorite}
+                        onClick={() => toggleFavoriteRoute(route.to)}
+                      >
+                        <Star className={cn(isFavorite && "fill-current")} />
+                      </SidebarMenuAction>
+                    </SidebarMenuItem>
+                  )
+                })}
+              </SidebarMenu>
+            </SidebarGroup>
+          )}
           {hasFavorites && (
             <SidebarGroup className="mt-2 pt-0">
               <SidebarMenu>
@@ -502,6 +527,8 @@ export default function SidebarPanel(): React.ReactElement {
                     >
                       <Link
                         {...linkProps}
+                        preload="intent"
+                        preloadDelay={60}
                         activeProps={{
                           className: "bg-background-2 text-content-loud",
                         }}
