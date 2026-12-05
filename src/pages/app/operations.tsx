@@ -334,22 +334,30 @@ export default function OperationsPage() {
               </section>
             </TabsContent>
 
-            <TabsContent value="activations">
+            <TabsContent value="activations" className="space-y-4">
               <section className={surface}>
                 <h2 className="font-semibold">设备激活与解除</h2>
                 <p className="mt-1 text-sm text-content-muted">
-                  来自 Keygen 的设备注册、解除和授权入口记录。
+                  Keygen 设备注册和解除请求。
                 </p>
                 <RequestList
                   items={data.requests
                     .filter(
                       (item) =>
                         item.operation === "activation" ||
-                        item.operation === "deactivation" ||
-                        item.operation === "challenge",
+                        item.operation === "deactivation",
                     )
                     .slice(0, 60)}
                   empty="采样范围内没有设备激活记录。"
+                />
+              </section>
+              <section className={surface}>
+                <h2 className="font-semibold">Bridge 设备认证请求</h2>
+                <RequestList
+                  items={data.requests
+                    .filter((item) => item.operation === "challenge")
+                    .slice(0, 60)}
+                  empty="采样范围内没有设备认证请求。"
                 />
               </section>
             </TabsContent>

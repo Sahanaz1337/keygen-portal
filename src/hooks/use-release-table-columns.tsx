@@ -20,7 +20,7 @@ export function useReleaseTableColumns() {
         header: "名称",
       }),
       column.attr("version", {
-        header: "版本",
+        header: "版本号",
       }),
       column.attr("tag", {
         header: "标签",
