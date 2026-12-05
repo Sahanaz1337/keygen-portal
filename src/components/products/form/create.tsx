@@ -1,4 +1,4 @@
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 
@@ -16,17 +16,22 @@ import { toast } from "@/lib/toast"
 
 import * as Forms from "@/components/forms"
 import * as Products from "@/components/products"
+import config from "@/keygen/config"
+import { useGetCurrentUser } from "@/queries/users"
+import { UserRole } from "@/types/users"
 import DocumentationLink from "@/components/documentation-link"
 import { BadgeGroup, BadgeGroupItem } from "@/components/badge-group"
 
 interface CreateProductFormProps {
   open: boolean
+  bridgeManagedDefault?: boolean
   onOpenChange: (open: boolean) => void
 }
 
 export default function CreateProductForm({
   open,
   onOpenChange,
+  bridgeManagedDefault = false,
 }: CreateProductFormProps) {
   const form = useForm<
     Schemas.Products.CreateFormValues,
@@ -47,6 +52,12 @@ export default function CreateProductForm({
   })
 
   const createProduct = useCreateProduct()
+  const { data: currentUser } = useGetCurrentUser()
+  const showBridge =
+    import.meta.env.VITE_PORTAL_BRIDGE_PRODUCTS === "true" &&
+    config.isCE &&
+    (bridgeManagedDefault || currentUser?.attributes.role === UserRole.Admin)
+  const [bridgeManaged, setBridgeManaged] = useState(bridgeManagedDefault)
   const navigateToResource = useResourceNavigate()
 
   const selectedStrategy = useWatch({
@@ -56,21 +67,34 @@ export default function CreateProductForm({
 
   const handleSubmit = useCallback(
     async (values: Schemas.Products.CreateValues) => {
-      const product = await createProduct.mutateAsync(values)
+      const product = await createProduct.mutateAsync(
+        showBridge && bridgeManaged
+          ? {
+              ...values,
+              metadata: { ...values.metadata, portalBridgeManaged: true },
+            }
+          : values,
+      )
       toast({ message: "已创建产品", variant: "success" })
       await navigateToResource(product)
     },
-    [createProduct, navigateToResource],
+    [bridgeManaged, createProduct, navigateToResource, showBridge],
   )
 
   return (
     <Forms.Provider form={form}>
-      <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
+      <Forms.Container.Dialog
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) setBridgeManaged(bridgeManagedDefault)
+          onOpenChange(next)
+        }}
+      >
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createProduct.isPending}
           description={
-            <BadgeGroup prefix="Creating a new" suffix="product">
+            <BadgeGroup prefix="新建产品">
               {selectedStrategy === DistributionStrategy.Licensed && (
                 <BadgeGroupItem>
                   <Award />
@@ -167,6 +191,22 @@ export default function CreateProductForm({
               />
             </Forms.Section.Card>
 
+            {showBridge && (
+              <label className="mx-4 my-3 flex min-h-11 items-start gap-3 rounded-xl border border-accent p-3 text-sm">
+                <input
+                  type="checkbox"
+                  className="mt-1 size-4 shrink-0"
+                  checked={bridgeManaged}
+                  onChange={(event) => setBridgeManaged(event.target.checked)}
+                />
+                <span>
+                  <strong className="block">纳入 Bridge 产品管理</strong>
+                  <span className="text-content-muted">
+                    登记后在总控查看产品编号、默认资产与卡密关联。
+                  </span>
+                </span>
+              </label>
+            )}
             <DocumentationLink page="products" />
           </Forms.Section.Step>
         </Forms.Layout.Wizard>

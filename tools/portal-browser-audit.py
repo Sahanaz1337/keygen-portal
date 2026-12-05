@@ -243,6 +243,32 @@ def check_demo_mfa(context, base, artifacts):
     return "demo-only MFA enrollment, sign-out, password login and code entry"
 
 
+def check_mobile_navigation(browser, base, width):
+    context = browser.new_context(
+        viewport={"width": width, "height": 760}, is_mobile=True, has_touch=True,
+    )
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(f"{base}/demo?reset=established", wait_until="domcontentloaded")
+    main = page.locator(".portal-main")
+    main.wait_for(timeout=12000)
+    for category, link, heading in (
+        ("授权管理", "产品", "产品"),
+        ("版本与分发", "版本管理", "版本管理"),
+        ("设置", "开发者", "开发者"),
+        ("首页", "仪表盘", "仪表盘"),
+    ):
+        page.get_by_role("button", name="打开导航").tap(timeout=10000)
+        page.get_by_role("button", name=category, exact=True).tap(timeout=10000)
+        page.get_by_role("link", name=link, exact=True).tap(timeout=10000)
+        main.get_by_role("heading", name=heading, exact=True).wait_for(timeout=12000)
+        page.get_by_role("button", name="关闭导航").wait_for(state="hidden", timeout=10000)
+        assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+    assert not errors, errors
+    context.close()
+
+
 def check_browser(browser, base, tenant, artifacts):
     results = {}
     for width in (390, 820, 1440):
@@ -299,6 +325,10 @@ def main():
         report["auth"] = check_auth(browser, args.url, args.tenant)
         args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         report["viewports"] = check_browser(browser, args.url, args.tenant, args.artifacts)
+        report["mobile_navigation"] = []
+        for width in (320, 390):
+            check_mobile_navigation(browser, args.url, width)
+            report["mobile_navigation"].append(width)
         if args.all_viewport_routes:
             report["responsive_routes"] = {}
             for width in (390, 820):

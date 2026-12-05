@@ -88,7 +88,7 @@ function FormsContainerDialogInner({
         disableOverlay={disableOverlay}
         className={cn(
           size === "fullscreen" || isMobile
-            ? "min-h-screen min-w-screen rounded-none border-none"
+            ? "min-h-dvh min-w-full rounded-none border-none"
             : "md:max-w-fit",
           className,
         )}

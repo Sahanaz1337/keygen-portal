@@ -60,16 +60,15 @@ export type ArtifactFilters = {
 export const ArtifactAttributeDescriptions: Readonly<
   Record<keyof Writable<ArtifactAttributes>, string>
 > = {
-  filename: "The filename of the artifact.",
-  filetype: "The filetype of the artifact.",
-  filesize: "The filesize of the artifact, in bytes.",
-  platform: "The platform of the artifact.",
-  arch: "The architecture of the artifact.",
-  status:
-    "The artifact's status, indicating whether or not a file has been uploaded.",
-  signature: "The signature of the artifact.",
-  checksum: "The checksum of the artifact.",
-  metadata: "Object containing artifact metadata.",
+  filename: "发行文件的名称。",
+  filetype: "发行文件的类型。",
+  filesize: "以字节计的文件大小。",
+  platform: "文件适用的平台。",
+  arch: "文件适用的处理器架构。",
+  status: "文件当前上传状态。",
+  signature: "发行文件的签名。",
+  checksum: "发行文件的校验值。",
+  metadata: "发行文件的附加信息。",
 } as const
 
 export const ArtifactFormFieldDescriptions: Readonly<
@@ -78,19 +77,18 @@ export const ArtifactFormFieldDescriptions: Readonly<
   }
 > = {
   ...ArtifactAttributeDescriptions,
-  filename:
-    "The filename of the artifact. Must be unique within the scope of the release it belongs to.",
+  filename: "文件名称在同一发行版本中须唯一。",
   filetype:
-    "Must match the filename's extension. When the filename does not contain an extension, filetype can be an arbitrary string, e.g. bin or null. When the release has multiple valid extensions, e.g. tar.gz, we recommend including the complete extension in the filetype.",
-  platform: "The platform of the artifact, e.g. darwin.",
-  arch: "The architecture of the artifact, e.g. amd64.",
+    "文件类型应与扩展名一致。没有扩展名时可使用 bin 等类型。复合扩展名可完整填写，例如 tar.gz。",
+  platform: "文件适用的平台，例如 darwin。",
+  arch: "文件适用的架构，例如 amd64。",
   signature:
-    "This can be an arbitrary string, utilized outside of Keygen for verification purposes. For example, Keygen's CLI uses Ed25519ph signatures, base64 encoded without padding.",
+    "供外部验证工具使用的签名。例如，Keygen 命令行工具使用无填充 Base64 编码的 Ed25519ph 签名。",
   checksum:
-    "This can be an arbitrary string, utilized outside of Keygen for verification purposes. For example, Keygen's CLI uses SHA-512 checksums, base64 encoded without padding.",
+    "供外部验证工具使用的校验值。例如，Keygen 命令行工具使用无填充 Base64 编码的 SHA-512 校验值。",
   metadata:
-    "This can be used to store things such as additional checksums, e.g. SHA-256 and SHA-512 for integrity checks, for engine-specific requirements e.g. requiresPython, or for notes.",
-  releaseId: "The release this artifact belongs to.",
+    "可保存 SHA-256、SHA-512 等校验值、requiresPython 等引擎参数或备注。",
+  releaseId: "文件所属的发行版本。",
 }
 
 export const ArtifactCreateFormFieldDescriptions: typeof ArtifactFormFieldDescriptions =
@@ -107,17 +105,15 @@ export const ArtifactStatusDescriptions: Readonly<
   Record<ArtifactStatus, string>
 > = {
   [ArtifactStatus.Waiting]:
-    "Artifact is waiting for upload. If a file is not uploaded within 1 hour, the artifact will be moved to a Failed status and automatically pruned after 24 hours.",
-  [ArtifactStatus.Uploaded]:
-    "Artifact has been successfully uploaded and is available.",
-  [ArtifactStatus.Failed]:
-    "Artifact upload has failed and will be pruned after 24 hours.",
+    "等待上传。若一小时内未完成，状态会变为失败，并在二十四小时后清理。",
+  [ArtifactStatus.Uploaded]: "文件已上传，可访问。",
+  [ArtifactStatus.Failed]: "上传失败，记录将在二十四小时后清理。",
 } as const
 
 export const ArtifactStatusLabels: Readonly<Record<ArtifactStatus, string>> = {
-  [ArtifactStatus.Waiting]: "Waiting",
-  [ArtifactStatus.Uploaded]: "Uploaded",
-  [ArtifactStatus.Failed]: "Failed",
+  [ArtifactStatus.Waiting]: "等待上传",
+  [ArtifactStatus.Uploaded]: "已上传",
+  [ArtifactStatus.Failed]: "失败",
 } as const
 
 export const ArtifactStatusVariants: Readonly<

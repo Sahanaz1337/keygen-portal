@@ -177,6 +177,133 @@ def observed_release(path, now):
     return None
 
 
+
+# Read business records separately. Ingress logs carry no shared event identifier.
+KEYGEN_HISTORY = '''
+SELECT json_build_object(
+    'database', json_build_object(
+        'connections', (SELECT numbackends FROM pg_stat_database WHERE datname = current_database()),
+        'bytes', pg_database_size(current_database())
+    ),
+    'products', COALESCE((
+        SELECT json_agg(p) FROM (
+            SELECT id, name, code,
+                   COALESCE(metadata->>'portalBridgeManaged', 'false') = 'true' AS managed,
+                   (SELECT count(*) FROM licenses WHERE product_id = products.id AND account_id = :'tenant'::uuid) AS licenses
+            FROM products WHERE account_id = :'tenant'::uuid
+            ORDER BY name, id LIMIT 250
+        ) p
+    ), '[]'::json),
+    'events', COALESCE((
+        SELECT json_agg(m) FROM (
+            SELECT 'activation' AS operation, extract(epoch FROM created_at)::bigint AS "issuedAt",
+                   license_id AS "licenseId", id AS "machineId"
+            FROM machines
+            WHERE account_id = :'tenant'::uuid AND created_at >= to_timestamp(:'since'::bigint)
+            ORDER BY created_at DESC LIMIT 24
+        ) m
+    ), '[]'::json)
+);
+'''
+BRIDGE_HISTORY = '''
+SELECT json_build_object(
+    'database', json_build_object(
+        'connections', (SELECT numbackends FROM pg_stat_database WHERE datname = current_database()),
+        'bytes', pg_database_size(current_database())
+    ),
+    'products', COALESCE((
+        SELECT json_object_agg(p.id, json_build_object(
+            'defaultCoreAssets', (
+                SELECT count(*) FROM slc_default_core_assets d
+                JOIN slc_asset_keys a USING (product_id, asset_id, key_id)
+                WHERE d.product_id = p.id AND a.disabled_unix IS NULL AND a.scoped_grants_enabled
+            ),
+            'licensesWithCore', (
+                SELECT count(DISTINCT l.license_id) FROM slc_license_asset_entitlements l
+                JOIN slc_default_core_assets d USING (product_id, asset_id, key_id)
+                JOIN slc_asset_keys a USING (product_id, asset_id, key_id)
+                WHERE l.product_id = p.id AND a.disabled_unix IS NULL AND a.scoped_grants_enabled
+            )
+        )) FROM unnest(string_to_array(:'products', ',')::uuid[]) p(id)
+    ), '{}'::json),
+    'events', COALESCE((
+        SELECT json_agg(e ORDER BY e."issuedAt" DESC) FROM (
+    (SELECT 'challenge' AS operation, issued_unix AS "issuedAt", license_id AS "licenseId",
+            encode(sha256(device_public_key), 'hex') AS "deviceFingerprint", NULL::uuid AS "assetId"
+     FROM slc_challenges WHERE product_id = ANY(string_to_array(:'products', ',')::uuid[])
+       AND issued_unix >= :'since'::bigint
+     ORDER BY issued_unix DESC, id DESC LIMIT 24)
+    UNION ALL
+    (SELECT 'lease', issued_unix, license_id, encode(device_key_hash, 'hex'), NULL::uuid
+     FROM slc_leases WHERE product_id = ANY(string_to_array(:'products', ',')::uuid[])
+       AND issued_unix >= :'since'::bigint
+     ORDER BY issued_unix DESC, id DESC LIMIT 24)
+    UNION ALL
+    (SELECT 'asset', issued_unix, license_id, encode(device_key_hash, 'hex'), asset_id
+     FROM slc_asset_grant_ledger WHERE product_id = ANY(string_to_array(:'products', ',')::uuid[])
+       AND issued_unix >= :'since'::bigint
+     ORDER BY issued_unix DESC, grant_id DESC LIMIT 24)
+        ) e
+    ), '[]'::json)
+);
+'''
+DEVICE_FINGERPRINT = re.compile(r"[a-f0-9]{64}")
+
+
+def read_history(database, sql, **values):
+    if not RESOURCE_ID.fullmatch(database):
+        raise ValueError("Invalid history database")
+    cmd = [
+        "/usr/sbin/runuser", "-u", "postgres", "--", "/usr/bin/env",
+        "PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=3000", "/usr/bin/psql", "-XAtq", "-w",
+        "-h", "/var/run/postgresql", "--dbname=" + database, "-v", "ON_ERROR_STOP=1",
+    ]
+    for name, value in values.items():
+        cmd.extend(["-v", f"{name}={value}"])
+    result = subprocess.run(cmd, input=sql, capture_output=True, text=True, timeout=6, check=True)
+    return json.loads(result.stdout)
+
+
+def authorization_history(config, now):
+    history = config.get("authorizationHistory")
+    if not history:
+        return None
+    since = int(now - WINDOW_SECONDS)
+    try:
+        keygen = read_history(history["keygenDatabase"], KEYGEN_HISTORY, tenant=config["tenant"], since=since)
+        products = ",".join(str(UUID(product["id"])) for product in keygen["products"])
+        bridge = read_history(history["bridgeDatabase"], BRIDGE_HISTORY, products=products, since=since)
+        events = keygen["events"] + bridge["events"]
+        result = []
+        for event in events:
+            operation, when = event["operation"], event["issuedAt"]
+            if operation not in {"activation", "challenge", "lease", "asset"} or not since <= when <= now + 10:
+                continue
+            row = {"at": timestamp(when), "operation": operation, "licenseId": str(UUID(event["licenseId"]))}
+            for key in ("machineId", "assetId"):
+                if event.get(key):
+                    row[key] = str(UUID(event[key]))
+            fingerprint = event.get("deviceFingerprint")
+            if fingerprint and DEVICE_FINGERPRINT.fullmatch(fingerprint):
+                row["deviceFingerprint"] = fingerprint
+            result.append(row)
+        return {
+            "authorizationEvents": sorted(result, key=lambda row: row["at"], reverse=True),
+            "bridgeProducts": [
+                {**product, **bridge["products"].get(product["id"], {})}
+                for product in keygen["products"]
+            ],
+            "postgres": [
+                {"name": name, **snapshot["database"]} for name, snapshot in (
+                    ("Keygen", keygen), ("Bridge", bridge),
+                )
+            ],
+            "bridgeIngress": history.get("ingress", []),
+        }
+    except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError):
+        return None
+
+
 def collect(config):
     now = time()
     services = list(service_states(config["services"]))
@@ -185,6 +312,12 @@ def collect(config):
         "sampledAt": timestamp(now), "services": services, "sources": sources,
         "counts": counts, "requests": requests, "release": observed_release(config["releaseObservation"], now),
     }
+    if "authorizationHistory" in config:
+        overview = authorization_history(config, now)
+        if overview is None:
+            data["authorizationEvents"] = None
+        else:
+            data.update(overview)
     fd, path = tempfile.mkstemp(dir=SNAPSHOT.parent, prefix=".snapshot.")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:

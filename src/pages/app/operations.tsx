@@ -11,6 +11,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import client from "@/keygen/client"
 import config from "@/keygen/config"
 import { useGetCurrentUser } from "@/queries/users"
+import RequestDetails from "./operation-request-details"
+import {
+  BridgeOverview,
+  PostgresOverview,
+  bridgeEndpoint,
+  bridgeProduct,
+  databaseHealth,
+} from "./operations-services"
 
 const operations = {
   challenge: "设备认证请求",
@@ -22,6 +30,18 @@ const operations = {
   release: "版本分发",
   webhook: "Webhook 管理",
 } as const
+
+const authorizationEvent = z.object({
+  at: z.string().datetime(),
+  operation: z.enum(["challenge", "lease", "asset", "activation"]),
+  licenseId: z.string().uuid(),
+  machineId: z.string().uuid().optional(),
+  deviceFingerprint: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
+  assetId: z.string().uuid().optional(),
+})
 
 const snapshot = z.object({
   sampledAt: z.string().datetime(),
@@ -74,6 +94,10 @@ const snapshot = z.object({
       durationMs: z.number().nonnegative().nullable(),
     }),
   ),
+  authorizationEvents: z.array(authorizationEvent).nullable().optional(),
+  bridgeProducts: z.array(bridgeProduct).optional(),
+  bridgeIngress: z.array(bridgeEndpoint).optional(),
+  postgres: z.array(databaseHealth).optional(),
   release: z
     .object({ tag: z.string(), observedAt: z.string().datetime() })
     .nullable(),
@@ -91,40 +115,67 @@ const serviceStates = {
 const formatTime = (value: string) => new Date(value).toLocaleString("zh-CN")
 const surface = "rounded-xl border border-accent bg-background-1 p-4"
 
-function RequestList({ items, empty }: { items: Request[]; empty: string }) {
+type RequestRow = React.ComponentProps<typeof RequestDetails>["detail"]
+
+const recordedOperations: Record<
+  z.infer<typeof authorizationEvent>["operation"],
+  string
+> = {
+  challenge: "已发出设备认证挑战",
+  lease: "已签发授权会话",
+  asset: "已签发资产授权",
+  activation: "已注册设备",
+}
+
+function RequestList({ items, empty }: { items: RequestRow[]; empty: string }) {
   return items.length ? (
     <ul className="divide-y divide-accent">
       {items.map((item, index) => (
         <li
-          key={index}
-          className="grid grid-cols-2 gap-x-3 gap-y-1 py-2.5 text-sm sm:grid-cols-[1.2fr_1.4fr_1.4fr_.55fr_.6fr]"
+          key={`${item.at}-${item.source}-${item.operation}-${index}`}
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-1.5 text-sm"
         >
-          <span className="font-medium">{operations[item.operation]}</span>
-          <span className="text-content-muted">{item.source}</span>
-          <time className="text-content-muted tabular-nums" dateTime={item.at}>
-            {formatTime(item.at)}
-          </time>
-          <span
-            className={
-              item.status >= 400
-                ? "text-destructive tabular-nums"
-                : "tabular-nums"
-            }
-            aria-label={`HTTP ${item.status}`}
-          >
-            {item.status}
-          </span>
-          {item.durationMs != null && (
-            <span className="text-content-muted tabular-nums">
-              {item.durationMs} ms
-            </span>
-          )}
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-0.5 lg:grid-cols-[1.4fr_1fr_1.4fr_.55fr_.65fr]">
+            <span className="font-medium">{item.operation}</span>
+            <span className="text-content-muted">{item.source}</span>
+            <time
+              className="text-xs text-content-muted tabular-nums lg:text-sm"
+              dateTime={item.at}
+            >
+              {formatTime(item.at)}
+            </time>
+            {item.status != null && (
+              <span
+                className={
+                  item.status >= 400
+                    ? "text-destructive tabular-nums"
+                    : "tabular-nums"
+                }
+                aria-label={`HTTP ${item.status}`}
+              >
+                {item.status}
+              </span>
+            )}
+            {item.durationMs != null && (
+              <span className="text-xs text-content-muted tabular-nums lg:text-sm">
+                {item.durationMs} 毫秒
+              </span>
+            )}
+          </div>
+          <RequestDetails detail={item} />
         </li>
       ))}
     </ul>
   ) : (
     <p className="py-4 text-sm text-content-muted">{empty}</p>
   )
+}
+
+function accessRows(items: Request[]): RequestRow[] {
+  return items.map((item) => ({
+    ...item,
+    operation: operations[item.operation],
+  }))
 }
 
 export default function OperationsPage() {
@@ -143,7 +194,7 @@ export default function OperationsPage() {
   const data = query.isError ? undefined : query.data
 
   return (
-    <section className="flex h-dvh flex-col">
+    <section className="flex h-full min-h-0 flex-col">
       <PageHeader title="运行诊断">
         <Button
           size="sm"
@@ -188,10 +239,15 @@ export default function OperationsPage() {
         {data && (
           <Tabs defaultValue="overview" className="mx-auto w-full max-w-6xl">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <TabsList aria-label="诊断视图">
+              <TabsList
+                aria-label="诊断视图"
+                className="grid h-auto w-full auto-rows-[2.5rem] grid-cols-3 sm:flex sm:h-11 sm:w-fit"
+              >
                 <TabsTrigger value="overview">服务概览</TabsTrigger>
                 <TabsTrigger value="requests">请求日志</TabsTrigger>
                 <TabsTrigger value="activations">激活记录</TabsTrigger>
+                <TabsTrigger value="bridge">Bridge</TabsTrigger>
+                <TabsTrigger value="postgres">PostgreSQL</TabsTrigger>
               </TabsList>
               <time
                 className="text-xs text-content-muted"
@@ -201,7 +257,7 @@ export default function OperationsPage() {
               </time>
             </div>
             <TabsContent value="overview" className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {[
                   ...new Set(data.services.map((service) => service.group)),
                 ].map((group) => (
@@ -322,41 +378,78 @@ export default function OperationsPage() {
                   </div>
                 </div>
                 <RequestList
-                  items={data.requests
-                    .filter(
-                      (item) =>
-                        (!source || item.source === source) &&
-                        (!failures || item.status >= 400),
-                    )
-                    .slice(0, 60)}
+                  items={accessRows(
+                    data.requests
+                      .filter(
+                        (item) =>
+                          (!source || item.source === source) &&
+                          (!failures || item.status >= 400),
+                      )
+                      .slice(0, 60),
+                  )}
                   empty="没有匹配的请求记录。"
                 />
               </section>
             </TabsContent>
 
+            <TabsContent value="bridge" className="space-y-3">
+              <BridgeOverview
+                products={data.bridgeProducts}
+                ingress={data.bridgeIngress}
+              />
+            </TabsContent>
+            <TabsContent value="postgres">
+              <PostgresOverview databases={data.postgres} />
+            </TabsContent>
             <TabsContent value="activations" className="space-y-4">
+              {data.authorizationEvents !== undefined && (
+                <section className={surface}>
+                  <h2 className="font-semibold">授权与设备业务记录</h2>
+                  <p className="mt-1 text-sm text-content-muted">
+                    来自授权签发和设备登记记录。点击行末感叹号查看详情。
+                  </p>
+                  <RequestList
+                    items={(data.authorizationEvents ?? []).map((event) => ({
+                      ...event,
+                      source:
+                        event.operation === "activation" ? "Keygen" : "Bridge",
+                      operation: recordedOperations[event.operation],
+                    }))}
+                    empty={
+                      data.authorizationEvents
+                        ? "最近 24 小时没有业务记录。"
+                        : "暂时无法获取业务记录。"
+                    }
+                  />
+                </section>
+              )}
+
               <section className={surface}>
                 <h2 className="font-semibold">设备激活与解除</h2>
                 <p className="mt-1 text-sm text-content-muted">
                   Keygen 设备注册和解除请求。
                 </p>
                 <RequestList
-                  items={data.requests
-                    .filter(
-                      (item) =>
-                        item.operation === "activation" ||
-                        item.operation === "deactivation",
-                    )
-                    .slice(0, 60)}
+                  items={accessRows(
+                    data.requests
+                      .filter(
+                        (item) =>
+                          item.operation === "activation" ||
+                          item.operation === "deactivation",
+                      )
+                      .slice(0, 60),
+                  )}
                   empty="采样范围内没有设备激活记录。"
                 />
               </section>
               <section className={surface}>
                 <h2 className="font-semibold">Bridge 设备认证请求</h2>
                 <RequestList
-                  items={data.requests
-                    .filter((item) => item.operation === "challenge")
-                    .slice(0, 60)}
+                  items={accessRows(
+                    data.requests
+                      .filter((item) => item.operation === "challenge")
+                      .slice(0, 60),
+                  )}
                   empty="采样范围内没有设备认证请求。"
                 />
               </section>

@@ -45,11 +45,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-} from "@/components/ui/popover"
 
 import { User, Star, StarOff, GripVertical } from "lucide-react"
 
@@ -157,19 +152,7 @@ function RailTooltip({
 }) {
   const isMobile = useMobile()
 
-  if (isMobile) {
-    return (
-      <Popover>
-        <PopoverTrigger asChild>{children}</PopoverTrigger>
-        <PopoverContent
-          side="right"
-          className="w-fit border-none bg-primary px-3 py-1.5 text-xs text-primary-foreground shadow-none"
-        >
-          {label}
-        </PopoverContent>
-      </Popover>
-    )
-  }
+  if (isMobile) return children
 
   return (
     <Tooltip>
@@ -195,11 +178,18 @@ export default function SidebarPanel(): React.ReactElement {
 
   const { can } = usePermissions()
   const accountId = keygen.config.id
-  const { open, setOpen } = useSidebar()
+  const {
+    open: desktopOpen,
+    setOpen: setDesktopOpen,
+    openMobile,
+    setOpenMobile,
+    isMobile,
+  } = useSidebar()
+  const open = isMobile ? openMobile : desktopOpen
+  const setOpen = isMobile ? setOpenMobile : setDesktopOpen
   const [paletteOpen, setPaletteOpen] = useState(false)
   const allFavorites = useFavorites()
 
-  const isMobile = useMobile()
   const { isCloud } = useCloud()
   const { theme, setTheme } = useTheme()
   const { hasUpdate, reload } = useAppVersion()
@@ -270,7 +260,13 @@ export default function SidebarPanel(): React.ReactElement {
   )
 
   return (
-    <div className={cn("flex h-full", isMobile && "absolute z-50")}>
+    <div
+      className={cn(
+        "flex h-full",
+        isMobile && "absolute inset-y-0 left-0 z-50 max-w-[calc(100%-1rem)]",
+        isMobile && !open && "pointer-events-none",
+      )}
+    >
       {/* Rail Sidebar */}
       <Rail
         collapsible={"none"}
@@ -308,6 +304,8 @@ export default function SidebarPanel(): React.ReactElement {
                 <Button
                   variant="rail"
                   size="rail"
+                  aria-label={portalLabel(view.label)}
+                  aria-pressed={currentView?.id === view.id}
                   className={cn(
                     currentView?.id === view.id && "bg-background-3",
                   )}
@@ -414,7 +412,7 @@ export default function SidebarPanel(): React.ReactElement {
         inert={!open}
         className={cn(
           "z-10 flex h-full flex-col overflow-hidden bg-background-1 transition-all duration-200 dark:bg-background",
-          open ? "w-60 border-r" : "w-0",
+          open ? "w-60 min-w-0 border-r" : "w-0",
         )}
       >
         <SidebarHeader className="flex flex-col items-center justify-center border-b">
@@ -476,6 +474,9 @@ export default function SidebarPanel(): React.ReactElement {
                         <Link
                           {...route}
                           params={{ accountId }}
+                          onClick={() => {
+                            if (isMobile) setOpen(false)
+                          }}
                           preload="intent"
                           preloadDelay={60}
                           data-selected={index === highlightedRouteIndex}
@@ -531,6 +532,9 @@ export default function SidebarPanel(): React.ReactElement {
                     >
                       <Link
                         {...linkProps}
+                        onClick={() => {
+                          if (isMobile) setOpen(false)
+                        }}
                         preload="intent"
                         preloadDelay={60}
                         activeProps={{

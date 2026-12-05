@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_PORTAL_RELEASE_REPOSITORY?: string
+  readonly VITE_PORTAL_BRIDGE_PRODUCTS?: string
   readonly VITE_KEYGEN_HOST: string
   readonly VITE_KEYGEN_MODE: string
   readonly VITE_KEYGEN_VERSION: string

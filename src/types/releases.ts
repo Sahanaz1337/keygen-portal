@@ -92,21 +92,18 @@ export type ReleaseConstraintListResponse = APIResponse<ReleaseConstraint[]>
 export const ReleaseAttributeDescriptions: Readonly<
   Record<keyof Writable<ReleaseAttributes>, string>
 > = {
-  name: "A human-readable name for the release.",
-  description:
-    "The description of the release. Useful for release notes and the like.",
-  channel:
-    "The channel for the release. One of: stable, rc, beta, alpha, or dev.",
-  status:
-    "The release's status. Draft and yanked releases are unlisted. One of: Draft, Published, or Yanked.",
-  tag: "The tag for the release, used for lookups.",
-  version: "The version of the release.",
-  semver: "An object containing deconstructed key-value semver components.",
+  name: "发行版本的显示名称。",
+  description: "填写更新日志及其他发行说明。",
+  channel: "选择稳定版、候选版、公测版、内测版或开发版。",
+  status: "发行状态包括草稿、已发布和已撤回。草稿与已撤回版本对持证用户隐藏。",
+  tag: "按标签查找发行版本。",
+  version: "发行版本号。",
+  semver: "由语义化版本号拆分出的各部分。",
   metadata:
-    "This can be used to store things such as hash checksums, e.g. SHA-256 and SHA-512, for integrity verification after download, or for release notes.",
+    "保存用于验证下载完整性的 SHA-256、SHA-512 校验值，也可记录发行说明。",
   backdated:
-    "When the release was backdated to. This can be used to e.g. allow expired licenses under a Maintain Access or Restrict Access expiration strategy to access new patch releases.",
-  yanked: "When the release was yanked.",
+    "发行版本追溯生效的时间。可配合授权到期策略，让符合条件的到期授权获得新的补丁版本。",
+  yanked: "发行版本撤回的时间。",
 } as const
 
 export const ReleaseFormFieldDescriptions: Readonly<
@@ -117,12 +114,12 @@ export const ReleaseFormFieldDescriptions: Readonly<
   }
 > = {
   ...ReleaseAttributeDescriptions,
-  tag: "The tag for the release, used for lookups. This can be an arbitrary string, e.g. latest or app@latest, or something reproducible, such as an MD5 or other checksum, to prevent duplicates. This value must be unique per-product and per-package.",
+  tag: "用于查找版本的标签，可用 latest、app@latest 或校验值。同一产品及软件包内须唯一。",
   version:
-    "The version of the release. This must be a valid semantic version (semver) string. Do not include a v prefix. This value must be unique per-product. The version may include prerelease and build tags.",
-  product: "The product this release belongs to.",
-  constraints: "Constraints require licenses have certain entitlements.",
-  packages: "The package this release belongs to.",
+    "使用语义化版本号，例如 1.2.3 或 1.2.3-beta.1，省略 v 前缀。同一产品内须唯一，可含预发行标识和构建信息。",
+  product: "发行版本所属的产品。",
+  constraints: "只向拥有指定权益的许可证开放此版本。",
+  packages: "发行版本所属的软件包。",
 }
 
 export const ReleaseCreateFormFieldDescriptions: typeof ReleaseFormFieldDescriptions =
@@ -138,36 +135,33 @@ export const ReleaseEditFormFieldDescriptions: typeof ReleaseFormFieldDescriptio
 export const ReleaseChannelDescriptions: Readonly<
   Record<ReleaseChannel, string>
 > = {
-  [ReleaseChannel.Stable]: "Production-ready releases.",
-  [ReleaseChannel.Rc]: "Release candidates for final testing.",
-  [ReleaseChannel.Beta]: "Beta releases for broader testing.",
-  [ReleaseChannel.Alpha]: "Alpha releases for early testing.",
-  [ReleaseChannel.Dev]: "Development releases for internal use.",
+  [ReleaseChannel.Stable]: "适用于正式生产环境的发行版本。",
+  [ReleaseChannel.Rc]: "用于最终验证的候选版本。",
+  [ReleaseChannel.Beta]: "面向较大范围开放测试的版本。",
+  [ReleaseChannel.Alpha]: "供早期验证的内测版本。",
+  [ReleaseChannel.Dev]: "供团队内部使用的开发版本。",
 } as const
 
 export const ReleaseChannelLabels: Readonly<Record<ReleaseChannel, string>> = {
-  [ReleaseChannel.Stable]: "Stable",
-  [ReleaseChannel.Rc]: "RC",
-  [ReleaseChannel.Beta]: "Beta",
-  [ReleaseChannel.Alpha]: "Alpha",
-  [ReleaseChannel.Dev]: "Dev",
+  [ReleaseChannel.Stable]: "稳定版",
+  [ReleaseChannel.Rc]: "候选版",
+  [ReleaseChannel.Beta]: "公测版",
+  [ReleaseChannel.Alpha]: "内测版",
+  [ReleaseChannel.Dev]: "开发版",
 } as const
 
 export const ReleaseStatusDescriptions: Readonly<
   Record<ReleaseStatus, string>
 > = {
-  [ReleaseStatus.Draft]:
-    "Release is a draft and is not yet accessible to licensees.",
-  [ReleaseStatus.Published]:
-    "Release is published and accessible to licensees.",
-  [ReleaseStatus.Yanked]:
-    "Release has been yanked and is no longer accessible.",
+  [ReleaseStatus.Draft]: "发行仍是草稿，持证用户暂时无法访问。",
+  [ReleaseStatus.Published]: "发行已发布，符合授权条件的用户可访问。",
+  [ReleaseStatus.Yanked]: "发行已撤回，持证用户无法访问。",
 } as const
 
 export const ReleaseStatusLabels: Readonly<Record<ReleaseStatus, string>> = {
-  [ReleaseStatus.Draft]: "Draft",
-  [ReleaseStatus.Published]: "Published",
-  [ReleaseStatus.Yanked]: "Yanked",
+  [ReleaseStatus.Draft]: "草稿",
+  [ReleaseStatus.Published]: "已发布",
+  [ReleaseStatus.Yanked]: "已撤回",
 } as const
 
 export const ReleaseStatusVariants: Readonly<

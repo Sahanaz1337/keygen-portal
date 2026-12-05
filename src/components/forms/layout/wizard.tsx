@@ -320,8 +320,8 @@ function DefaultContent({
         <ScrollArea
           key={currentStep?.id ?? "step"}
           className={cn(
-            steps.length > 1 && "h-[calc(100vh-9.5rem)]",
-            steps.length === 1 && "h-[calc(100vh-7.5rem)]",
+            steps.length > 1 && "h-[calc(100dvh-9.5rem)]",
+            steps.length === 1 && "h-[calc(100dvh-7.5rem)]",
             "flex flex-col justify-between md:h-[50vh] md:w-4xl",
             className,
           )}
@@ -330,7 +330,7 @@ function DefaultContent({
         </ScrollArea>
       </Motion.Slide>
 
-      <div className="flex flex-row justify-end gap-4 border-t border-accent p-4">
+      <div className="flex flex-wrap justify-end gap-2 border-t border-accent p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:gap-4">
         <Button
           variant="outline"
           type="button"
@@ -442,7 +442,7 @@ function SidebarContent({
         )}
       </div>
 
-      <div className="flex h-[calc(100vh-6.5rem)] flex-col md:h-[calc(100vh-3.25rem)] md:flex-row">
+      <div className="flex h-[calc(100dvh-6.5rem)] flex-col md:h-[calc(100dvh-3.25rem)] md:flex-row">
         <div className="border-b p-6 md:w-64 md:border-r md:border-accent md:p-3">
           <StepProgress
             steps={steps.map((step) => ({

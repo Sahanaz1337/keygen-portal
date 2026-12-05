@@ -50,14 +50,29 @@ const TabsSwitch = React.forwardRef<HTMLDivElement, TabsSwitchProps>(
     useEffect(() => {
       const onResize = () => moveToActive()
       window.addEventListener("resize", onResize)
+      document.fonts.addEventListener("loadingdone", onResize)
 
       const resizeObserver = listRef.current
         ? new ResizeObserver(() => moveToActive())
         : null
-      if (listRef.current && resizeObserver)
+      if (listRef.current && resizeObserver) {
         resizeObserver.observe(listRef.current)
+        listRef.current
+          .querySelectorAll('[role="tab"]')
+          .forEach((tab) => resizeObserver.observe(tab))
+      }
+      const observer = new MutationObserver(moveToActive)
+      if (listRef.current) {
+        observer.observe(listRef.current, {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["data-state"],
+        })
+      }
       return () => {
         window.removeEventListener("resize", onResize)
+        document.fonts.removeEventListener("loadingdone", onResize)
+        observer.disconnect()
         resizeObserver?.disconnect()
       }
     }, [moveToActive])
@@ -79,13 +94,15 @@ const TabsSwitch = React.forwardRef<HTMLDivElement, TabsSwitchProps>(
           className={cn(
             "relative flex gap-4",
             "justify-start! p-0!",
+            borderless &&
+              "grid h-10 auto-cols-fr grid-flow-col gap-0 rounded-none bg-transparent!",
             className,
           )}
           {...props}
         >
           <span
             ref={barRef}
-            className="pointer-events-none absolute bottom-px left-0 h-px bg-primary transition-[left,width] duration-200"
+            className="pointer-events-none absolute bottom-px left-0 h-px bg-primary transition-[left,width] duration-200 motion-reduce:transition-none"
           />
 
           {options.map(({ value, label, icon: Icon }) => (
@@ -95,7 +112,7 @@ const TabsSwitch = React.forwardRef<HTMLDivElement, TabsSwitchProps>(
               onClick={handleClick}
               className={cn(
                 "p-0 hover:text-content-loud",
-                !borderless && "pb-4",
+                borderless ? "h-full px-3 leading-5" : "pb-4",
                 "data-[state=active]:bg-transparent data-[state=active]:shadow-none",
                 "[&_svg]:transition-colors [&[data-state=active]_svg]:text-primary",
               )}

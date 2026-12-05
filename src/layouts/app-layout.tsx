@@ -4,7 +4,6 @@ import { Outlet, useNavigate, useRouter } from "@tanstack/react-router"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { useSidebar, SidebarProvider } from "@/components/ui/sidebar"
 
-import { useMobile } from "@/hooks/use-mobile"
 import { useSession } from "@/hooks/use-session"
 import { useRecordRecentAccount } from "@/hooks/use-record-recent-account"
 import { useRecordRecentUser } from "@/hooks/use-record-recent-user"
@@ -60,8 +59,7 @@ export default function AppLayout() {
 }
 
 function AppLayoutContent() {
-  const { open, setOpen } = useSidebar()
-  const isMobile = useMobile()
+  const { openMobile, setOpenMobile, isMobile } = useSidebar()
   const router = useRouter()
 
   // remember account for login picker on next visit for multiplayer cases
@@ -73,8 +71,8 @@ function AppLayoutContent() {
   // close sidebar on mobile whenever navigation resolves
   useEffect(() => {
     if (!isMobile) return
-    return router.subscribe("onResolved", () => setOpen(false))
-  }, [isMobile, router, setOpen])
+    return router.subscribe("onResolved", () => setOpenMobile(false))
+  }, [isMobile, router, setOpenMobile])
 
   return (
     <div className="relative mt-[var(--demo-offset,0px)] flex h-[calc(100dvh_-_var(--demo-offset,0px))] w-screen overflow-hidden">
@@ -90,17 +88,17 @@ function AppLayoutContent() {
         <main
           className={cn(
             "portal-main",
-            isMobile && open && "pointer-events-none blur-xs",
+            isMobile && openMobile && "pointer-events-none blur-xs",
           )}
         >
           <Outlet />
         </main>
       </div>
-      {isMobile && open && (
+      {isMobile && openMobile && (
         <button
           type="button"
           aria-label="关闭导航"
-          onClick={() => setOpen(false)}
+          onClick={() => setOpenMobile(false)}
           className="absolute inset-0 z-40 cursor-default"
         />
       )}
