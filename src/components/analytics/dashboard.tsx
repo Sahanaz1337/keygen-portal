@@ -68,7 +68,7 @@ function AnalyticsPermissionLockedOverlay() {
     <LockedOverlay
       className="min-h-[720px]"
       icon={<Lock className="size-4" />}
-      title="Analytics permission required"
+      title="需要统计权限"
       description="Ask an account admin for analytics read access to view this dashboard."
     >
       <Skeletons.AnalyticsCharts.Dashboard static />
@@ -232,21 +232,21 @@ function AnalyticsContent({
           tooltip="An Active Licensed User (ALU) is a user licensed to use your product, identified through a license or user object, with activity in the last 90 days."
         />
         <GaugeCard
-          title="Users"
+          title="用户"
           metric="users"
           range={gaugeRange}
           enabled
           sparkEnabled={canUseGaugeSparks}
         />
         <GaugeCard
-          title="Licenses"
+          title="卡密"
           metric="licenses"
           range={gaugeRange}
           enabled
           sparkEnabled={canUseGaugeSparks}
         />
         <GaugeCard
-          title="Machines"
+          title="设备"
           metric="machines"
           range={gaugeRange}
           enabled
@@ -256,7 +256,7 @@ function AnalyticsContent({
 
       <section ref={heatmapVisibility.ref} className="space-y-3">
         <SectionHeader
-          title="Heatmaps"
+          title="到期热力图"
           icon={Grid3X3}
           rangeDays={heatmapRangeDays}
           options={HEATMAP_RANGE_OPTIONS}
@@ -276,7 +276,7 @@ function AnalyticsContent({
         <div className="space-y-6">
           <section ref={activityVisibility.ref} className="space-y-3">
             <SectionHeader
-              title="Activity"
+              title="请求与验证"
               icon={Activity}
               rangeDays={activityRangeDays}
               options={SPARK_RANGE_OPTIONS}
@@ -285,7 +285,7 @@ function AnalyticsContent({
             {canUseActivity ? (
               <div className="grid gap-4 xl:grid-cols-2">
                 <ActivityChart
-                  title="Requests"
+                  title="请求"
                   data={requests}
                   expectedMetrics={REQUEST_METRICS}
                   range={activityRange}
@@ -301,7 +301,7 @@ function AnalyticsContent({
                   actionClassName="row-span-1 max-w-[min(30rem,58vw)] self-center"
                 />
                 <ActivityChart
-                  title="Validations"
+                  title="验证"
                   data={validations}
                   expectedMetrics={VALIDATION_METRICS}
                   range={activityRange}
@@ -315,7 +315,7 @@ function AnalyticsContent({
 
           <section ref={eventVisibility.ref} className="space-y-3">
             <SectionHeader
-              title="Events"
+              title="事件"
               icon={Activity}
               rangeDays={eventRangeDays}
               options={SPARK_RANGE_OPTIONS}
@@ -330,7 +330,7 @@ function AnalyticsContent({
 
           <section ref={leaderboardVisibility.ref} className="space-y-3">
             <SectionHeader
-              title="Leaderboards"
+              title="统计排行"
               icon={BarChart3}
               rangeDays={leaderboardRangeDays}
               options={LEADERBOARD_RANGE_OPTIONS}

@@ -50,7 +50,7 @@ export default function ArtifactsList() {
             disabled={artifactsLoading}
             onClick={() => setOpen(true)}
           >
-            New Artifact
+            新建发行文件
           </Button>
         </Can>
         <Artifacts.Form.Create open={open} onOpenChange={setOpen} />

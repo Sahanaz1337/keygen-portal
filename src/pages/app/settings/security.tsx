@@ -64,10 +64,10 @@ export default function SecurityPage() {
 
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Two-Factor
+                双重验证
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Manage two-factor authentication.
+                管理双重验证设置。
               </p>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">

@@ -50,7 +50,7 @@ export default function AccountForm() {
             className="my-3 w-full space-y-7"
           >
             <Forms.Section.Header variant="auth">
-              Sign in to your account
+              登录管理后台
             </Forms.Section.Header>
 
             <Fields include={["slug"]} autoFocus="slug" />
@@ -64,7 +64,7 @@ export default function AccountForm() {
               {isSubmitting ? (
                 <Loading.Dots className="bg-background" />
               ) : (
-                "Continue"
+                "继续"
               )}
             </Button>
           </form>

@@ -90,7 +90,7 @@ export default function EditMachineForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing machine"
+          title="编辑设备"
           onSubmit={handleSubmit}
           errorMessage="Failed to update machine"
           isPending={

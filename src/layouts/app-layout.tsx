@@ -18,6 +18,8 @@ import { loginSearch } from "@/lib/auth"
 import * as keygen from "@/keygen"
 
 import * as Sidebar from "@/components/sidebar"
+import ThemeControl from "@/components/theme-control"
+import { SidebarTrigger } from "@/components/ui/sidebar"
 
 /**
  * Render provider first then delegate the rest of the component,
@@ -77,18 +79,27 @@ function AppLayoutContent() {
   return (
     <div className="relative mt-[var(--demo-offset,0px)] flex h-[calc(100dvh_-_var(--demo-offset,0px))] w-screen overflow-hidden">
       <Sidebar.Panel />
-      <main
-        className={cn(
-          "flex-1 overflow-auto transition-all duration-200",
-          isMobile && open && "pointer-events-none blur-xs",
-        )}
-      >
-        <Outlet />
-      </main>
+      <div className="portal-workspace">
+        <header className="portal-workspace-bar">
+          {isMobile && <SidebarTrigger aria-label="打开导航" />}
+          <span className="portal-brand">
+            Sahanaz <span className="portal-brand-caption">授权管理</span>
+          </span>
+          <ThemeControl />
+        </header>
+        <main
+          className={cn(
+            "portal-main",
+            isMobile && open && "pointer-events-none blur-xs",
+          )}
+        >
+          <Outlet />
+        </main>
+      </div>
       {isMobile && open && (
         <button
           type="button"
-          aria-label="Close sidebar"
+          aria-label="关闭导航"
           onClick={() => setOpen(false)}
           className="absolute inset-0 z-40 cursor-default"
         />

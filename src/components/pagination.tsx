@@ -26,13 +26,14 @@ export default function Pagination({
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm text-muted-foreground">Page {page}</span>
+    <nav aria-label="分页" className="flex items-center gap-2">
+      <span className="text-sm text-muted-foreground">第 {page} 页</span>
 
       <Button
         variant="outline"
         size="icon"
         className="h-8 w-8"
+        aria-label="上一页"
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
       >
@@ -43,11 +44,12 @@ export default function Pagination({
         variant="outline"
         size="icon"
         className="h-8 w-8"
+        aria-label="下一页"
         onClick={() => onPageChange(page + 1)}
         disabled={!hasNext}
       >
         <ChevronRight className="h-4 w-4" />
       </Button>
-    </div>
+    </nav>
   )
 }

@@ -42,7 +42,7 @@ interface ConfirmationModalProps {
 export default function ConfirmationModal({
   title,
   description,
-  label = "Confirm",
+  label = "确认",
   variant = "default",
   open,
   disabled,
@@ -70,7 +70,7 @@ export default function ConfirmationModal({
             children && "gap-0 border-b border-accent p-4",
           )}
         >
-          <AlertDialogTitle className="text-base">{title}</AlertDialogTitle>
+          <AlertDialogTitle className="text-lg">{title}</AlertDialogTitle>
           <AlertDialogDescription className={description ? "" : "sr-only"}>
             {description}
           </AlertDialogDescription>
@@ -80,7 +80,7 @@ export default function ConfirmationModal({
           {confirmText && (
             <div className="flex flex-col gap-2 text-sm text-content-muted">
               <div className="mb-2 inline-flex flex-wrap items-center gap-1.5">
-                Please type
+                请输入
                 <Button
                   variant="clipboard"
                   size="clipboard"
@@ -91,7 +91,7 @@ export default function ConfirmationModal({
                   {confirmText}
                   <Copy className="size-3" />
                 </Button>
-                to confirm.
+                以确认操作。
               </div>
               <Input
                 autoFocus
@@ -109,7 +109,7 @@ export default function ConfirmationModal({
               variant="outline"
               disabled={disabled}
             >
-              Cancel
+              取消
             </Button>
           </AlertDialogCancel>
           {!isConfirmTextMatched ? (

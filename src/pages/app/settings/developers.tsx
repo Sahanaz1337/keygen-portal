@@ -77,7 +77,7 @@ export default function DevelopersPage() {
                             onClick={() => setEditingSettings(true)}
                             className="border-none bg-background-4 dark:bg-background-2"
                           >
-                            Edit Settings
+                            编辑设置
                           </Button>
                         </div>
                       </Can>

@@ -28,13 +28,13 @@ export default function AnalyticsCard({
   return (
     <Card
       className={cn(
-        "group/card min-w-0 gap-0 rounded-md border-accent bg-background p-0",
+        "group/card min-w-0 gap-0 border bg-card p-0 shadow-sm",
         className,
       )}
       {...props}
     >
       <CardHeader className="border-b border-accent px-4 pt-3 [.border-b]:pb-2">
-        <CardTitle className="text-sm font-medium text-content-muted">
+        <CardTitle className="text-sm font-bold text-content-muted">
           {title}
         </CardTitle>
         {action && (

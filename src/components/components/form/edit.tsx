@@ -53,7 +53,7 @@ export default function EditComponentForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing component"
+          title="编辑组件"
           onSubmit={handleSubmit}
           errorMessage="Failed to update component"
           isPending={updateComponent.isPending}

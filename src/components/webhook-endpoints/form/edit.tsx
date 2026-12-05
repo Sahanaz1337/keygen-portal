@@ -58,7 +58,7 @@ export default function EditWebhookEndpointForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing webhook endpoint"
+          title="编辑Webhook 端点"
           onSubmit={handleSubmit}
           errorMessage="Failed to update webhook endpoint"
           isPending={updateWebhookEndpoint.isPending}

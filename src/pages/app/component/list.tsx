@@ -50,7 +50,7 @@ export default function ComponentsList() {
             disabled={componentsLoading}
             onClick={() => setOpen(true)}
           >
-            New Component
+            新建组件
           </Button>
         </Can>
       </PageHeader>

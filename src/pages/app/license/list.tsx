@@ -50,7 +50,7 @@ export default function LicensesList() {
             disabled={licensesLoading}
             onClick={() => setOpen(true)}
           >
-            New License
+            新建卡密
           </Button>
         </Can>
       </PageHeader>

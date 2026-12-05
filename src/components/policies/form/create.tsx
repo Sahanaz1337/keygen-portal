@@ -978,7 +978,7 @@ function ScratchForm({
       >
         <Forms.Layout.Wizard
           variant="sidebar"
-          title="Creating a new policy"
+          title="新建授权策略"
           onSubmit={onSubmit}
           onBack={onBack}
           isPending={isPending}

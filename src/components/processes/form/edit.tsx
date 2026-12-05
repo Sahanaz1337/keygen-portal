@@ -50,7 +50,7 @@ export default function EditProcessForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing process"
+          title="编辑进程"
           onSubmit={handleSubmit}
           errorMessage="Failed to update process"
           isPending={updateProcess.isPending}

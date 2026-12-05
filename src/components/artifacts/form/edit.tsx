@@ -58,7 +58,7 @@ export default function EditArtifactForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing artifact"
+          title="编辑发行文件"
           onSubmit={handleSubmit}
           errorMessage="Failed to update artifact"
           isPending={updateArtifact.isPending}

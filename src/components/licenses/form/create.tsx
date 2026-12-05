@@ -162,7 +162,11 @@ export default function CreateLicenseForm({
 
   return (
     <Forms.Provider form={form}>
-      <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
+      <Forms.Container.Dialog
+        open={open}
+        onOpenChange={onOpenChange}
+        dialogTitle="新建卡密"
+      >
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={

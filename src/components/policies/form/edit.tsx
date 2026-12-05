@@ -116,7 +116,7 @@ export default function EditPolicyForm({
         size="fullscreen"
       >
         <Forms.Layout.Sheet
-          title="Editing an existing policy"
+          title="编辑授权策略"
           onSubmit={handleSubmit}
           errorMessage="Failed to update policy"
           isPending={

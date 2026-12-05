@@ -50,7 +50,7 @@ export default function PackagesList() {
             disabled={packagesLoading}
             onClick={() => setOpen(true)}
           >
-            New Package
+            新建软件包
           </Button>
         </Can>
         <Packages.Form.Create open={open} onOpenChange={setOpen} />

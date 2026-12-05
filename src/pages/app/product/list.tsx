@@ -46,7 +46,7 @@ export default function ProductsList() {
             disabled={productsLoading}
             onClick={() => setOpen(true)}
           >
-            New Product
+            新建产品
           </Button>
         </Can>
         <Products.Form.Create open={open} onOpenChange={setOpen} />

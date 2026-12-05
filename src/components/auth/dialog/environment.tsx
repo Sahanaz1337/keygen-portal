@@ -33,7 +33,7 @@ export default function EnvironmentDialog({
         <DialogHeader className="gap-1 border-b border-accent p-4 text-start">
           <DialogTitle className="sr-only text-base">Environment</DialogTitle>
           <DialogDescription>
-            Sign in to a specific environment
+            登录指定环境
           </DialogDescription>
         </DialogHeader>
         <EnvironmentForm onDone={() => onOpenChange(false)} />

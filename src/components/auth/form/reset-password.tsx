@@ -32,7 +32,7 @@ import * as Forms from "@/components/forms"
 import * as Loading from "@/components/loading"
 
 const INVALID_LINK_MESSAGE =
-  "Your reset link is invalid or has expired. Please request a new one."
+  "重置链接无效或已过期，请重新申请。"
 
 const truncate = truncator("middle", { maxLength: 24 })
 
@@ -74,7 +74,7 @@ export default function ResetPasswordForm() {
       })
 
       toast({
-        message: "Your password has been reset. Please sign in.",
+        message: "密码已重置，请重新登录。",
         variant: "success",
       })
 
@@ -144,7 +144,7 @@ export default function ResetPasswordForm() {
                     <TooltipTrigger asChild>
                       <button
                         type="button"
-                        aria-label="Switch environment"
+                        aria-label="切换环境"
                         onClick={() => setEnvironmentOpen(true)}
                         className={cn(
                           "inline-flex h-6 cursor-pointer items-center rounded-sm px-1.5 py-0.5 align-bottom",

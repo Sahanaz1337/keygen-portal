@@ -130,10 +130,10 @@ export default function RegisterForm() {
                     variant="auth"
                     className="mb-1 text-3xl"
                   >
-                    Create an account
+                    创建账户
                   </Forms.Section.Header>
                   <h2 className="text-sm text-content-subdued">
-                    You're one step away from joining Keygen.
+                    填写信息以创建管理账号。
                   </h2>
                 </div>
 
@@ -161,14 +161,14 @@ export default function RegisterForm() {
                     {isSubmitting ? (
                       <Loading.Dots className="bg-background" />
                     ) : (
-                      "Sign up"
+                      "注册"
                     )}
                   </Button>
                 </div>
 
                 <div className="space-x-2 rounded border border-accent p-2 text-center text-sm select-none">
                   <span className="text-content-subdued">
-                    Already have an account?
+                    已有账户？
                   </span>
                   <Button
                     asChild
@@ -177,7 +177,7 @@ export default function RegisterForm() {
                     className="text-content-loud"
                   >
                     <Link to="/auth" className="py-0.5 font-bold">
-                      Log in
+                      登录
                     </Link>
                   </Button>
                 </div>

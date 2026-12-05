@@ -13,11 +13,11 @@ export default function SSOError() {
     <ErrorShell>
       <div className="flex flex-col">
         <div className="w-full border-b border-accent p-4">
-          <h1 className="font-owners-wide text-xl">Single sign-on error</h1>
+          <h1 className="font-owners-wide text-xl">单点登录失败</h1>
         </div>
         <div className="flex flex-col gap-2 p-4">
           <p className="text-content-muted">
-            An error occurred during sign-in.
+            登录时遇到错误。
           </p>
           {code && (
             <p className="text-xs text-content-subdued">
@@ -45,7 +45,7 @@ export default function SSOError() {
               to="/$accountId/auth/login"
               params={{ accountId: keygen.config.id }}
             >
-              Back to login
+              返回登录
             </Link>
           </Button>
         </div>

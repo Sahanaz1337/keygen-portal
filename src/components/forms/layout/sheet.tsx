@@ -37,8 +37,8 @@ export default function FormsContentSheet<T extends FieldValues = FieldValues>({
   onSubmit,
   onClose,
   errorMessage,
-  submitLabel = "Submit",
-  cancelLabel = "Cancel",
+  submitLabel = "提交",
+  cancelLabel = "取消",
   showCancel,
   isPending = false,
   size = "default",
@@ -92,23 +92,23 @@ export default function FormsContentSheet<T extends FieldValues = FieldValues>({
           ? "h-auto"
           : {
               default:
-                "h-[calc(100vh-2rem)] md:h-auto md:min-h-[50vh] md:min-w-3xl",
-              fullscreen: "h-[calc(100vh-2rem)] md:min-w-3xl",
-              compact: "h-[calc(100vh-2rem)] md:h-auto md:min-w-lg",
+                "h-[calc(100dvh-2rem)] md:h-auto md:min-h-[50vh] md:min-w-3xl",
+              fullscreen: "h-[calc(100dvh-2rem)] md:min-w-3xl",
+              compact: "h-[calc(100dvh-2rem)] md:h-auto md:min-w-lg",
             }[size],
       )}
     >
       {(title || showClose) && (
         <div
           className={cn(
-            "flex items-center border-b border-accent",
+            "flex items-center border-b border-border bg-card",
             showClose ? "justify-between p-2" : "p-3",
           )}
         >
           {title && (
             <h2
               className={cn(
-                "text-sm",
+                "text-base font-bold",
                 showClose ? "ml-2 text-content-muted" : "text-content-normal",
               )}
             >
@@ -133,19 +133,19 @@ export default function FormsContentSheet<T extends FieldValues = FieldValues>({
           inline
             ? "h-auto"
             : {
-                default: "min-h-[calc(100vh-6.5rem)] md:h-[50vh] md:min-h-auto",
-                fullscreen: "min-h-[calc(100vh-6.5rem)]",
-                compact: "min-h-[calc(100vh-6.5rem)] md:h-auto md:min-h-auto",
+                default: "min-h-[calc(100dvh-6.5rem)] md:h-[50vh] md:min-h-auto",
+                fullscreen: "min-h-[calc(100dvh-6.5rem)]",
+                compact: "min-h-[calc(100dvh-6.5rem)] md:h-auto md:min-h-auto",
               }[size],
           className,
         )}
       >
         <div className="flex w-full justify-center">
-          <div className="w-full p-6">{children}</div>
+          <div className="w-full p-4 md:p-6">{children}</div>
         </div>
       </ScrollArea>
 
-      <div className="flex items-center gap-4 border-t border-accent p-3 md:justify-end">
+      <div className="flex items-center gap-3 border-t border-border bg-card p-3 md:justify-end">
         {resolvedShowCancel && (
           <Button
             variant="outline"

@@ -27,7 +27,7 @@ export default function Dots({ className }: DotsProps): React.ReactElement {
   }, [])
 
   return (
-    <div className="flex space-x-1">
+    <div role="status" aria-label="加载中" className="flex space-x-1">
       <span
         className={cn(
           "h-2 w-2 rounded-full bg-primary transition-opacity duration-500",

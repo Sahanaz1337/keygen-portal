@@ -54,7 +54,7 @@ export default function EditEntitlementForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing entitlement"
+          title="编辑权益"
           onSubmit={handleSubmit}
           errorMessage="Failed to update entitlement"
           isPending={updateEntitlement.isPending}

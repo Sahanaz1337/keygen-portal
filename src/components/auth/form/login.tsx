@@ -254,7 +254,7 @@ function EmailStep({
           >
             {!keygen.config.hasFixedAccount && <BackButton onClick={onBack} />}
             <Forms.Section.Header variant="auth" className="mb-1">
-              Sign in to your account
+              登录管理后台
             </Forms.Section.Header>
 
             {(!keygen.config.hasFixedAccount || !keygen.config.isCE) && (
@@ -315,7 +315,7 @@ function EmailStep({
                     <TooltipTrigger asChild>
                       <button
                         type="button"
-                        aria-label="Switch environment"
+                        aria-label="切换环境"
                         onClick={() => setEnvironmentOpen(true)}
                         className={cn(
                           "inline-flex h-6 cursor-pointer items-center rounded-sm px-1.5 py-0.5 align-bottom",
@@ -363,7 +363,7 @@ function EmailStep({
               {isSubmitting ? (
                 <Loading.Dots className="bg-background" />
               ) : (
-                "Continue"
+                "继续"
               )}
             </Button>
           </form>
@@ -456,7 +456,7 @@ function PasswordStep({
           >
             <BackButton onClick={onBack} />
             <Forms.Section.Header variant="auth" className="mb-1">
-              Enter your password
+              输入密码
             </Forms.Section.Header>
 
             <div className="space-x-1 text-sm text-content-subdued select-none">
@@ -527,7 +527,7 @@ function PasswordStep({
                   params={{ accountId: keygen.config.id }}
                   search={{ email, env }}
                 >
-                  Forgot password?
+                  忘记密码？
                 </Link>
               </Button>
             </div>
@@ -543,7 +543,7 @@ function PasswordStep({
               {isSubmitting ? (
                 <Loading.Dots className="bg-background" />
               ) : (
-                "Sign in"
+                "登录"
               )}
             </Button>
           </form>
@@ -634,12 +634,12 @@ function VerifyStep({
             noValidate
             className="my-3 space-y-7"
           >
-            <BackButton label="Return to Login" onClick={onBack} />
+            <BackButton label="返回登录" onClick={onBack} />
             <Forms.Section.Header variant="auth">
-              Enter your authentication code
+              输入双重验证码
             </Forms.Section.Header>
             <p className="text-sm text-content-muted">
-              Check your 2FA app and enter the code to log in.
+              请打开验证器应用，输入当前验证码以完成登录。
             </p>
 
             {isSubmitting ? (
@@ -685,7 +685,7 @@ function SsoStep({
       <div className="space-y-4">
         <BackButton onClick={onCancel} />
         <Forms.Section.Header variant="auth">
-          Single sign-on required
+          需要单点登录
         </Forms.Section.Header>
         <p className="text-sm text-content-muted">
           <b>Your organization requires single sign-on.</b> You will be
@@ -715,7 +715,7 @@ function SsoStep({
             {loading ? (
               <Loading.Dots className="bg-background" />
             ) : (
-              "Continue to IdP"
+              "前往身份验证"
             )}
           </Button>
         </div>

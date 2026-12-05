@@ -52,7 +52,7 @@ export default function UsersList() {
             disabled={usersLoading}
             onClick={() => setOpen(true)}
           >
-            New User
+            新建用户
           </Button>
         </Can.Any>
       </PageHeader>

@@ -75,7 +75,7 @@ export default function General() {
                             onClick={() => setEditingAccount(true)}
                             className="border-none bg-background-4 dark:bg-background-2"
                           >
-                            Edit Account
+                            编辑账户
                           </Button>
                         </div>
                       </Can>
@@ -146,7 +146,7 @@ export default function General() {
                           onClick={() => setEditingProfile(true)}
                           className="border-none bg-background-4 dark:bg-background-2"
                         >
-                          Edit Profile
+                          编辑个人档案
                         </Button>
                       </div>
                       <div className="flex flex-col gap-4 p-4">

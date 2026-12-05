@@ -68,7 +68,7 @@ export default function EditProductForm({
         size={keygen.config.isCE ? "fullscreen" : "default"}
       >
         <Forms.Layout.Sheet
-          title="Editing an existing product"
+          title="编辑产品"
           onSubmit={handleSubmit}
           errorMessage="Failed to update product"
           isPending={updateProduct.isPending}

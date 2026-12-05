@@ -269,7 +269,7 @@ export default function DataTable<T extends TableResource>({
         >
           <div
             ref={containerRef}
-            className="relative h-full overflow-hidden"
+            className="relative h-full overflow-hidden rounded-xl border border-border bg-card"
             style={{ contain: "inline-size" }}
           >
             <ScrollArea
@@ -287,7 +287,7 @@ export default function DataTable<T extends TableResource>({
             >
               <table
                 ref={tableRef}
-                className="min-w-full border-separate border-spacing-0 text-sm"
+                className="portal-data-table min-w-full border-separate border-spacing-0 text-sm"
               >
                 <TableHeader>
                   {tableInstance.getHeaderGroups().map((group) => (
@@ -304,8 +304,6 @@ export default function DataTable<T extends TableResource>({
                             }}
                             className={cn(
                               "cursor-auto border-b border-accent bg-background text-sm select-none md:text-xs",
-                              columnIndex < group.headers.length - 1 &&
-                                "border-r",
                               columnIndex === clampedStaticColumns - 1 &&
                                 "after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-12 after:bg-gradient-to-r after:from-background/50 after:to-transparent after:transition-opacity after:duration-300 after:md:w-24",
                               columnIndex === clampedStaticColumns - 1 &&
@@ -399,7 +397,6 @@ export default function DataTable<T extends TableResource>({
                               className={cn(
                                 "border-b border-accent bg-background",
                                 onRowClick && "group-hover/row:bg-accent",
-                                columnIndex < cells.length - 1 && "border-r",
                                 columnIndex === clampedStaticColumns - 1 &&
                                   "after:pointer-events-none after:absolute after:inset-y-0 after:left-full after:w-12 after:bg-gradient-to-r after:from-background/50 after:to-transparent after:transition-opacity after:duration-300 after:md:w-24",
                                 columnIndex === clampedStaticColumns - 1 &&
@@ -424,7 +421,7 @@ export default function DataTable<T extends TableResource>({
                         colSpan={tableColumns.length}
                         className="h-24 text-center text-content-subdued"
                       >
-                        Nothing here yet.
+                        暂无记录
                       </TableCell>
                     </TableRow>
                   )}

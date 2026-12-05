@@ -59,7 +59,7 @@ export default function PermissionsPage() {
                           onClick={() => setEditingPermissions(true)}
                           className="border-none bg-background-4 dark:bg-background-2"
                         >
-                          Edit Permissions
+                          编辑权限
                         </Button>
                       </Can>
                     </div>

@@ -237,7 +237,7 @@ export default function EditLicenseForm({
         size="fullscreen"
       >
         <Forms.Layout.Sheet
-          title="Editing an existing license"
+          title="编辑卡密"
           onSubmit={handleSubmit}
           errorMessage="Failed to update license"
           isPending={

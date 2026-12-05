@@ -118,7 +118,7 @@ function ConfirmStep({
           >
             <div className="flex flex-col space-y-4">
               <Forms.Section.Header variant="auth">
-                Reset your password
+                重置密码
               </Forms.Section.Header>
               <p className="text-[13px] text-content-muted">
                 Enter the email address associated with your account, and we'll
@@ -137,7 +137,7 @@ function ConfirmStep({
                 {isSubmitting ? (
                   <Loading.Dots className="bg-background" />
                 ) : (
-                  "Continue"
+                  "继续"
                 )}
               </Button>
             </div>
@@ -179,11 +179,11 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
     <section className="flex w-80 flex-col justify-center">
       <div className="flex flex-col space-y-4">
         <BackButton
-          label="Return to Login"
+          label="返回登录"
           className="justify-start md:hidden"
         />
         <Forms.Section.Header variant="auth">
-          Check your inbox
+          查看邮件
         </Forms.Section.Header>
         <div className="space-x-1 text-sm text-content-muted select-none">
           <span>We sent a password reset link to</span>

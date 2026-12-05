@@ -12,7 +12,7 @@ export default function PageFooter({
   return (
     <footer
       className={cn(
-        "flex items-center justify-end gap-4 border-t border-accent p-4",
+        "flex flex-wrap items-center justify-end gap-3 border-t border-border px-4 py-3",
         className,
       )}
     >

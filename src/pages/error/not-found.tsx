@@ -25,14 +25,14 @@ export default function NotFound() {
 
   return (
     <ErrorShell>
-      <DocumentTitle title="Page not found" />
+      <DocumentTitle title="页面不存在" />
       <div className="flex flex-col">
         <div className="w-full border-b border-accent p-4">
-          <h1 className="font-owners-wide text-xl">Error 404</h1>
+          <h1 className="font-owners-wide text-xl">找不到页面</h1>
         </div>
         <div className="flex flex-col gap-2 p-4">
           <p className="text-content-muted">
-            The page or resource you were looking for could not be found.
+            找不到请求的页面或资源。
           </p>
           {keygen.config.supportEmail && (
             <p className="text-xs text-content-subdued">
@@ -56,12 +56,12 @@ export default function NotFound() {
                 to="/$accountId/app/dashboard"
                 params={{ accountId: dashboardAccountId }}
               >
-                Go to dashboard
+                返回仪表盘
               </Link>
             </Button>
           ) : (
             <Button asChild size="lg" className="w-full md:w-48">
-              <Link to="/">Go home</Link>
+              <Link to="/">返回首页</Link>
             </Button>
           )}
         </div>

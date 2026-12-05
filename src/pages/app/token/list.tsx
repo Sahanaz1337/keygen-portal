@@ -47,7 +47,7 @@ export default function TokensList() {
             disabled={isLoading}
             onClick={() => setCreateOpen(true)}
           >
-            New Token
+            新建令牌
           </Button>
         </Can>
       </PageHeader>

@@ -24,6 +24,7 @@ interface FormsContainerDialogProps {
   onOpenChange: (open: boolean) => void
   size?: FormSize
   disableOverlay?: boolean
+  dialogTitle?: string
   children: React.ReactNode
   className?: string
 }
@@ -33,6 +34,7 @@ export default function FormsContainerDialog({
   onOpenChange,
   size = "default",
   disableOverlay = false,
+  dialogTitle = "管理表单",
   children,
   className,
 }: FormsContainerDialogProps) {
@@ -42,6 +44,7 @@ export default function FormsContainerDialog({
         open={open}
         size={size}
         disableOverlay={disableOverlay}
+        dialogTitle={dialogTitle}
         className={className}
       >
         {children}
@@ -54,6 +57,7 @@ interface FormsContainerDialogInnerProps {
   open: boolean
   size?: FormSize
   disableOverlay?: boolean
+  dialogTitle?: string
   children: React.ReactNode
   className?: string
 }
@@ -62,6 +66,7 @@ function FormsContainerDialogInner({
   open,
   size = "default",
   disableOverlay = false,
+  dialogTitle = "管理表单",
   children,
   className,
 }: FormsContainerDialogInnerProps) {
@@ -90,8 +95,8 @@ function FormsContainerDialogInner({
       >
         {/* Satisfies Radix's accessibility requirements while visually hiding elements; form layouts handle visual headers */}
         <DialogHeader className="sr-only">
-          <DialogDescription></DialogDescription>
-          <DialogTitle></DialogTitle>
+          <DialogDescription>请填写或核对表单信息。</DialogDescription>
+          <DialogTitle>{dialogTitle}</DialogTitle>
         </DialogHeader>
         {children}
       </DialogContent>

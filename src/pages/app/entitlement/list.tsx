@@ -46,7 +46,7 @@ export default function EntitlementsList() {
             disabled={entitlementsLoading}
             onClick={() => setOpen(true)}
           >
-            New Entitlement
+            新建权益
           </Button>
         </Can>
         <Entitlements.Form.Create open={open} onOpenChange={setOpen} />

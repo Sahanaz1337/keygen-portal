@@ -32,9 +32,9 @@ export default function BackButton({
         size="link"
         onClick={() => (onClick ? onClick() : back())}
         className="text-content-subdued group-hover:text-content-muted"
-        aria-label={label || "Go Back"}
+        aria-label={label || "返回"}
       >
-        {label || "Go Back"}
+        {label || "返回"}
       </Button>
     </div>
   )

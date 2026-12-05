@@ -57,7 +57,7 @@ export default function EditGroupForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing group"
+          title="编辑分组"
           onSubmit={handleSubmit}
           errorMessage="Failed to update group"
           isPending={updateGroup.isPending}

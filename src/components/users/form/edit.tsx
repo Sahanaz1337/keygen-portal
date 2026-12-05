@@ -80,7 +80,7 @@ export default function EditUserForm({
         size="fullscreen"
       >
         <Forms.Layout.Sheet
-          title="Editing an existing user"
+          title="编辑用户"
           onSubmit={handleSubmit}
           errorMessage="Failed to update user"
           isPending={updateUser.isPending}

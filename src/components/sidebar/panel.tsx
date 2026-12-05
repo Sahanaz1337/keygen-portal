@@ -61,6 +61,8 @@ import {
   toggleFavoriteRoute,
 } from "@/hooks/use-favorites"
 import { useTheme } from "next-themes"
+import { KeyRound } from "lucide-react"
+import { portalLabel } from "@/lib/portal-labels"
 import { useCloud } from "@/hooks/use-cloud"
 import { useMobile } from "@/hooks/use-mobile"
 import { useAppVersion } from "@/hooks/use-app-version"
@@ -246,17 +248,16 @@ export default function SidebarPanel(): React.ReactElement {
       {/* Rail Sidebar */}
       <Rail
         collapsible={"none"}
+        inert={isMobile && !open}
         className={cn(
           "dark border-r bg-background transition-all duration-200",
           isMobile && !open ? "w-0" : isMobile && open ? "w-16" : "w-16",
         )}
       >
         <RailHeader className="flex flex-col items-center justify-center space-y-4 pt-6 pb-0">
-          <img
-            src="/logomark.svg"
-            alt="Keygen Logomark"
-            className="h-5 md:h-4"
-          />
+          <span className="portal-mark" role="img" aria-label="Sahanaz">
+            <KeyRound aria-hidden="true" />
+          </span>
           <div
             className={cn(
               "overflow-hidden transition-all duration-200",
@@ -277,7 +278,7 @@ export default function SidebarPanel(): React.ReactElement {
         >
           <RailGroup className="flex flex-col items-center">
             {visibleViews.map((view) => (
-              <RailTooltip key={view.id} label={view.label}>
+              <RailTooltip key={view.id} label={portalLabel(view.label)}>
                 <Button
                   variant="rail"
                   size="rail"
@@ -372,7 +373,7 @@ export default function SidebarPanel(): React.ReactElement {
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => logout.mutate()}>
-                Logout
+                退出登录
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -384,6 +385,7 @@ export default function SidebarPanel(): React.ReactElement {
         collapsible="none"
         variant="sidebar"
         side="left"
+        inert={!open}
         className={cn(
           "z-10 flex h-full flex-col overflow-hidden bg-background-1 transition-all duration-200 dark:bg-background",
           open ? "w-60 border-r" : "w-0",
@@ -408,7 +410,7 @@ export default function SidebarPanel(): React.ReactElement {
                 )}
               >
                 {isMobile && <span className="text-lg">⌘</span>}
-                Quick actions / search...
+                搜索与快捷操作
                 {!isMobile && (
                   <kbd className="rounded-[3px] border-t border-content-subdued bg-background-3 px-1 text-xs text-nowrap text-content-subdued">
                     ⌘ K
@@ -420,12 +422,12 @@ export default function SidebarPanel(): React.ReactElement {
           </SidebarGroup>
         </SidebarHeader>
 
-        <SidebarContent className="gap-0 overflow-x-hidden overflow-y-auto">
+        <SidebarContent className="portal-sidebar-nav gap-0 overflow-x-hidden overflow-y-auto">
           <SidebarGroup>
             <SidebarMenu>
               {currentView && (
                 <>
-                  <SidebarGroupLabel>{currentView.label}</SidebarGroupLabel>
+                  <SidebarGroupLabel>{portalLabel(currentView.label)}</SidebarGroupLabel>
                   {visibleRoutes.map((route) => {
                     const isFavorite = allFavorites.some(
                       (favorite) =>
@@ -443,7 +445,7 @@ export default function SidebarPanel(): React.ReactElement {
                               className: "bg-background-2 text-content-loud",
                             }}
                           >
-                            {route.label}
+                            {portalLabel(route.label)}
                           </Link>
                         </SidebarMenuButton>
                         <SidebarMenuAction
@@ -462,7 +464,7 @@ export default function SidebarPanel(): React.ReactElement {
           {hasFavorites && (
             <SidebarGroup className="mt-2 pt-0">
               <SidebarMenu>
-                <SidebarGroupLabel>Favorites</SidebarGroupLabel>
+                <SidebarGroupLabel>收藏</SidebarGroupLabel>
                 {favorites.map((favorite) => {
                   const { label, linkProps, onRemove } =
                     favorite.kind === "route"

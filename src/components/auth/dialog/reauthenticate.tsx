@@ -62,7 +62,7 @@ export default function ReauthenticateDialog({
             {description}
           </DialogDescription>
           <DialogTitle className="text-sm font-medium">
-            {title || "Sign in again to continue"}
+            {title || "请重新验证身份"}
           </DialogTitle>
         </DialogHeader>
         <ReauthenticateForm
@@ -79,7 +79,7 @@ export default function ReauthenticateDialog({
 function ReauthenticateForm({
   environment,
   notice,
-  submitLabel = "Sign in",
+  submitLabel = "登录",
   onAuthenticated,
 }: {
   environment?: string | null
@@ -272,7 +272,7 @@ function ReauthenticateForm({
               {pending ? (
                 <Loading.Dots className="bg-background" />
               ) : (
-                "Continue to IdP"
+                "前往身份验证"
               )}
             </Button>
           ) : (

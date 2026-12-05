@@ -58,7 +58,7 @@ export default function EditPackageForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing package"
+          title="编辑软件包"
           onSubmit={handleSubmit}
           errorMessage="Failed to update package"
           isPending={updatePackage.isPending}

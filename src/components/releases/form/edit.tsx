@@ -127,7 +127,7 @@ export default function EditReleaseForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Editing an existing release"
+          title="编辑版本"
           onSubmit={handleSubmit}
           errorMessage="Failed to update release"
           isPending={
