@@ -247,6 +247,8 @@ def check_mobile_navigation(browser, base, width):
     context = browser.new_context(
         viewport={"width": width, "height": 760}, is_mobile=True, has_touch=True,
     )
+    context.route("**/*", lambda route: route.continue_()
+                  if urlsplit(route.request.url).netloc == urlsplit(base).netloc else route.abort())
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -261,7 +263,10 @@ def check_mobile_navigation(browser, base, width):
     ):
         page.get_by_role("button", name="打开导航").tap(timeout=10000)
         page.get_by_role("button", name=category, exact=True).tap(timeout=10000)
-        page.get_by_role("link", name=link, exact=True).tap(timeout=10000)
+        target = page.get_by_role("link", name=link, exact=True)
+        href = target.get_attribute("href")
+        target.tap(timeout=10000)
+        page.wait_for_url(lambda address: urlsplit(address).path == href, timeout=12000)
         main.get_by_role("heading", name=heading, exact=True).wait_for(timeout=12000)
         page.get_by_role("button", name="关闭导航").wait_for(state="hidden", timeout=10000)
         assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth")

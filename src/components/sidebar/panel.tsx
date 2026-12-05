@@ -474,9 +474,6 @@ export default function SidebarPanel(): React.ReactElement {
                         <Link
                           {...route}
                           params={{ accountId }}
-                          onClick={() => {
-                            if (isMobile) setOpen(false)
-                          }}
                           preload="intent"
                           preloadDelay={60}
                           data-selected={index === highlightedRouteIndex}
@@ -532,9 +529,6 @@ export default function SidebarPanel(): React.ReactElement {
                     >
                       <Link
                         {...linkProps}
-                        onClick={() => {
-                          if (isMobile) setOpen(false)
-                        }}
                         preload="intent"
                         preloadDelay={60}
                         activeProps={{

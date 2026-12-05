@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { Outlet, useNavigate, useRouter } from "@tanstack/react-router"
+import { Outlet, useLocation, useNavigate } from "@tanstack/react-router"
 
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { useSidebar, SidebarProvider } from "@/components/ui/sidebar"
@@ -60,7 +60,7 @@ export default function AppLayout() {
 
 function AppLayoutContent() {
   const { openMobile, setOpenMobile, isMobile } = useSidebar()
-  const router = useRouter()
+  const pathname = useLocation({ select: (location) => location.pathname })
 
   // remember account for login picker on next visit for multiplayer cases
   useRecordRecentAccount()
@@ -68,11 +68,9 @@ function AppLayoutContent() {
   // remember user for a personalized login greeting on next visit
   useRecordRecentUser()
 
-  // close sidebar on mobile whenever navigation resolves
   useEffect(() => {
-    if (!isMobile) return
-    return router.subscribe("onResolved", () => setOpenMobile(false))
-  }, [isMobile, router, setOpenMobile])
+    if (isMobile) setOpenMobile(false)
+  }, [isMobile, pathname, setOpenMobile])
 
   return (
     <div className="relative mt-[var(--demo-offset,0px)] flex h-[calc(100dvh_-_var(--demo-offset,0px))] w-screen overflow-hidden">

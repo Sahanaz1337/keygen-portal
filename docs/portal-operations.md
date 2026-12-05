@@ -28,3 +28,10 @@
 为构建设置 VITE_PORTAL_RELEASE_REPOSITORY，值为 GitHub 仓库的 owner/repo。配置应与发行监测源指向同一仓库。账户管理员可在版本管理顶部看到采集器观察到的版本标签和时间，并打开公开发行页或历史记录。下面的 Keygen 版本表沿用现有数据和权限。
 
 c71defe2 在真实 Keygen CE 沙箱通过版本管理联动检查，发行标签来自生产采集快照。已验证发行链接、历史入口和 390 像素视口，并完成公网切换和备份校验。
+
+## 业务记录与移动端
+
+- 账户管理员可在行末点击圆圈感叹号。入口访问记录包含时间、来源、HTTP 状态与耗时。授权与设备业务记录按账本中的卡密和设备关联显示。卡密弹层显示末六位，可进入原详情页。机器码由 Keygen 设备接口提供，Bridge 返回自己的设备指纹。
+- 配置 authorizationHistory 后，采集进程通过本地 PostgreSQL 套接字执行固定的只读查询，按 Keygen 账户及产品 ID 过滤。它只输出必要的记录标识、已登记的产品关联、连接数和容量。API 读取同一份快照，继续复核 Keygen 管理员权限。
+- 总控的 Bridge 分类显示主备地址、实际请求来源及产品的默认核心资产与卡密关联数量。添加 Bridge 产品沿用 Keygen 新建产品权限，标记 portalBridgeManaged 只用于总控登记。资产授权仍使用 Bridge 中已有的对应产品配置。
+- VITE_PORTAL_BRIDGE_PRODUCTS=true 时为创建产品表单启用登记选项。PostgreSQL 分类提供 Keygen 与 Bridge 数据库运行指标。
