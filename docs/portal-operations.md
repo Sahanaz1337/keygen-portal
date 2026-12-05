@@ -35,3 +35,5 @@ c71defe2 在真实 Keygen CE 沙箱通过版本管理联动检查，发行标签
 - 配置 authorizationHistory 后，采集进程通过本地 PostgreSQL 套接字执行固定的只读查询，按 Keygen 账户及产品 ID 过滤。它只输出必要的记录标识、已登记的产品关联、连接数和容量。API 读取同一份快照，继续复核 Keygen 管理员权限。
 - 总控的 Bridge 分类显示主备地址、实际请求来源及产品的默认核心资产与卡密关联数量。添加 Bridge 产品沿用 Keygen 新建产品权限，标记 portalBridgeManaged 只用于总控登记。资产授权仍使用 Bridge 中已有的对应产品配置。
 - VITE_PORTAL_BRIDGE_PRODUCTS=true 时为创建产品表单启用登记选项。PostgreSQL 分类提供 Keygen 与 Bridge 数据库运行指标。
+
+上线版本 d624fddb。Chromium 的 320 和 390 像素触屏导航通过，390、820 和 1440 像素宽度均完成 48 个管理页渲染回归。隔离 Keygen CE 验证了设备与卡密详情、Bridge 产品登记、MFA 和普通用户拒绝诊断访问。Windows WebKit 进程在加载页面前退出，仍需 Safari 实机覆盖。
