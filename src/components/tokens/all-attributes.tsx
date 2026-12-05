@@ -22,7 +22,7 @@ export default function AllAttributes({
   return (
     <AttributeGroup
       token={token}
-      title="Attributes"
+      title="属性"
       keys={keys}
       className={className}
     />

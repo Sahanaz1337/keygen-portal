@@ -189,7 +189,7 @@ function EmailStep({
             onSsoRequired(email, err.links.redirect)
           } else {
             toast({
-              message: "Single sign-on is unavailable.",
+              message: "单点登录当前不可用。",
               variant: "error",
             })
           }
@@ -197,18 +197,18 @@ function EmailStep({
         case AuthErrorCode.EmailInvalid:
           form.setError("email", {
             type: "manual",
-            message: "Invalid email. Please try again.",
+            message: "邮箱地址无效，请重试。",
           })
           break
         case AuthErrorCode.EnvironmentInvalid:
           toast({
-            message: "Environment not found.",
+            message: "找不到环境。",
             variant: "error",
           })
           break
         case AuthErrorCode.EnvironmentNotSupported:
           toast({
-            message: "Environments are unavailable.",
+            message: "环境功能不可用。",
             variant: "error",
           })
           break
@@ -222,7 +222,7 @@ function EmailStep({
         case AuthErrorCode.SsoStateInvalid:
         case AuthErrorCode.SsoSessionInvalid:
           toast({
-            message: "Single sign-on is unavailable.",
+            message: "单点登录当前不可用。",
             variant: "error",
           })
           break
@@ -232,7 +232,7 @@ function EmailStep({
     } catch (error) {
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务暂不可用，请稍后重试。",
         variant: "error",
       })
     }
@@ -261,7 +261,7 @@ function EmailStep({
               <div className="space-x-1 text-sm text-content-subdued select-none">
                 {!keygen.config.hasFixedAccount && (
                   <>
-                    Signing in to{" "}
+                    登录到{" "}
                     {isMobile ? (
                       <Popover>
                         <PopoverTrigger onClick={(e) => e.stopPropagation()}>
@@ -274,14 +274,14 @@ function EmailStep({
                           sideOffset={4}
                           className="max-w-56 bg-background-4 text-content-muted"
                         >
-                          <strong>Not the right account?</strong>
+                          <strong>账户有误？</strong>
                           <br />
                           <Link
                             to="/auth"
                             search={{ redirect, env }}
                             className="text-primary"
                           >
-                            Switch to a different one.
+                            切换到其他环境。
                           </Link>
                         </PopoverContent>
                       </Popover>
@@ -303,8 +303,7 @@ function EmailStep({
                           sideOffset={4}
                           className="max-w-56 bg-background-4 text-wrap text-content-muted"
                         >
-                          <strong>Not the right account?</strong> Switch to a
-                          different one.
+                          <strong>账户有误？</strong> 切换到其他环境。
                         </TooltipContent>
                       </Tooltip>
                     )}
@@ -337,15 +336,14 @@ function EmailStep({
                       sideOffset={4}
                       className="max-w-56 bg-background-4 text-wrap text-content-muted"
                     >
-                      <strong>Environment:</strong>{" "}
+                      <strong>环境</strong>{" "}
                       {env ? (
                         <span className="font-mono">{truncate(env)}</span>
                       ) : (
-                        "Global"
+                        "全局"
                       )}
                       <br />
-                      <strong>Not the right environment?</strong> Switch to a
-                      different one.
+                      <strong>环境有误？</strong> 切换到其他环境。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -416,7 +414,7 @@ function PasswordStep({
           case AuthErrorCode.PasswordInvalid:
             form.setError("password", {
               type: "manual",
-              message: "Invalid password. Please try again.",
+              message: "密码错误，请重试。",
             })
             break
           case AuthErrorCode.OtpRequired:
@@ -433,7 +431,7 @@ function PasswordStep({
     } catch (error) {
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务暂不可用，请稍后重试。",
         variant: "error",
       })
       onBack()
@@ -460,7 +458,7 @@ function PasswordStep({
             </Forms.Section.Header>
 
             <div className="space-x-1 text-sm text-content-subdued select-none">
-              Signing in as{" "}
+              登录账户{" "}
               {isMobile ? (
                 <Popover>
                   <PopoverTrigger onClick={(e) => e.stopPropagation()}>
@@ -473,14 +471,14 @@ function PasswordStep({
                     sideOffset={4}
                     className="max-w-56 bg-background-4 text-content-muted"
                   >
-                    <strong>Not the right email?</strong>
+                    <strong>邮箱地址有误？</strong>
                     <br />
                     <button
                       className="cursor-pointer text-primary"
                       type="button"
                       onClick={onBack}
                     >
-                      Switch to a different one.
+                      切换到其他环境。
                     </button>
                   </PopoverContent>
                 </Popover>
@@ -502,8 +500,7 @@ function PasswordStep({
                     sideOffset={4}
                     className="max-w-56 bg-background-4 text-wrap text-content-muted"
                   >
-                    <strong>Not the right email?</strong> Switch to a different
-                    one.
+                    <strong>邮箱地址有误？</strong> 切换到其他环境。
                   </TooltipContent>
                 </Tooltip>
               )}
@@ -591,13 +588,13 @@ function VerifyStep({
           case AuthErrorCode.OtpInvalid:
             form.setError("otp", {
               type: "manual",
-              message: "The code you entered is incorrect. Please try again.",
+              message: "验证码有误，请重试。",
             })
             form.setValue("otp", "")
             break
           case AuthErrorCode.PasswordInvalid:
             toast({
-              message: "Invalid password. Please try again.",
+              message: "密码错误，请重试。",
               variant: "error",
             })
             onPasswordInvalid()
@@ -613,7 +610,7 @@ function VerifyStep({
     } catch (error) {
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务暂不可用，请稍后重试。",
         variant: "error",
       })
       onBack()
@@ -684,13 +681,10 @@ function SsoStep({
     <section className="flex w-80 flex-col justify-center">
       <div className="space-y-4">
         <BackButton onClick={onCancel} />
-        <Forms.Section.Header variant="auth">
-          需要单点登录
-        </Forms.Section.Header>
+        <Forms.Section.Header variant="auth">需要单点登录</Forms.Section.Header>
         <p className="text-sm text-content-muted">
-          <b>Your organization requires single sign-on.</b> You will be
-          redirected to your organization's identity provider for
-          authentication.
+          <b>你的组织要求通过单点登录验证。</b>{" "}
+          即将前往组织的身份提供方完成验证。
         </p>
 
         <div className="mt-8 flex gap-2">
@@ -702,7 +696,7 @@ function SsoStep({
             disabled={loading}
             onClick={onCancel}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="button"

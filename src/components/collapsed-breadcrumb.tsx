@@ -61,7 +61,7 @@ export default function CollapsedBreadcrumb({
                     className="inline-flex h-5 items-center rounded-sm text-content-normal"
                   >
                     <MoreHorizontal className="h-4 w-4" />
-                    <span className="sr-only">Previous steps</span>
+                    <span className="sr-only">之前的步骤</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="min-w-[16rem]">
@@ -118,7 +118,7 @@ export default function CollapsedBreadcrumb({
                     className="inline-flex h-5 items-center rounded-sm text-content-normal"
                   >
                     <MoreHorizontal className="h-4 w-4" />
-                    <span className="sr-only">Upcoming steps</span>
+                    <span className="sr-only">后续步骤</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="min-w-[16rem]">

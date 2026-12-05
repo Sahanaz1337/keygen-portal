@@ -167,7 +167,7 @@ export function ResourceSelectSegment({
               className="flex-1 rounded-sm text-sm"
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -176,7 +176,7 @@ export function ResourceSelectSegment({
               onClick={onActivate}
               disabled={isDraft && !currentValue}
             >
-              Apply
+              应用
             </Button>
           </div>
         </div>

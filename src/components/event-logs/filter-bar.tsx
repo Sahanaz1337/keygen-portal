@@ -89,7 +89,7 @@ export default function EventLogFilterBar({
       onClearAll={() => onChange({})}
       pinned={
         <Filters.DateRangeFilter
-          label="Date"
+          label="日期"
           icon={CalendarRange}
           value={filters.date}
           onChange={(date) => onChange({ ...filters, date })}
@@ -97,28 +97,28 @@ export default function EventLogFilterBar({
       }
     >
       <Filters.ArrayFilter
-        label="Event"
+        label="事件"
         icon={GitCommitHorizontal}
         options={EVENT_TYPE_OPTIONS}
         value={filters.events}
         onChange={(events) => onChange({ ...filters, events })}
       />
       <Filters.PolymorphicResourceFilter
-        label="Resource"
+        label="资源"
         icon={MonitorCog}
         types={RESOURCE_TYPES}
         value={asPolymorphic(filters.resource)}
         onChange={(resource) => onChange({ ...filters, resource })}
       />
       <Filters.PolymorphicResourceFilter
-        label="Whodunnit"
+        label="操作者"
         icon={UserRound}
         types={WHODUNNIT_TYPES}
         value={asPolymorphic(filters.whodunnit)}
         onChange={(whodunnit) => onChange({ ...filters, whodunnit })}
       />
       <Filters.ResourceFilter
-        label="Request"
+        label="请求"
         icon={Fingerprint}
         resource="request-logs"
         value={filters.request}

@@ -165,7 +165,7 @@ function EeCombobox(): React.ReactElement {
         <PopoverContent align="start" className="w-48 p-0">
           <Command>
             <CommandList>
-              <CommandGroup heading="Environments">
+              <CommandGroup heading="环境">
                 {environmentOptions.map((environment) => {
                   const selected = environment.id === currentEnvironment.id
 
@@ -194,7 +194,7 @@ function EeCombobox(): React.ReactElement {
                     }}
                     className="m-1 text-content-normal"
                   >
-                    Manage Environments
+                    管理环境
                   </CommandItem>
                 </div>
               )}
@@ -213,7 +213,7 @@ function EeCombobox(): React.ReactElement {
           open={openReauthenticate}
           onOpenChange={setOpenReauthenticate}
           environment={pendingEnvironment.code}
-          description="Switch environment"
+          description="切换环境"
           notice={
             <Notice>
               <p>

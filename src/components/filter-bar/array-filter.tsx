@@ -42,7 +42,7 @@ export default function ArrayFilter({
     selected.length > 0 ? (
       selected.map((o) => o.label).join(", ")
     ) : (
-      <span className="text-content-disabled italic">select...</span>
+      <span className="text-content-disabled italic">请选择…</span>
     )
 
   const visibleOptions = useMemo(() => {
@@ -215,7 +215,7 @@ export default function ArrayFilter({
                   })
                 ) : (
                   <div className="px-2 py-1 text-xs text-content-subdued">
-                    No results found
+                    未找到结果
                   </div>
                 )}
               </div>

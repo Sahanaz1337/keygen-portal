@@ -30,7 +30,7 @@ export function DurationPopover({
         <Button
           variant="ghost"
           size="icon"
-          title="Copy duration in seconds"
+          title="复制时长秒数"
           onClick={async (e) => {
             e.stopPropagation() // prevent click from propagating, e.g. selecting a table row
             await copyToClipboard(raw)

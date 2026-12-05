@@ -30,28 +30,27 @@ export default function DevelopersPage() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Developers" />
+      <PageHeader title="开发者" />
 
       <ScrollArea className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex flex-col px-4 py-4 md:px-10 md:py-8">
           <div className="grid w-full max-w-5xl grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-[1fr_2fr]">
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Internal Access Tokens
+                内部访问令牌
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Tokens for authenticating your own integrations with the Keygen
-                API.
+                用于验证 Keygen API 集成的令牌。
               </p>
             </div>
             <Tokens.View.Internal />
 
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Developer Settings
+                开发者设置
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Configure API version and account protection.
+                配置 API 版本与账户保护。
               </p>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
@@ -64,7 +63,7 @@ export default function DevelopersPage() {
                 <Motion.Resize layoutKey={editingSettings ? "edit" : "view"}>
                   {editingSettings ? (
                     <Account.Form.Developer
-                      title="Editing developer settings"
+                      title="编辑开发者设置"
                       onClose={() => setEditingSettings(false)}
                     />
                   ) : (
@@ -83,7 +82,7 @@ export default function DevelopersPage() {
                       </Can>
                       <div className="flex flex-col gap-4 p-4">
                         <Attribute.Field
-                          label="API version"
+                          label="API 版本"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -94,7 +93,7 @@ export default function DevelopersPage() {
                           }
                         />
                         <Attribute.Field
-                          label="Protected"
+                          label="受保护"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -119,7 +118,7 @@ export default function DevelopersPage() {
 
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Public Keys
+                公钥
               </h2>
               <div className="flex flex-col space-y-2 text-sm text-content-muted">
                 <p>
@@ -128,10 +127,7 @@ export default function DevelopersPage() {
                   note that formatting must be exact, newlines and all,
                   especially for PEM encoded keys.
                 </p>
-                <p>
-                  Use the copy-to-clipboard buttons to ensure the entire public
-                  key is copied correctly.
-                </p>
+                <p>使用复制按钮复制完整公钥。</p>
               </div>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
@@ -183,7 +179,7 @@ function Ed25519KeyField({ base64Value }: { base64Value: string }) {
       <Tabs defaultValue="hex">
         <TabsSwitch
           options={[
-            { value: "hex", label: "Hexadecimal" },
+            { value: "hex", label: "十六进制" },
             { value: "base64", label: "Base64 DER" },
           ]}
           borderless

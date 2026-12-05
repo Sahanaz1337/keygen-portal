@@ -55,7 +55,7 @@ export default function CreateUserForm({
       const groupId = values.groupId
 
       await settleRelationships({
-        message: "User created",
+        message: "已创建用户",
         steps: [
           groupId && {
             failure: "the group could not be assigned",
@@ -75,8 +75,8 @@ export default function CreateUserForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createUser.isPending}
-          description="Creating a new user"
-          errorMessage="Failed to create user"
+          description="新建用户"
+          errorMessage="用户创建失败"
         >
           <Forms.Section.Step
             crumb="Account attributes"
@@ -92,7 +92,7 @@ export default function CreateUserForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Account attributes">
+            <Forms.Section.Card title="账户属性">
               <Users.Form.Fields
                 schema="create"
                 include={["password"]}
@@ -107,7 +107,7 @@ export default function CreateUserForm({
             crumb="Profile attributes"
             fields={["firstName", "lastName", "role"]}
           >
-            <Forms.Section.Card title="Profile attributes">
+            <Forms.Section.Card title="档案属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Users.Form.Fields
@@ -130,7 +130,7 @@ export default function CreateUserForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step crumb="User permissions" fields={["permissions"]}>
-            <Forms.Section.Card title="User permissions">
+            <Forms.Section.Card title="用户权限">
               {keygen.config.isCE ? (
                 <Permissions.Upgrade />
               ) : (
@@ -149,7 +149,7 @@ export default function CreateUserForm({
             crumb="Additional configuration"
             fields={["groupId", "metadata"]}
           >
-            <Forms.Section.Card title="Additional configuration">
+            <Forms.Section.Card title="附加设置">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Users.Form.Fields

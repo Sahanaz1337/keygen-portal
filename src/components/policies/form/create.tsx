@@ -158,7 +158,7 @@ export default function CreatePolicyForm({
       })
 
       await settleRelationships({
-        message: "Policy created",
+        message: "已创建授权策略",
         steps: [
           createdEntitlementIds.length > 0 && {
             failure: "entitlements could not be attached",
@@ -236,7 +236,7 @@ export default function CreatePolicyForm({
             createEntitlement.isPending ||
             attachEntitlements.isPending
           }
-          errorMessage="Failed to create policy"
+          errorMessage="授权策略创建失败"
         />
       )}
 
@@ -255,7 +255,7 @@ export default function CreatePolicyForm({
             createEntitlement.isPending ||
             attachEntitlements.isPending
           }
-          errorMessage="Failed to create policy"
+          errorMessage="授权策略创建失败"
         />
       )}
     </Forms.Provider>
@@ -364,17 +364,17 @@ function TemplatesSelectionForm({
       >
         <Forms.Section.Header>
           <Forms.Section.Title className="text-base">
-            New policy
+            新建授权策略
           </Forms.Section.Title>
           <Forms.Section.Description className="text-sm">
-            Select all parameters that apply to the policy
+            选择适用于此授权策略的所有参数
           </Forms.Section.Description>
         </Forms.Section.Header>
 
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <ScrollArea className="h-[calc(100vh-15rem)] md:w-3xl">
             <div className="space-y-8">
-              <Forms.Field.CardSelector title="Timing">
+              <Forms.Field.CardSelector title="时间设置">
                 <FormField
                   control={form.control}
                   name="timing"
@@ -395,7 +395,7 @@ function TemplatesSelectionForm({
                 />
               </Forms.Field.CardSelector>
 
-              <Forms.Field.CardSelector title="Access" multiselect>
+              <Forms.Field.CardSelector title="访问" multiselect>
                 <FormField
                   control={form.control}
                   name="access"
@@ -413,7 +413,7 @@ function TemplatesSelectionForm({
                 />
               </Forms.Field.CardSelector>
 
-              <Forms.Field.CardSelector title="Metered" multiselect>
+              <Forms.Field.CardSelector title="按用量计量" multiselect>
                 <FormField
                   control={form.control}
                   name="metered"
@@ -447,14 +447,14 @@ function TemplatesSelectionForm({
                         onCheckedChange={(value) => field.onChange(!!value)}
                       />
                     </FormControl>
-                    <Label htmlFor="offline">Offline</Label>
+                    <Label htmlFor="offline">离线</Label>
                     {isMobile ? (
                       <Popover>
                         <PopoverTrigger onClick={(e) => e.stopPropagation()}>
                           <Info className="size-5 text-content-subdued" />
                         </PopoverTrigger>
                         <PopoverContent className="ml-2 max-w-64 bg-background-4 text-content-muted">
-                          Enable offline license validation
+                          启用离线授权验证
                         </PopoverContent>
                       </Popover>
                     ) : (
@@ -463,7 +463,7 @@ function TemplatesSelectionForm({
                           <Info className="size-4 text-content-subdued" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-64 bg-background-4 text-content-muted">
-                          Enable offline license validation
+                          启用离线授权验证
                         </TooltipContent>
                       </Tooltip>
                     )}
@@ -483,16 +483,14 @@ function TemplatesSelectionForm({
                         onCheckedChange={(value) => field.onChange(!!value)}
                       />
                     </FormControl>
-                    <Label htmlFor="advanced">
-                      Include advanced configuration
-                    </Label>
+                    <Label htmlFor="advanced">包含高级设置</Label>
                     {isMobile ? (
                       <Popover>
                         <PopoverTrigger onClick={(e) => e.stopPropagation()}>
                           <Info className="size-5 text-content-subdued" />
                         </PopoverTrigger>
                         <PopoverContent className="ml-2 max-w-64 bg-background-4 text-content-muted">
-                          Include additional configuration options
+                          包含附加配置
                         </PopoverContent>
                       </Popover>
                     ) : (
@@ -501,7 +499,7 @@ function TemplatesSelectionForm({
                           <Info className="size-4 text-content-subdued" />
                         </TooltipTrigger>
                         <TooltipContent className="max-w-64 bg-background-4 text-content-muted">
-                          Include additional configuration options
+                          包含附加配置
                         </TooltipContent>
                       </Tooltip>
                     )}
@@ -517,10 +515,10 @@ function TemplatesSelectionForm({
                 onClick={onStartScratch}
                 className="max-w-48 flex-1 basis-1/2"
               >
-                Start from scratch
+                从头开始
               </Button>
               <Button type="submit" className="max-w-48 flex-1 basis-1/2">
-                Continue
+                继续
               </Button>
             </div>
           </div>
@@ -572,55 +570,55 @@ function TemplatesForm({
               {selection.timing === TimingTemplates.Perpetual && (
                 <BadgeGroupItem>
                   <InfinityIcon />
-                  Perpetual
+                  永久授权
                 </BadgeGroupItem>
               )}
               {selection.timing === TimingTemplates.Timed && (
                 <BadgeGroupItem>
                   <Clock />
-                  Timed
+                  定时授权
                 </BadgeGroupItem>
               )}
               {selection.timing === TimingTemplates.PerpetualFallback && (
                 <BadgeGroupItem>
                   <ClockFading />
-                  Perpetual-fallback
+                  永久回退授权
                 </BadgeGroupItem>
               )}
               {selection.access.includes(AccessTemplates.NodeLocked) && (
                 <BadgeGroupItem>
                   <Hexagon />
-                  Node-locked
+                  绑定设备
                 </BadgeGroupItem>
               )}
               {selection.access.includes(AccessTemplates.UserLocked) && (
                 <BadgeGroupItem>
                   <User />
-                  User-locked
+                  绑定用户
                 </BadgeGroupItem>
               )}
               {selection.metered.includes(MeteredTemplates.ProcessBased) && (
                 <BadgeGroupItem>
                   <Cpu />
-                  Process-based
+                  按进程授权
                 </BadgeGroupItem>
               )}
               {selection.metered.includes(MeteredTemplates.LeaseBased) && (
                 <BadgeGroupItem>
                   <Activity />
-                  Lease-based
+                  租约授权
                 </BadgeGroupItem>
               )}
               {selection.metered.includes(MeteredTemplates.FeatureBased) && (
                 <BadgeGroupItem>
                   <Binary />
-                  Feature-based
+                  按功能授权
                 </BadgeGroupItem>
               )}
               {selection.metered.includes(MeteredTemplates.UsageBased) && (
                 <BadgeGroupItem>
                   <Hash />
-                  Usage-based
+                  按用量授权
                 </BadgeGroupItem>
               )}
             </BadgeGroup>
@@ -640,7 +638,7 @@ function TemplatesForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="General attributes">
+            <Forms.Section.Card title="基本属性">
               <Policies.Form.Fields
                 schema="create"
                 include={["product"]}
@@ -668,7 +666,7 @@ function TemplatesForm({
                 "transferStrategy",
               ]}
             >
-              <Forms.Section.Card title="Timing">
+              <Forms.Section.Card title="时间设置">
                 <Policies.Form.Fields schema="create" include={["duration"]} />
                 <Forms.Section.Toggled>
                   <Forms.Section.Columns>
@@ -715,7 +713,7 @@ function TemplatesForm({
                 "machineLeasingStrategy",
               ]}
             >
-              <Forms.Section.Card title="Machine configuration">
+              <Forms.Section.Card title="设备设置">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Policies.Form.Fields
@@ -765,7 +763,7 @@ function TemplatesForm({
               crumb="User-locked configuration"
               fields={["maxUsers"]}
             >
-              <Forms.Section.Card title="User limits">
+              <Forms.Section.Card title="用户限额">
                 <Policies.Form.Fields schema="create" include={["maxUsers"]} />
               </Forms.Section.Card>
 
@@ -782,7 +780,7 @@ function TemplatesForm({
                 "processLeasingStrategy",
               ]}
             >
-              <Forms.Section.Card title="Process-based configuration">
+              <Forms.Section.Card title="进程授权设置">
                 <Policies.Form.Fields
                   schema="create"
                   include={["maxProcesses"]}
@@ -819,7 +817,7 @@ function TemplatesForm({
                 "heartbeatResurrectionStrategy",
               ]}
             >
-              <Forms.Section.Card title="Lease-based configuration">
+              <Forms.Section.Card title="租约设置">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Policies.Form.Fields
@@ -848,7 +846,7 @@ function TemplatesForm({
               crumb="Feature-based configuration"
               fields={["entitlements.attach", "entitlements.create"]}
             >
-              <Forms.Section.Card title="Entitlements">
+              <Forms.Section.Card title="权益">
                 <Policies.Form.Fields
                   schema="create"
                   include={["entitlements.attach", "entitlements.create"]}
@@ -864,7 +862,7 @@ function TemplatesForm({
               crumb="Usage-based configuration"
               fields={["maxUses"]}
             >
-              <Forms.Section.Card title="Usage limits">
+              <Forms.Section.Card title="使用限额">
                 <Policies.Form.Fields schema="create" include={["maxUses"]} />
               </Forms.Section.Card>
 
@@ -886,7 +884,7 @@ function TemplatesForm({
                 "metadata",
               ]}
             >
-              <Forms.Section.Card title="Advanced configuration">
+              <Forms.Section.Card title="高级配置">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Policies.Form.Fields
@@ -910,7 +908,7 @@ function TemplatesForm({
 
               {selection.offline && (
                 <CollapsibleCard
-                  title="Offline configuration"
+                  title="离线配置"
                   defaultOpen={false}
                   containerClass="m-4 w-auto"
                 >
@@ -921,15 +919,10 @@ function TemplatesForm({
                     />
                     <Notice variant="warning">
                       <Notice.Title>
-                        Setting a cryptographic scheme on this policy will
-                        cryptographically sign its license keys.
+                        为此策略设置密码方案后，卡密会使用数字签名。
                       </Notice.Title>
                       <Notice.Description>
-                        This will make the data embedded in each key immutable.
-                        For most use cases, checking out a license file is
-                        recommended instead. License files do not require a
-                        cryptographic scheme. Avoid combining signed keys with
-                        license files.
+                        签名会让卡密中嵌入的数据无法修改。大多数场景可签出卡密文件，卡密文件无需单独设置密码方案。请避免同时使用签名卡密和卡密文件。
                       </Notice.Description>
                     </Notice>
                   </div>
@@ -1124,7 +1117,7 @@ function ScratchForm({
               <Separator className="my-8" />
 
               <CollapsibleCard
-                title="Offline configuration"
+                title="离线配置"
                 defaultOpen={false}
                 containerClass="w-full"
               >
@@ -1135,14 +1128,10 @@ function ScratchForm({
                 />
                 <Notice variant="warning">
                   <Notice.Title>
-                    Setting a cryptographic scheme on this policy will
-                    cryptographically sign its license keys.
+                    为此策略设置密码方案后，卡密会使用数字签名。
                   </Notice.Title>
                   <Notice.Description>
-                    This will make the data embedded in each key immutable. For
-                    most use cases, checking out a license file is recommended
-                    instead. License files do not require a cryptographic
-                    scheme. Avoid combining signed keys with license files.
+                    签名会让卡密中嵌入的数据无法修改。大多数场景可签出卡密文件，卡密文件无需单独设置密码方案。请避免同时使用签名卡密和卡密文件。
                   </Notice.Description>
                 </Notice>
               </CollapsibleCard>

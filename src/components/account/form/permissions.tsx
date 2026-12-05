@@ -44,7 +44,7 @@ export default function EditLicensePermissionsForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Account.PermissionsValues) => {
       await updatePermissions.mutateAsync(values)
-      toast({ message: "Permissions updated", variant: "success" })
+      toast({ message: "权限已更新", variant: "success" })
     },
     [updatePermissions],
   )
@@ -55,9 +55,9 @@ export default function EditLicensePermissionsForm({
         <Forms.Layout.Sheet
           title={title}
           onSubmit={handleSubmit}
-          errorMessage="Failed to update permissions"
+          errorMessage="更新权限失败"
           isPending={updatePermissions.isPending}
-          submitLabel="Save"
+          submitLabel="保存"
           onClose={onClose}
           inline
         >

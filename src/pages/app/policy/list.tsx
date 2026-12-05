@@ -43,7 +43,7 @@ export default function PoliciesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Policies">
+      <PageHeader title="授权策略">
         <Can permission="policy.create">
           <Button
             size="sm"

@@ -39,8 +39,8 @@ export default function AdvancedDialog({
     <Dialog open={open && !hasError} onOpenChange={onOpenChange}>
       <DialogContent className="flex h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden p-0 md:min-w-4xl">
         <DialogHeader className="flex items-start border-b border-accent p-4 pt-3">
-          <DialogTitle className="text-base">Advanced</DialogTitle>
-          <DialogDescription className="sr-only">Advanced</DialogDescription>
+          <DialogTitle className="text-base">高级</DialogTitle>
+          <DialogDescription className="sr-only">高级</DialogDescription>
         </DialogHeader>
         <div className="flex min-h-0 flex-1 flex-col">
           {!token || isLoading ? (
@@ -64,10 +64,10 @@ export default function AdvancedDialog({
               <TabsSwitch
                 className="pt-8 pb-0"
                 options={[
-                  { value: "attributes", label: "Attributes", icon: Text },
+                  { value: "attributes", label: "属性", icon: Text },
                   {
                     value: "inspect",
-                    label: "Inspect token",
+                    label: "查看令牌",
                     icon: CurlyBraces,
                   },
                 ]}

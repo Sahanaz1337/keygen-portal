@@ -18,7 +18,7 @@ export default function EnterHint({
         className,
       )}
     >
-      Enter
+      回车
     </kbd>
   )
 }

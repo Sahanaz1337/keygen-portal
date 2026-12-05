@@ -65,7 +65,7 @@ export function useWebhookEventTableColumns() {
         cell: (info) => {
           const code = info.getValue()
 
-          if (code == null) return <Tables.EmptyCell label="None" />
+          if (code == null) return <Tables.EmptyCell label="无" />
 
           return (
             <Badge variant={httpStatusBadgeVariant(code)} className="font-mono">

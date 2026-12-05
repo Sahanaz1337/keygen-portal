@@ -108,20 +108,20 @@ export default function MachineDetails() {
   const handleResetHeartbeat = async () => {
     try {
       await resetHeartbeat.mutateAsync()
-      toast({ message: "Machine heartbeat reset", variant: "success" })
+      toast({ message: "设备心跳已重置", variant: "success" })
       toggleOpen("resetHeartbeat", false)
     } catch {
-      toast({ message: "Failed to reset machine heartbeat", variant: "error" })
+      toast({ message: "重置设备心跳失败", variant: "error" })
     }
   }
 
   const handleDeleteMachine = async () => {
     try {
       await removeMachine.mutateAsync()
-      toast({ message: "Machine deactivated", variant: "success" })
+      toast({ message: "设备已停用", variant: "success" })
       await back()
     } catch {
-      toast({ message: "Failed to deactivate machine", variant: "error" })
+      toast({ message: "设备停用失败", variant: "error" })
     }
   }
 
@@ -139,7 +139,7 @@ export default function MachineDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Machines
+                  设备
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -176,7 +176,7 @@ export default function MachineDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      Reset heartbeat
+                      重置心跳
                     </DropdownMenuItem>
                     <Separator />
                   </Can>
@@ -189,7 +189,7 @@ export default function MachineDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Checkout
+                    签出
                   </DropdownMenuItem>
                   <Separator />
                 </Can>
@@ -201,7 +201,7 @@ export default function MachineDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                   <Separator />
                 </Can>
@@ -213,7 +213,7 @@ export default function MachineDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Deactivate
+                    停用
                   </DropdownMenuItem>
                 </Can>
               </DropdownMenuContent>
@@ -227,7 +227,7 @@ export default function MachineDetails() {
                     disabled={machineLoading}
                     onClick={() => toggleOpen("resetHeartbeat", true)}
                   >
-                    Reset heartbeat
+                    重置心跳
                   </Button>
                 </Can>
               )}
@@ -237,7 +237,7 @@ export default function MachineDetails() {
                   disabled={machineLoading}
                   onClick={() => toggleOpen("checkOut", true)}
                 >
-                  Checkout
+                  签出
                 </Button>
               </Can>
               <Can permission="machine.update">
@@ -246,7 +246,7 @@ export default function MachineDetails() {
                   disabled={machineLoading}
                   onClick={() => toggleOpen("edit", true)}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="machine.delete">
@@ -255,7 +255,7 @@ export default function MachineDetails() {
                   disabled={machineLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Deactivate
+                  停用
                 </Button>
               </Can>
             </div>
@@ -271,7 +271,7 @@ export default function MachineDetails() {
                 <h1 className="font-owners-wide text-2xl font-medium">
                   {machine.attributes.name || (
                     <span className="flex items-center text-lg font-normal text-content-disabled">
-                      {"(name not set)"}
+                      {"（未命名）"}
                     </span>
                   )}
                 </h1>
@@ -287,11 +287,11 @@ export default function MachineDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Attributes">
+                <CollapsibleCard title="属性">
                   <div className="flex flex-col space-y-4 md:flex-row md:space-y-0">
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
-                        label="Fingerprint"
+                        label="设备指纹"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -302,7 +302,7 @@ export default function MachineDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Hostname"
+                        label="主机名"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -313,7 +313,7 @@ export default function MachineDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="IP Address"
+                        label="IP 地址"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -331,7 +331,7 @@ export default function MachineDetails() {
 
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
-                        label="Platform"
+                        label="平台"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -342,7 +342,7 @@ export default function MachineDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="CPU Cores"
+                        label="CPU 核心数"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -353,7 +353,7 @@ export default function MachineDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Memory"
+                        label="内存"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -364,7 +364,7 @@ export default function MachineDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Disk"
+                        label="磁盘"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -378,11 +378,11 @@ export default function MachineDetails() {
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Heartbeat monitor">
+                <CollapsibleCard title="心跳监控">
                   <div className="flex flex-col space-y-4 md:flex-row md:space-y-0">
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
-                        label="Require Heartbeat"
+                        label="要求心跳"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -395,7 +395,7 @@ export default function MachineDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Heartbeat Status"
+                        label="心跳状态"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -413,7 +413,7 @@ export default function MachineDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Heartbeat Duration"
+                        label="心跳间隔"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -433,7 +433,7 @@ export default function MachineDetails() {
 
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
-                        label="Last Heartbeat"
+                        label="最近心跳"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -444,7 +444,7 @@ export default function MachineDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Next Heartbeat"
+                        label="下次心跳"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -458,21 +458,21 @@ export default function MachineDetails() {
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联信息">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={machine.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="License"
+                      label="卡密"
                       value={
                         <ResourceLink
                           linkage={machine.relationships.license?.data}
@@ -481,7 +481,7 @@ export default function MachineDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Product"
+                      label="产品"
                       value={
                         <ResourceLink
                           linkage={machine.relationships.product?.data}
@@ -490,7 +490,7 @@ export default function MachineDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Owner"
+                      label="所有者"
                       value={
                         <ResourceLink
                           linkage={machine.relationships.owner?.data}
@@ -499,7 +499,7 @@ export default function MachineDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Group"
+                      label="分组"
                       value={
                         <ResourceLink
                           linkage={machine.relationships.group?.data}
@@ -508,44 +508,41 @@ export default function MachineDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Components"
+                      label="组件"
                       value={
                         <GoToButton
                           path="/$accountId/app/components"
                           params={{ accountId: keygen.config.id }}
                           search={{ machine: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Processes"
+                      label="进程"
                       value={
                         <GoToButton
                           path="/$accountId/app/processes"
                           params={{ accountId: keygen.config.id }}
                           search={{ machine: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={machine} />
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard
-                    title="Other attributes"
-                    contentClass="space-y-2"
-                  >
+                  <CollapsibleCard title="其他属性" contentClass="space-y-2">
                     {machine ? (
-                      <CollapsibleMenu title="Properties" className="space-y-2">
+                      <CollapsibleMenu title="基本信息" className="space-y-2">
                         <Attribute.Field
-                          label="Created at"
+                          label="创建时间"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -556,7 +553,7 @@ export default function MachineDetails() {
                           }
                         />
                         <Attribute.Field
-                          label="Updated at"
+                          label="更新时间"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -578,7 +575,7 @@ export default function MachineDetails() {
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "machine", id } }}
@@ -593,7 +590,7 @@ export default function MachineDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看全部属性
                   </Button>
                 )}
               </div>
@@ -623,8 +620,8 @@ export default function MachineDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概览", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -632,16 +629,16 @@ export default function MachineDetails() {
               <TabsContent value="overview">
                 {machine ? (
                   <>
-                    <Property.Section title="Properties" className="p-4">
+                    <Property.Section title="基本信息" className="p-4">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建时间"
                         type="date"
                         value={machine.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新时间"
                         type="date"
                         value={machine.attributes.updated}
                       />
@@ -675,7 +672,7 @@ export default function MachineDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看全部属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -697,24 +694,24 @@ export default function MachineDetails() {
         description={
           machine?.attributes.requireHeartbeat
             ? `Are you sure you want to reset the heartbeat monitor for this machine? Because the policy requires a heartbeat, this will cause the machine to be deactivated automatically after ${formatTtlLabel(machine.attributes.heartbeatDuration)} unless the machine begins sending a heartbeat again.`
-            : "Are you sure you want to reset and stop the heartbeat monitor for this machine? This will not deactivate the machine."
+            : "确定重置并停止此设备的心跳监控吗？设备保持激活。"
         }
         open={open.resetHeartbeat}
         disabled={resetHeartbeat.isPending}
         onClose={() => toggleOpen("resetHeartbeat", false)}
         onConfirm={handleResetHeartbeat}
-        label="Reset heartbeat"
+        label="重置心跳"
         variant="default"
       />
 
       <ConfirmationModal
         title={`Deactivate ${machine?.attributes.name || truncateId(id)}`}
-        description="Are you sure you want to deactivate this machine? This action cannot be undone."
+        description="确定停用这台设备吗？此操作无法撤销。"
         open={open.delete}
         disabled={machineLoading}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeleteMachine}
-        label="Deactivate"
+        label="停用"
         variant="destructive"
         confirmText={machine?.attributes.name || "delete machine"}
       />

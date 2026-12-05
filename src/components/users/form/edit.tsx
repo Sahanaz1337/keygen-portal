@@ -67,7 +67,7 @@ export default function EditUserForm({
       }
 
       await updateUser.mutateAsync(values)
-      toast({ message: "User updated", variant: "success" })
+      toast({ message: "已更新用户", variant: "success" })
     },
     [updateUser, changeGroup, user],
   )
@@ -82,12 +82,12 @@ export default function EditUserForm({
         <Forms.Layout.Sheet
           title="编辑用户"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update user"
+          errorMessage="用户更新失败"
           isPending={updateUser.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
           size="fullscreen"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Users.Form.Fields
                 schema="edit"
@@ -129,7 +129,7 @@ export default function EditUserForm({
 
           <Separator className="my-8" />
 
-          <Forms.Section.Columns title="Relationships">
+          <Forms.Section.Columns title="关联信息">
             <Forms.Section.Column>
               <Users.Form.Fields
                 schema="edit"

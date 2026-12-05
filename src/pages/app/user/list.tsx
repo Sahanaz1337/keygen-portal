@@ -45,7 +45,7 @@ export default function UsersList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Users">
+      <PageHeader title="用户">
         <Can.Any permissions={["user.create", "user.invite"]}>
           <Button
             size="sm"

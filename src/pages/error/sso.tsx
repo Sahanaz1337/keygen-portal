@@ -16,12 +16,10 @@ export default function SSOError() {
           <h1 className="font-owners-wide text-xl">单点登录失败</h1>
         </div>
         <div className="flex flex-col gap-2 p-4">
-          <p className="text-content-muted">
-            登录时遇到错误。
-          </p>
+          <p className="text-content-muted">登录时遇到错误。</p>
           {code && (
             <p className="text-xs text-content-subdued">
-              Error: <Badge>{code}</Badge>
+              错误 <Badge>{code}</Badge>
             </p>
           )}
           {keygen.config.supportEmail && (

@@ -119,9 +119,9 @@ export const UserStatusDescriptions: Readonly<Record<UserStatus, string>> = {
 } as const
 
 export const UserStatusLabels: Readonly<Record<UserStatus, string>> = {
-  [UserStatus.Active]: "Active",
-  [UserStatus.Inactive]: "Inactive",
-  [UserStatus.Banned]: "Banned",
+  [UserStatus.Active]: "有效",
+  [UserStatus.Inactive]: "未活跃",
+  [UserStatus.Banned]: "已封禁",
 } as const
 
 export const UserStatusVariants: Readonly<

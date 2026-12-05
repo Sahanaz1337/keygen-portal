@@ -48,17 +48,17 @@ export default function InviteUserForm({
   const handleSubmit = async (values: Schemas.Users.InviteValues) => {
     await createUser.mutateAsync(values)
     await resetPassword.mutateAsync({ email: values.email })
-    toast({ message: "Invite sent", variant: "success" })
+    toast({ message: "邀请已发送", variant: "success" })
   }
 
   return (
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Sheet
-          title="Inviting a teammate"
+          title="邀请团队成员"
           onSubmit={handleSubmit}
-          errorMessage="Failed to send invite"
-          submitLabel="Send Invite"
+          errorMessage="发送邀请失败"
+          submitLabel="发送邀请"
           isPending={createUser.isPending || resetPassword.isPending}
           className={cn(keygen.config.isCE ? "md:h-[70vh]!" : "md:h-[54vh]!")}
         >

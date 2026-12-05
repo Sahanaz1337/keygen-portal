@@ -112,7 +112,7 @@ function NameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Environment name"
+            label="环境名称"
             variant={fieldVariant}
             tooltip={descriptions.name}
           >
@@ -121,7 +121,7 @@ function NameField({
                 <Input
                   {...field}
                   variant="title"
-                  placeholder="Enter environment name..."
+                  placeholder="输入环境名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? field.value.length === 0}
                   autoComplete="off"
@@ -129,7 +129,7 @@ function NameField({
               ) : (
                 <Input
                   {...field}
-                  placeholder="Enter environment name..."
+                  placeholder="输入环境名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -161,14 +161,14 @@ function CodeField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Code"
+            label="代码"
             variant={fieldVariant}
             tooltip={descriptions.code}
           >
             <FormControl>
               <Input
                 {...field}
-                placeholder="e.g. sandbox"
+                placeholder="例如 sandbox"
                 autoFocus={autoFocus}
               />
             </FormControl>
@@ -183,13 +183,13 @@ function CodeField({
 const strategyOptions: CardOption<IsolationStrategy>[] = [
   {
     value: IsolationStrategy.Isolated,
-    label: "Isolated",
+    label: "隔离",
     icon: <GlobeLock className="size-6 text-content-subdued md:size-5" />,
     tooltip: IsolationStrategyDescriptions[IsolationStrategy.Isolated],
   },
   {
     value: IsolationStrategy.Shared,
-    label: "Shared",
+    label: "共享",
     icon: <Globe className="size-6 text-content-subdued md:size-5" />,
     tooltip: IsolationStrategyDescriptions[IsolationStrategy.Shared],
   },

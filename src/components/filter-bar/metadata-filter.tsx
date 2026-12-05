@@ -249,7 +249,7 @@ function MetadataInputSegment({
                 : "bg-secondary text-white hover:text-white/75 dark:bg-secondary/20 dark:text-secondary dark:hover:text-secondary-light",
             )}
           >
-            edit...
+            编辑…
           </button>
         )}
       </PopoverTrigger>
@@ -274,7 +274,7 @@ function MetadataInputSegment({
                 <Input
                   id={`metadata-key-${id}`}
                   fieldSize="sm"
-                  placeholder="Key"
+                  placeholder="卡密"
                   value={k}
                   onChange={(e) => handleRowChange(id, "key", e.target.value)}
                   onKeyDown={(e) => {
@@ -284,7 +284,7 @@ function MetadataInputSegment({
                 <Input
                   id={`metadata-value-${id}`}
                   fieldSize="sm"
-                  placeholder="Value"
+                  placeholder="值"
                   value={v}
                   onChange={(e) => handleRowChange(id, "value", e.target.value)}
                   onKeyDown={(e) => {
@@ -311,7 +311,7 @@ function MetadataInputSegment({
                   : "cursor-not-allowed text-content-disabled",
               )}
             >
-              + Add Key/Value Pair
+              + 添加键值对
             </button>
           </div>
           <div className="flex items-center gap-2 border-t p-2">
@@ -322,7 +322,7 @@ function MetadataInputSegment({
               className="flex-1 rounded-sm text-sm"
               onClick={handleCancel}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -331,7 +331,7 @@ function MetadataInputSegment({
               onClick={handleSubmit}
               disabled={!canSubmit}
             >
-              Apply
+              应用
             </Button>
           </div>
         </div>

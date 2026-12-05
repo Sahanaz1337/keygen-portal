@@ -183,9 +183,7 @@ export default function Input({
             inputControl
           )}
           {completion && (
-            <span className="sr-only">
-              Press Tab to autocomplete {suggestion.label}.
-            </span>
+            <span className="sr-only">按 Tab 自动补全 {suggestion.label}.</span>
           )}
         </div>
 

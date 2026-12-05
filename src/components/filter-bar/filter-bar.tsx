@@ -232,7 +232,8 @@ export default function FilterBar({
             disabled={disabled}
             onClick={onClearAll}
           >
-            {filterCount} {filterCount === 1 ? "filter" : "filters"} applied
+            {filterCount} {filterCount === 1 ? "个筛选条件" : "个筛选条件"}{" "}
+            已应用
             <X className="size-3 w-0 overflow-hidden transition-all group-hover:w-3" />
           </button>
         )}

@@ -227,7 +227,7 @@ function SlugField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label={isCreate ? "Account slug" : "Account"}
+            label={isCreate ? "账户短名称" : "账户"}
             tooltip={
               isCreate
                 ? AuthFormFieldDescriptions.newSlug
@@ -250,7 +250,7 @@ function SlugField({
                 value={field.value}
                 onChange={field.onChange}
                 options={options}
-                emptyMessage="No recent accounts"
+                emptyMessage="暂无最近账户"
                 placeholder="输入账户 ID 或短名称"
                 invalid={Boolean(fieldState.error)}
                 autoFocus={autoFocus}
@@ -274,7 +274,7 @@ function EnvironmentField({ autoFocus }: FieldProps) {
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Environment"
+            label="环境"
             tooltip={AuthFormFieldDescriptions.environment}
             variant="stacking"
           >
@@ -284,7 +284,7 @@ function EnvironmentField({ autoFocus }: FieldProps) {
                 autoComplete="off"
                 spellCheck={false}
                 autoFocus={autoFocus}
-                placeholder="Leave empty for global"
+                placeholder="留空表示全局"
               />
             </FormControl>
           </Forms.Field.Header>

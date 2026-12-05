@@ -21,7 +21,7 @@ type StateContent = {
 
 const STATE_CONTENT: Partial<Record<BillingState, StateContent>> = {
   [BillingState.Trialing]: {
-    title: "Your free trial ends soon",
+    title: "免费试用即将结束",
     description: (end) =>
       end
         ? `Your trial ends on ${formatDate(new Date(end), DATE_FORMAT)}. Upgrade to keep full access.`
@@ -29,12 +29,12 @@ const STATE_CONTENT: Partial<Record<BillingState, StateContent>> = {
     ctaLabel: "Upgrade",
   },
   [BillingState.Paused]: {
-    title: "Your subscription is paused",
+    title: "订阅已暂停",
     description: () => "Resume your subscription to restore API access.",
     ctaLabel: "Resume",
   },
   [BillingState.Canceling]: {
-    title: "Your subscription is ending",
+    title: "订阅即将结束",
     description: (end) =>
       end
         ? `Access ends ${formatDate(new Date(end), DATE_FORMAT)}. Reactivate to keep your subscription.`
@@ -42,7 +42,7 @@ const STATE_CONTENT: Partial<Record<BillingState, StateContent>> = {
     ctaLabel: "Reactivate",
   },
   [BillingState.Canceled]: {
-    title: "Your subscription has ended",
+    title: "订阅已结束",
     description: () => "Reactivate to restore API access.",
     ctaLabel: "Reactivate",
   },

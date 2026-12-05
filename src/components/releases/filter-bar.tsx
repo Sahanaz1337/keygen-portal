@@ -66,7 +66,7 @@ export default function ReleaseFilterBar({
       onClearAll={() => onChange({})}
       pinned={
         <Filters.EnumFilter
-          label="Status"
+          label="状态"
           icon={CircleDot}
           options={STATUS_OPTIONS}
           value={filters.status}
@@ -75,21 +75,21 @@ export default function ReleaseFilterBar({
       }
     >
       <Filters.EnumFilter
-        label="Channel"
+        label="渠道"
         icon={Hash}
         options={CHANNEL_OPTIONS}
         value={filters.channel}
         onChange={(channel) => onChange({ ...filters, channel })}
       />
       <Filters.EnumFilter
-        label="Engine"
+        label="引擎"
         icon={Cog}
         options={ENGINE_OPTIONS}
         value={filters.engine}
         onChange={(engine) => onChange({ ...filters, engine })}
       />
       <Filters.ResourceFilter
-        label="Product"
+        label="产品"
         icon={Box}
         resource="products"
         options={products}
@@ -98,7 +98,7 @@ export default function ReleaseFilterBar({
         onChange={(product) => onChange({ ...filters, product })}
       />
       <Filters.ResourceFilter
-        label="Package"
+        label="软件包"
         icon={Package}
         resource="packages"
         options={packages}
@@ -107,7 +107,7 @@ export default function ReleaseFilterBar({
         onChange={(pkg) => onChange({ ...filters, package: pkg })}
       />
       <Filters.ResourcesFilter
-        label="Entitlements"
+        label="权益"
         icon={ShieldAlert}
         resource="entitlements"
         options={entitlements}

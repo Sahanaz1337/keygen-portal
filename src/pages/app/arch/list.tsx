@@ -27,7 +27,7 @@ export default function ArchesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Architectures" />
+      <PageHeader title="架构" />
 
       <DataTable<Arch>
         data={arches}

@@ -49,7 +49,7 @@ export default function EditArtifactForm({
       if (!artifact) return
 
       await updateArtifact.mutateAsync(values)
-      toast({ message: "Artifact updated", variant: "success" })
+      toast({ message: "已更新发行文件", variant: "success" })
     },
     [artifact, updateArtifact],
   )
@@ -60,9 +60,9 @@ export default function EditArtifactForm({
         <Forms.Layout.Sheet
           title="编辑发行文件"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update artifact"
+          errorMessage="发行文件更新失败"
           isPending={updateArtifact.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
           className="md:h-[48vh]!"
         >
           <Artifacts.Form.Fields
@@ -73,7 +73,7 @@ export default function EditArtifactForm({
 
           <Separator className="my-8" />
 
-          <Forms.Section.Columns title="Verification">
+          <Forms.Section.Columns title="验证">
             <Forms.Section.Column>
               <Artifacts.Form.Fields
                 schema="edit"

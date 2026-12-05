@@ -99,7 +99,7 @@ export default function RequestLogFilterBar({
       onClearAll={() => onChange({})}
       pinned={
         <Filters.DateRangeFilter
-          label="Date"
+          label="日期"
           icon={CalendarRange}
           value={filters.date}
           onChange={(date) => onChange({ ...filters, date })}
@@ -107,14 +107,14 @@ export default function RequestLogFilterBar({
       }
     >
       <Filters.EnumFilter
-        label="Method"
+        label="方法"
         icon={ArrowLeftRight}
         options={METHOD_OPTIONS}
         value={filters.method}
         onChange={(method) => onChange({ ...filters, method })}
       />
       <Filters.EnumFilter
-        label="Status"
+        label="状态"
         icon={Hash}
         options={STATUS_OPTIONS}
         value={filters.status}
@@ -144,14 +144,14 @@ export default function RequestLogFilterBar({
         onChange={(url) => onChange({ ...filters, url })}
       />
       <Filters.PolymorphicResourceFilter
-        label="Resource"
+        label="资源"
         icon={MonitorCog}
         types={RESOURCE_TYPES}
         value={asPolymorphic(filters.resource)}
         onChange={(resource) => onChange({ ...filters, resource })}
       />
       <Filters.PolymorphicResourceFilter
-        label="Requestor"
+        label="请求方"
         icon={UserRound}
         types={REQUESTOR_TYPES}
         value={asPolymorphic(filters.requestor)}

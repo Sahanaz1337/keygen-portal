@@ -59,7 +59,7 @@ export default function CreateMachineForm({
       const { ownerId, groupId } = values
 
       await settleRelationships({
-        message: "Machine activated",
+        message: "设备已激活",
         steps: [
           ownerId && {
             failure: "the owner could not be assigned",
@@ -89,9 +89,9 @@ export default function CreateMachineForm({
             changeGroup.isPending ||
             changeOwner.isPending
           }
-          submitLabel="Activate"
-          description="Activating a new machine"
-          errorMessage="Failed to activate machine"
+          submitLabel="激活"
+          description="激活新设备"
+          errorMessage="设备激活失败"
         >
           <Forms.Section.Step
             crumb="General attributes"
@@ -107,7 +107,7 @@ export default function CreateMachineForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="General attributes">
+            <Forms.Section.Card title="基本属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Machines.Form.Fields
@@ -133,7 +133,7 @@ export default function CreateMachineForm({
             crumb="Hardware attributes"
             fields={["ip", "hostname", "platform", "cores", "memory", "disk"]}
           >
-            <Forms.Section.Card title="Hardware attributes">
+            <Forms.Section.Card title="硬件属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Machines.Form.Fields
@@ -159,7 +159,7 @@ export default function CreateMachineForm({
             crumb="Additional configuration"
             fields={["groupId", "ownerId", "metadata"]}
           >
-            <Forms.Section.Card title="Additional configuration">
+            <Forms.Section.Card title="附加设置">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Machines.Form.Fields

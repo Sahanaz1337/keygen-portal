@@ -160,7 +160,7 @@ export default function PolicyDetails() {
     deletePolicy.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "Policy deleted",
+          message: "已删除授权策略",
           variant: "success",
         })
         await back()
@@ -180,7 +180,7 @@ export default function PolicyDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Policies
+                  授权策略
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -214,7 +214,7 @@ export default function PolicyDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Duplicate
+                    复制
                   </DropdownMenuItem>
                 </Can>
                 <Can permission="policy.update">
@@ -225,7 +225,7 @@ export default function PolicyDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                   <Separator />
                 </Can>
@@ -237,7 +237,7 @@ export default function PolicyDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 </Can>
               </DropdownMenuContent>
@@ -250,7 +250,7 @@ export default function PolicyDetails() {
                   disabled={policyLoading}
                   onClick={() => toggleOpen("duplicate", true)}
                 >
-                  Duplicate
+                  复制
                 </Button>
               </Can>
               <Can permission="policy.update">
@@ -259,7 +259,7 @@ export default function PolicyDetails() {
                   disabled={policyLoading}
                   onClick={() => toggleOpen("edit", true)}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="policy.delete">
@@ -268,7 +268,7 @@ export default function PolicyDetails() {
                   disabled={policyLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -307,7 +307,7 @@ export default function PolicyDetails() {
               </div>
               <div className="mt-2 flex h-4 items-center text-sm text-content-subdued">
                 <Box className="mr-2 size-4 pt-0.5" />
-                <span>Product:</span>
+                <span>产品</span>
                 {product ? (
                   <GoToButton
                     path="/$accountId/app/products/$id"
@@ -327,7 +327,7 @@ export default function PolicyDetails() {
                 {isTimed(policy) && (
                   <Policies.AttributeGroup
                     policy={policy}
-                    title="Timed policy attributes"
+                    title="定时授权策略属性"
                     keys={[
                       "duration",
                       "expirationStrategy",
@@ -342,7 +342,7 @@ export default function PolicyDetails() {
                 {isNodeLocked(policy) && (
                   <Policies.AttributeGroup
                     policy={policy}
-                    title="Node-locked policy attributes"
+                    title="设备绑定策略属性"
                     keys={[
                       "machineUniquenessStrategy",
                       "machineLeasingStrategy",
@@ -358,7 +358,7 @@ export default function PolicyDetails() {
                 {isLeaseBased(policy) && (
                   <Policies.AttributeGroup
                     policy={policy}
-                    title="Heartbeat attributes"
+                    title="心跳属性"
                     keys={[
                       "requireHeartbeat",
                       "heartbeatCullStrategy",
@@ -370,7 +370,7 @@ export default function PolicyDetails() {
                 )}
 
                 <CollapsibleCard
-                  title="Entitlements"
+                  title="权益"
                   footer={
                     <Button
                       type="button"
@@ -378,12 +378,12 @@ export default function PolicyDetails() {
                       onClick={() => toggleOpen("entitlements", true)}
                       className="h-12 w-full rounded-t-none rounded-b-sm border-t border-accent text-sm text-primary transition-colors hover:bg-background-2"
                     >
-                      View all policy entitlements
+                      查看全部策略权益
                     </Button>
                   }
                 >
                   {entitlementsError ? (
-                    <Badge variant="destructive">ERROR</Badge>
+                    <Badge variant="destructive">错误</Badge>
                   ) : entitlementsLoading || entitlementsFetching ? (
                     <div className="flex w-full justify-between">
                       <Skeleton className="h-5 w-48 rounded-sm" />
@@ -411,26 +411,26 @@ export default function PolicyDetails() {
                     ))
                   ) : (
                     <span className="px-2 text-sm text-content-subdued">
-                      None
+                      无
                     </span>
                   )}
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联信息">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={policy?.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Product"
+                      label="产品"
                       value={
                         <ResourceLink
                           linkage={policy?.relationships.product?.data}
@@ -439,35 +439,29 @@ export default function PolicyDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Licenses"
+                      label="卡密"
                       value={
                         <GoToButton
                           path="/$accountId/app/licenses"
                           params={{ accountId: keygen.config.id }}
                           search={{ policy: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={policy} />
                 </CollapsibleCard>
                 {isMobile && (
-                  <CollapsibleCard
-                    title="Other attributes"
-                    contentClass="space-y-2"
-                  >
+                  <CollapsibleCard title="其他属性" contentClass="space-y-2">
                     {policy ? (
                       <>
-                        <CollapsibleMenu
-                          title="Properties"
-                          className="space-y-2"
-                        >
+                        <CollapsibleMenu title="基本信息" className="space-y-2">
                           <Attribute.Field
-                            label="Created at"
+                            label="创建时间"
                             variant="none"
                             value={
                               <Attribute.Value
@@ -478,7 +472,7 @@ export default function PolicyDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Updated at"
+                            label="更新时间"
                             variant="none"
                             value={
                               <Attribute.Value
@@ -492,12 +486,9 @@ export default function PolicyDetails() {
 
                         <Separator className="my-6" dashed />
 
-                        <CollapsibleMenu
-                          title="Usage requirements"
-                          className="space-y-2"
-                        >
+                        <CollapsibleMenu title="使用条件" className="space-y-2">
                           <Attribute.Field
-                            label="Max cores"
+                            label="CPU 核心数上限"
                             variant="none"
                             value={
                               <TooltipBadge
@@ -512,31 +503,31 @@ export default function PolicyDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Max memory"
+                            label="内存上限"
                             variant="none"
                             value={
                               <Attribute.Value
                                 type="bytes"
                                 value={policy.attributes.maxMemory}
-                                emptyLabel="Not set"
+                                emptyLabel="未设置"
                                 tooltip={PolicyAttributeDescriptions.maxMemory}
                               />
                             }
                           />
                           <Attribute.Field
-                            label="Max disk"
+                            label="磁盘上限"
                             variant="none"
                             value={
                               <Attribute.Value
                                 type="bytes"
                                 value={policy.attributes.maxDisk}
-                                emptyLabel="Not set"
+                                emptyLabel="未设置"
                                 tooltip={PolicyAttributeDescriptions.maxDisk}
                               />
                             }
                           />
                           <Attribute.Field
-                            label="Max machines"
+                            label="设备上限"
                             variant="none"
                             value={
                               <TooltipBadge
@@ -555,7 +546,7 @@ export default function PolicyDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Max processes"
+                            label="进程上限"
                             variant="none"
                             value={
                               <TooltipBadge
@@ -574,7 +565,7 @@ export default function PolicyDetails() {
                             }
                           />
                           <Attribute.Field
-                            label="Max users"
+                            label="用户上限"
                             variant="none"
                             value={
                               <TooltipBadge
@@ -601,7 +592,7 @@ export default function PolicyDetails() {
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "policy", id } }}
@@ -616,7 +607,7 @@ export default function PolicyDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看全部属性
                   </Button>
                 )}
               </div>
@@ -646,8 +637,8 @@ export default function PolicyDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概览", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -655,16 +646,16 @@ export default function PolicyDetails() {
               <TabsContent value="overview">
                 {policy ? (
                   <>
-                    <Property.Section title="Properties" className="p-4">
+                    <Property.Section title="基本信息" className="p-4">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建时间"
                         type="date"
                         value={policy.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新时间"
                         type="date"
                         value={policy.attributes.updated}
                       />
@@ -672,23 +663,20 @@ export default function PolicyDetails() {
 
                     <Separator />
 
-                    <Property.Section
-                      title="Usage Requirements"
-                      className="p-4"
-                    >
+                    <Property.Section title="使用条件" className="p-4">
                       <Property.Field
                         icon={Cpu}
                         variant="reverse"
-                        label="max cores"
-                        emptyLabel="No max cores set"
+                        label="CPU 核心数上限"
+                        emptyLabel="核心数不限"
                         value={policy.attributes.maxCores}
                         tooltip={PolicyAttributeDescriptions.maxCores}
                       />
                       <Property.Field
                         icon={MemoryStick}
                         variant="reverse"
-                        label="max memory"
-                        emptyLabel="No max memory set"
+                        label="内存上限"
+                        emptyLabel="内存不限"
                         value={
                           policy.attributes.maxMemory == null
                             ? null
@@ -705,8 +693,8 @@ export default function PolicyDetails() {
                       <Property.Field
                         icon={HardDrive}
                         variant="reverse"
-                        label="max disk"
-                        emptyLabel="No max disk set"
+                        label="磁盘上限"
+                        emptyLabel="磁盘不限"
                         value={
                           policy.attributes.maxDisk == null
                             ? null
@@ -723,24 +711,24 @@ export default function PolicyDetails() {
                       <Property.Field
                         icon={Monitor}
                         variant="reverse"
-                        label="max machines"
-                        emptyLabel="No max machines set"
+                        label="设备上限"
+                        emptyLabel="设备数量不限"
                         value={policy.attributes.maxMachines}
                         tooltip={PolicyAttributeDescriptions.maxMachines}
                       />
                       <Property.Field
                         icon={Repeat}
                         variant="reverse"
-                        label="max processes"
-                        emptyLabel="No max processes set"
+                        label="进程上限"
+                        emptyLabel="进程数量不限"
                         value={policy.attributes.maxProcesses}
                         tooltip={PolicyAttributeDescriptions.maxProcesses}
                       />
                       <Property.Field
                         icon={Users}
                         variant="reverse"
-                        label="max users"
-                        emptyLabel="No max users set"
+                        label="用户上限"
+                        emptyLabel="用户数量不限"
                         value={policy.attributes.maxUsers}
                         tooltip={PolicyAttributeDescriptions.maxUsers}
                       />
@@ -774,7 +762,7 @@ export default function PolicyDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看全部属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -810,12 +798,12 @@ export default function PolicyDetails() {
 
       <ConfirmationModal
         title={`Delete ${policy?.attributes.name}`}
-        description="Are you sure you want to delete this policy?"
+        description="确定删除此授权策略吗？"
         open={open.delete}
         disabled={policyLoading || productLoading}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeletePolicy}
-        label="Delete"
+        label="删除"
         variant="destructive"
         confirmText={policy?.attributes.name || "delete policy"}
       />

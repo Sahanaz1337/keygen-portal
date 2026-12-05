@@ -68,7 +68,7 @@ export default function InviteOnboardingForm({
       }
 
       toast({
-        message: invited.length === 1 ? "Invite sent" : "Invites sent",
+        message: invited.length === 1 ? "邀请已发送" : "邀请已发送",
         variant: "success",
       })
       fathom.track("onboarding: invite completed")
@@ -82,9 +82,9 @@ export default function InviteOnboardingForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createUser.isPending || resetPassword.isPending}
-          description="Inviting teammates"
-          errorMessage="Failed to invite teammate(s)"
-          submitLabel="Submit"
+          description="邀请团队成员"
+          errorMessage="邀请团队成员失败"
+          submitLabel="提交"
         >
           <Forms.Section.Step crumb="Invite teammates" fields={["invites"]}>
             <div className="flex flex-col gap-4 p-6">

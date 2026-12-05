@@ -128,7 +128,7 @@ function NameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Component name"
+            label="组件名称"
             variant={fieldVariant}
             tooltip={descriptions.name}
           >
@@ -138,7 +138,7 @@ function NameField({
                   {...field}
                   value={field.value || ""}
                   variant="title"
-                  placeholder="Enter component name..."
+                  placeholder="输入组件名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus}
                   autoComplete="off"
@@ -147,7 +147,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value || ""}
-                  placeholder="Enter component name..."
+                  placeholder="输入组件名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -179,7 +179,7 @@ function FingerprintField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Fingerprint"
+            label="设备指纹"
             variant={fieldVariant}
             tooltip={descriptions.fingerprint}
           >
@@ -187,7 +187,7 @@ function FingerprintField({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="Enter component fingerprint..."
+                placeholder="输入组件指纹…"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -219,7 +219,7 @@ function MachineIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Machine"
+            label="设备"
             variant={fieldVariant}
             tooltip={descriptions.machine}
           >

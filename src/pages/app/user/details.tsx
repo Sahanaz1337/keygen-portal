@@ -139,7 +139,7 @@ export default function UserDetails() {
     deleteUser.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "User deleted",
+          message: "已删除用户",
           variant: "success",
         })
 
@@ -151,20 +151,20 @@ export default function UserDetails() {
   const handleBanUser = async () => {
     try {
       await banUser.mutateAsync()
-      toast({ message: "User banned", variant: "success" })
+      toast({ message: "用户已封禁", variant: "success" })
       toggleOpen("ban", false)
     } catch {
-      toast({ message: "Failed to ban user", variant: "error" })
+      toast({ message: "封禁用户失败", variant: "error" })
     }
   }
 
   const handleUnbanUser = async () => {
     try {
       await unbanUser.mutateAsync()
-      toast({ message: "User unbanned", variant: "success" })
+      toast({ message: "已解除用户封禁", variant: "success" })
       toggleOpen("unban", false)
     } catch {
-      toast({ message: "Failed to unban user", variant: "error" })
+      toast({ message: "解除封禁失败", variant: "error" })
     }
   }
 
@@ -173,10 +173,10 @@ export default function UserDetails() {
 
     try {
       await resetPassword.mutateAsync({ email: user.attributes.email })
-      toast({ message: "Password reset instructions sent", variant: "success" })
+      toast({ message: "密码重置邮件已发送", variant: "success" })
       toggleOpen("resetPassword", false)
     } catch {
-      toast({ message: "Failed to send reset instructions", variant: "error" })
+      toast({ message: "发送密码重置邮件失败", variant: "error" })
     }
   }
 
@@ -194,7 +194,7 @@ export default function UserDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Users
+                  用户
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -239,7 +239,7 @@ export default function UserDetails() {
                         }}
                         className="pb-2 text-base"
                       >
-                        Unban
+                        解除封禁
                       </DropdownMenuItem>
                       <Separator />
                     </Can>
@@ -252,7 +252,7 @@ export default function UserDetails() {
                         }}
                         className="pb-2 text-base"
                       >
-                        Ban
+                        封禁
                       </DropdownMenuItem>
                       <Separator />
                     </Can>
@@ -265,7 +265,7 @@ export default function UserDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      Reset password
+                      重置密码
                     </DropdownMenuItem>
                     <Separator />
                   </Can>
@@ -277,7 +277,7 @@ export default function UserDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      Edit
+                      编辑
                     </DropdownMenuItem>
                     <Separator />
                   </Can>
@@ -289,7 +289,7 @@ export default function UserDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      Delete
+                      删除
                     </DropdownMenuItem>
                   </Can>
                 </DropdownMenuContent>
@@ -301,7 +301,7 @@ export default function UserDetails() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" disabled={userLoading}>
-                      Actions
+                      操作
                       <ChevronDown className="size-4 transition-transform duration-200 [[data-state=open]_&]:rotate-180" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -314,7 +314,7 @@ export default function UserDetails() {
                             e.currentTarget.blur()
                           }}
                         >
-                          Unban
+                          解除封禁
                         </DropdownMenuItem>
                       </Can>
                     ) : (
@@ -325,7 +325,7 @@ export default function UserDetails() {
                             e.currentTarget.blur()
                           }}
                         >
-                          Ban
+                          封禁
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                       </Can>
@@ -337,7 +337,7 @@ export default function UserDetails() {
                           e.currentTarget.blur()
                         }}
                       >
-                        Reset password
+                        重置密码
                       </DropdownMenuItem>
                     </Can>
                   </DropdownMenuContent>
@@ -349,7 +349,7 @@ export default function UserDetails() {
                   disabled={userLoading}
                   onClick={() => toggleOpen("edit", true)}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="user.delete">
@@ -358,7 +358,7 @@ export default function UserDetails() {
                   disabled={userLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -396,11 +396,11 @@ export default function UserDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Profile">
+                <CollapsibleCard title="个人档案">
                   <div className="flex flex-col space-y-4 md:flex-row md:space-y-0">
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
-                        label="Email"
+                        label="电子邮箱"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -411,7 +411,7 @@ export default function UserDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="First Name"
+                        label="名"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -422,7 +422,7 @@ export default function UserDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Last Name"
+                        label="姓"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -440,7 +440,7 @@ export default function UserDetails() {
 
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
-                        label="Role"
+                        label="角色"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -453,7 +453,7 @@ export default function UserDetails() {
                     </div>
                   </div>
                   {!keygen.config.isCE && (
-                    <CollapsibleMenu title="Permissions" defaultOpen={false}>
+                    <CollapsibleMenu title="权限" defaultOpen={false}>
                       {user.attributes.permissions != null &&
                       user.attributes.permissions.length > 0 ? (
                         <div className="flex max-w-full flex-wrap gap-2">
@@ -464,7 +464,7 @@ export default function UserDetails() {
                                 className="text-sm text-content-muted"
                               >
                                 {permission === WildcardPermission
-                                  ? "All permissions"
+                                  ? "全部权限"
                                   : permission}
                               </Badge>
                             ),
@@ -472,7 +472,7 @@ export default function UserDetails() {
                         </div>
                       ) : (
                         <p className="text-sm text-content-muted">
-                          No permissions defined.
+                          暂无权限设置。
                         </p>
                       )}
                     </CollapsibleMenu>
@@ -480,7 +480,7 @@ export default function UserDetails() {
                 </CollapsibleCard>
 
                 <CollapsibleCard
-                  title="Products"
+                  title="产品"
                   subtitle={
                     <Badge className="ml-2 min-h-5 min-w-5 text-sm text-content-muted">
                       {userProducts.length}
@@ -488,7 +488,7 @@ export default function UserDetails() {
                   }
                 >
                   {userProductsError ? (
-                    <Badge variant="destructive">ERROR</Badge>
+                    <Badge variant="destructive">错误</Badge>
                   ) : userProductsLoading || userProductsFetching ? (
                     <div className="flex w-full justify-between">
                       <Skeleton className="h-5 w-48 rounded-sm" />
@@ -510,26 +510,26 @@ export default function UserDetails() {
                     </div>
                   ) : (
                     <span className="px-2 text-sm text-content-subdued">
-                      None
+                      无
                     </span>
                   )}
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联信息">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={user.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Group"
+                      label="分组"
                       value={
                         <ResourceLink
                           linkage={user.relationships.group?.data}
@@ -538,44 +538,41 @@ export default function UserDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Licenses"
+                      label="卡密"
                       value={
                         <GoToButton
                           path="/$accountId/app/licenses"
                           params={{ accountId: keygen.config.id }}
                           search={{ user: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Machines"
+                      label="设备"
                       value={
                         <GoToButton
                           path="/$accountId/app/machines"
                           params={{ accountId: keygen.config.id }}
                           search={{ user: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={user} />
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard
-                    title="Other attributes"
-                    contentClass="space-y-2"
-                  >
+                  <CollapsibleCard title="其他属性" contentClass="space-y-2">
                     {user ? (
-                      <CollapsibleMenu title="Properties" className="space-y-2">
+                      <CollapsibleMenu title="基本信息" className="space-y-2">
                         <Attribute.Field
-                          label="Created at"
+                          label="创建时间"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -586,7 +583,7 @@ export default function UserDetails() {
                           }
                         />
                         <Attribute.Field
-                          label="Updated at"
+                          label="更新时间"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -608,7 +605,7 @@ export default function UserDetails() {
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "user", id } }}
@@ -623,7 +620,7 @@ export default function UserDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看全部属性
                   </Button>
                 )}
               </div>
@@ -653,8 +650,8 @@ export default function UserDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概览", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -662,16 +659,16 @@ export default function UserDetails() {
               <TabsContent value="overview">
                 {user ? (
                   <>
-                    <Property.Section title="Properties" className="p-4">
+                    <Property.Section title="基本信息" className="p-4">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建时间"
                         type="date"
                         value={user.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新时间"
                         type="date"
                         value={user.attributes.updated}
                       />
@@ -705,7 +702,7 @@ export default function UserDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看全部属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -720,12 +717,12 @@ export default function UserDetails() {
 
       <ConfirmationModal
         title={`Delete ${user?.attributes.fullName || user?.attributes.email}`}
-        description="Are you sure you want to delete this user? This action cannot be undone. All licenses and machines associated with this user will also be deleted."
+        description="确定删除这个用户吗？此操作无法撤销，关联的卡密和设备也会被删除。"
         open={open.delete}
         disabled={userLoading}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeleteUser}
-        label="Delete"
+        label="删除"
         variant="destructive"
         confirmText={user?.attributes.email || "delete user"}
       />
@@ -739,7 +736,7 @@ export default function UserDetails() {
       )}
 
       <ConfirmationModal
-        title="Reset Password"
+        title="重置密码"
         description={`Are you sure you want to send password reset instructions to ${user?.attributes.email}?`}
         open={open.resetPassword}
         disabled={userLoading || resetPassword.isPending}
@@ -749,7 +746,7 @@ export default function UserDetails() {
 
       <ConfirmationModal
         title={`Ban ${user?.attributes.fullName || user?.attributes.email}?`}
-        description="Are you sure you want to ban this user? They will no longer be able to authenticate with the API."
+        description="确定封禁该用户吗？封禁后该用户无法通过 API 验证。"
         open={open.ban}
         disabled={banUser.isPending}
         onClose={() => toggleOpen("ban", false)}
@@ -759,7 +756,7 @@ export default function UserDetails() {
 
       <ConfirmationModal
         title={`Unban ${user?.attributes.fullName || user?.attributes.email}?`}
-        description="Are you sure you want to unban this user? They will be able to authenticate with the API again."
+        description="确定解除此用户的封禁吗？用户将恢复 API 登录能力。"
         open={open.unban}
         disabled={unbanUser.isPending}
         onClose={() => toggleOpen("unban", false)}

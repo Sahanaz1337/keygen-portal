@@ -71,15 +71,15 @@ import { useDeferredMount } from "@/hooks/use-deferred-mount"
 type Descriptions = typeof PolicyFormFieldDescriptions
 
 const HEARTBEAT_PRESETS = [
-  { seconds: 60 * 1, label: "1 Minute" },
-  { seconds: 60 * 2, label: "2 Minutes" },
-  { seconds: 60 * 5, label: "5 Minutes" },
-  { seconds: 60 * 10, label: "10 Minutes" },
-  { seconds: 60 * 15, label: "15 Minutes" },
-  { seconds: 60 * 30, label: "30 Minutes" },
-  { seconds: 3600 * 1, label: "1 Hour" },
-  { seconds: 3600 * 12, label: "12 Hours" },
-  { seconds: 86400 * 1, label: "1 Day" },
+  { seconds: 60 * 1, label: "1 分钟" },
+  { seconds: 60 * 2, label: "2 分钟" },
+  { seconds: 60 * 5, label: "5 分钟" },
+  { seconds: 60 * 10, label: "10 分钟" },
+  { seconds: 60 * 15, label: "15 分钟" },
+  { seconds: 60 * 30, label: "30 分钟" },
+  { seconds: 3600 * 1, label: "1 小时" },
+  { seconds: 3600 * 12, label: "12 小时" },
+  { seconds: 86400 * 1, label: "1 天" },
 ]
 
 interface PoliciesFormFieldsProps {
@@ -652,7 +652,7 @@ function NameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Policy name"
+            label="策略名称"
             variant={fieldVariant}
             tooltip={descriptions.name}
           >
@@ -661,7 +661,7 @@ function NameField({
                 <Input
                   {...field}
                   variant="title"
-                  placeholder="Enter policy name..."
+                  placeholder="输入授权策略名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? field.value.length === 0}
                   autoComplete="off"
@@ -669,7 +669,7 @@ function NameField({
               ) : (
                 <Input
                   {...field}
-                  placeholder="Enter policy name..."
+                  placeholder="输入授权策略名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -716,7 +716,7 @@ function ProductField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Product"
+            label="产品"
             variant={fieldVariant}
             tooltip={descriptions.product}
           >
@@ -770,7 +770,7 @@ function AuthenticationStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Authentication strategy"
+            label="认证策略"
             variant={fieldVariant}
             tooltip={descriptions.authenticationStrategy}
           >
@@ -786,7 +786,7 @@ function AuthenticationStrategyField({
                   data-invalid={!!fieldState.error}
                   autoFocus={autoFocus}
                 >
-                  <SelectValue placeholder="Select strategy..." />
+                  <SelectValue placeholder="选择策略…" />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
@@ -887,7 +887,7 @@ function DurationField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Duration"
+            label="时长"
             variant={fieldVariant}
             tooltip={descriptions.duration}
           >
@@ -952,7 +952,7 @@ function ExpirationStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Expiration strategy"
+            label="到期策略"
             variant={fieldVariant}
             tooltip={descriptions.expirationStrategy}
           >
@@ -1014,7 +1014,7 @@ function ExpirationBasisField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Expiration basis"
+            label="到期计算基准"
             variant={fieldVariant}
             tooltip={descriptions.expirationBasis}
           >
@@ -1082,7 +1082,7 @@ function RenewalBasisField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Renewal basis"
+            label="续期基准"
             variant={fieldVariant}
             tooltip={descriptions.renewalBasis}
           >
@@ -1148,7 +1148,7 @@ function RenewalStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Renewal strategy"
+            label="续期策略"
             variant={fieldVariant}
             tooltip={descriptions.renewalStrategy}
           >
@@ -1210,7 +1210,7 @@ function TransferStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Transfer strategy"
+            label="转移策略"
             variant={fieldVariant}
             tooltip={descriptions.transferStrategy}
           >
@@ -1268,7 +1268,7 @@ function RequireHeartbeatField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Require heartbeat"
+            label="要求心跳"
             variant={fieldVariant}
             tooltip={descriptions.requireHeartbeat}
           >
@@ -1289,12 +1289,12 @@ function RequireHeartbeatField({
             >
               <FormControl>
                 <SelectTrigger className="w-full" autoFocus={autoFocus}>
-                  <SelectValue placeholder="Select one..." />
+                  <SelectValue placeholder="请选择…" />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
-                <SelectItem value="true">Enabled</SelectItem>
-                <SelectItem value="false">Disabled</SelectItem>
+                <SelectItem value="true">已启用</SelectItem>
+                <SelectItem value="false">已禁用</SelectItem>
               </SelectContent>
             </Select>
           </Forms.Field.Header>
@@ -1346,7 +1346,7 @@ function HeartbeatDurationField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Heartbeat duration"
+            label="心跳间隔"
             variant={fieldVariant}
             tooltip={descriptions.heartbeatDuration}
           >
@@ -1406,7 +1406,7 @@ function HeartbeatBasisField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Heartbeat basis"
+            label="心跳基准"
             variant={fieldVariant}
             tooltip={descriptions.heartbeatBasis}
           >
@@ -1470,7 +1470,7 @@ function HeartbeatCullStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Heartbeat cull strategy"
+            label="心跳清理策略"
             variant={fieldVariant}
             tooltip={descriptions.heartbeatCullStrategy}
           >
@@ -1534,7 +1534,7 @@ function HeartbeatResurrectionStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Heartbeat resurrection strategy"
+            label="心跳恢复策略"
             variant={fieldVariant}
             tooltip={descriptions.heartbeatResurrectionStrategy}
           >
@@ -1592,7 +1592,7 @@ function MaxMachinesField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max machines"
+            label="设备上限"
             variant={fieldVariant}
             tooltip={descriptions.maxMachines}
           >
@@ -1643,7 +1643,7 @@ function MachineUniquenessStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Machine uniqueness strategy"
+            label="设备唯一性策略"
             variant={fieldVariant}
             tooltip={descriptions.machineUniquenessStrategy}
           >
@@ -1699,7 +1699,7 @@ function MachineMatchingStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Machine matching strategy"
+            label="设备匹配策略"
             variant={fieldVariant}
             tooltip={descriptions.machineMatchingStrategy}
           >
@@ -1755,7 +1755,7 @@ function ComponentUniquenessStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Component uniqueness strategy"
+            label="组件唯一性策略"
             variant={fieldVariant}
             tooltip={descriptions.componentUniquenessStrategy}
           >
@@ -1811,7 +1811,7 @@ function ComponentMatchingStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Component matching strategy"
+            label="组件匹配策略"
             variant={fieldVariant}
             tooltip={descriptions.componentMatchingStrategy}
           >
@@ -1867,7 +1867,7 @@ function OverageStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Overage strategy"
+            label="超额策略"
             variant={fieldVariant}
             tooltip={descriptions.overageStrategy}
           >
@@ -1923,7 +1923,7 @@ function MachineLeasingStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Machine leasing strategy"
+            label="设备租约策略"
             variant={fieldVariant}
             tooltip={descriptions.machineLeasingStrategy}
           >
@@ -1977,7 +1977,7 @@ function RequireChecksumScopeField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Require checksum scope"
+            label="要求校验和范围"
             variant="inline"
             tooltip={descriptions.requireChecksumScope}
           >
@@ -2026,7 +2026,7 @@ function RequireComponentsScopeField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Require components scope"
+            label="要求组件范围"
             variant="inline"
             tooltip={descriptions.requireComponentsScope}
           >
@@ -2075,7 +2075,7 @@ function RequireFingerprintScopeField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Require fingerprint scope"
+            label="要求指纹范围"
             variant="inline"
             tooltip={descriptions.requireFingerprintScope}
           >
@@ -2124,7 +2124,7 @@ function RequireMachineScopeField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Require machine scope"
+            label="要求设备范围"
             variant="inline"
             tooltip={descriptions.requireMachineScope}
           >
@@ -2173,7 +2173,7 @@ function RequirePolicyScopeField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Require policy scope"
+            label="要求策略范围"
             variant="inline"
             tooltip={descriptions.requirePolicyScope}
           >
@@ -2222,7 +2222,7 @@ function RequireProductScopeField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Require product scope"
+            label="要求产品范围"
             variant="inline"
             tooltip={descriptions.requireProductScope}
           >
@@ -2271,7 +2271,7 @@ function RequireUserScopeField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Require user scope"
+            label="要求用户范围"
             variant="inline"
             tooltip={descriptions.requireUserScope}
           >
@@ -2320,7 +2320,7 @@ function RequireVersionScopeField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Require version scope"
+            label="要求版本范围"
             variant="inline"
             tooltip={descriptions.requireVersionScope}
           >
@@ -2371,7 +2371,7 @@ function MaxProcessesField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max processes"
+            label="进程上限"
             variant={fieldVariant}
             tooltip={descriptions.maxProcesses}
           >
@@ -2422,7 +2422,7 @@ function MaxUsersField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max users"
+            label="用户上限"
             variant={fieldVariant}
             tooltip={descriptions.maxUsers}
           >
@@ -2473,7 +2473,7 @@ function MaxUsesField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max uses"
+            label="使用次数上限"
             variant={fieldVariant}
             tooltip={descriptions.maxUses}
           >
@@ -2524,7 +2524,7 @@ function MaxCoresField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max cores"
+            label="CPU 核心数上限"
             variant={fieldVariant}
             tooltip={descriptions.maxCores}
           >
@@ -2575,7 +2575,7 @@ function MaxMemoryField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max memory"
+            label="内存上限"
             variant={fieldVariant}
             tooltip={descriptions.maxMemory}
           >
@@ -2627,7 +2627,7 @@ function MaxDiskField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max disk"
+            label="磁盘上限"
             variant={fieldVariant}
             tooltip={descriptions.maxDisk}
           >
@@ -2680,7 +2680,7 @@ function CheckInIntervalField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Check-in interval"
+            label="签到间隔"
             variant={fieldVariant}
             tooltip={descriptions.checkInInterval}
           >
@@ -2747,7 +2747,7 @@ function CheckInIntervalCountField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Check-in interval count"
+            label="签到间隔次数"
             variant={fieldVariant}
             tooltip={descriptions.checkInIntervalCount}
           >
@@ -2760,7 +2760,7 @@ function CheckInIntervalCountField({
                     </span>
                   </TooltipTrigger>
                   <TooltipContent className="max-w-80 bg-background-4 text-pretty text-content-muted">
-                    Set a check-in interval to configure this field.
+                    设置签到间隔后可配置此字段。
                   </TooltipContent>
                 </Tooltip>
               ) : (
@@ -2811,7 +2811,7 @@ function ProcessLeasingStrategyField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Process leasing strategy"
+            label="进程租约策略"
             variant={fieldVariant}
             tooltip={descriptions.processLeasingStrategy}
           >
@@ -2865,7 +2865,7 @@ function StrictField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Strict"
+            label="严格"
             variant="inline"
             tooltip={descriptions.strict}
           >
@@ -2914,7 +2914,7 @@ function FloatingField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Floating"
+            label="浮动授权"
             variant="inline"
             tooltip={descriptions.floating}
           >
@@ -2963,7 +2963,7 @@ function ProtectedField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Protected"
+            label="受保护"
             variant="inline"
             tooltip={descriptions.protected}
           >
@@ -3012,7 +3012,7 @@ function UsePoolField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Use pool"
+            label="使用配额池"
             variant="inline"
             tooltip={descriptions.usePool}
           >
@@ -3063,7 +3063,7 @@ function SchemeField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Scheme"
+            label="方案"
             variant={fieldVariant}
             tooltip={descriptions.scheme}
           >
@@ -3072,14 +3072,14 @@ function SchemeField({
               onChange={(value) => field.onChange(value)}
               invalid={!!fieldState.error}
               autoFocus={autoFocus}
-              placeholder="None"
+              placeholder="无"
               clearLabel="None"
             >
               {Object.values(Scheme).map((scheme) => (
                 <SelectItem key={scheme} value={scheme}>
                   {PolicyOptionLabels.scheme[scheme]}
                   {SchemeDeprecated[scheme] && (
-                    <Badge variant="disabled">Deprecated</Badge>
+                    <Badge variant="disabled">已弃用</Badge>
                   )}
                 </SelectItem>
               ))}
@@ -3122,7 +3122,7 @@ function RequireCheckInField({
       render={({ field }) => (
         <FormItem className="flex items-center">
           <Forms.Field.Header
-            label="Require check-in"
+            label="要求签到"
             variant="inline"
             tooltip={descriptions.requireCheckIn}
           >
@@ -3168,14 +3168,14 @@ function AttachEntitlementsField({
       name="entitlements.attach"
       render={({ field }) => (
         <FormItem>
-          <FormLabel>Attach existing entitlements</FormLabel>
+          <FormLabel>关联现有权益</FormLabel>
           <FormControl>
             <Search.MultiSelect
               value={field.value ?? []}
               onChange={field.onChange}
               options={entitlements}
               resource="entitlements"
-              placeholder="Search entitlements"
+              placeholder="搜索权益"
             />
           </FormControl>
           <FormMessage />
@@ -3210,7 +3210,7 @@ function CreateEntitlementsField({
 
   return (
     <div className="mt-4 space-y-3">
-      <FormLabel>Create entitlements</FormLabel>
+      <FormLabel>创建权益</FormLabel>
       {fields.map((f, i) => (
         <div key={f.id} className="flex items-start gap-2">
           <FormField
@@ -3219,7 +3219,7 @@ function CreateEntitlementsField({
             render={({ field }) => (
               <FormItem className="flex-1">
                 <FormControl>
-                  <Input placeholder="Enter name..." {...field} />
+                  <Input placeholder="输入名称…" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -3231,7 +3231,7 @@ function CreateEntitlementsField({
             render={({ field }) => (
               <FormItem className="flex-1">
                 <FormControl>
-                  <Input placeholder="Enter code..." {...field} />
+                  <Input placeholder="输入代码…" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -3256,7 +3256,7 @@ function CreateEntitlementsField({
         onClick={() => append({ name: "", code: "" })}
         className="text-content-muted"
       >
-        + New entitlement
+        + 新建权益
       </Button>
     </div>
   )

@@ -49,7 +49,7 @@ export default function ComponentFilterBar({
       onClearAll={() => onChange({})}
     >
       <Filters.ResourceFilter
-        label="Machine"
+        label="设备"
         icon={Monitor}
         resource="machines"
         options={machines}
@@ -58,7 +58,7 @@ export default function ComponentFilterBar({
         onChange={(machine) => onChange({ ...filters, machine })}
       />
       <Filters.ResourceFilter
-        label="License"
+        label="卡密"
         icon={KeyRound}
         resource="licenses"
         options={licenses}
@@ -67,7 +67,7 @@ export default function ComponentFilterBar({
         onChange={(license) => onChange({ ...filters, license })}
       />
       <Filters.ResourceFilter
-        label="Owner"
+        label="所有者"
         icon={User}
         resource="users"
         options={users}
@@ -76,7 +76,7 @@ export default function ComponentFilterBar({
         onChange={(owner) => onChange({ ...filters, owner })}
       />
       <Filters.ResourceFilter
-        label="User"
+        label="用户"
         icon={User}
         resource="users"
         options={users}
@@ -85,7 +85,7 @@ export default function ComponentFilterBar({
         onChange={(user) => onChange({ ...filters, user })}
       />
       <Filters.ResourceFilter
-        label="Product"
+        label="产品"
         icon={Box}
         resource="products"
         options={products}

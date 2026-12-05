@@ -39,7 +39,7 @@ export default function GroupsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Groups">
+      <PageHeader title="分组">
         <Can permission="group.create">
           <Button
             size="sm"

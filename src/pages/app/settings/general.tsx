@@ -44,17 +44,17 @@ export default function General() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="General" />
+      <PageHeader title="常规" />
 
       <ScrollArea className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex flex-col px-4 py-4 md:px-10 md:py-8">
           <div className="grid w-full max-w-5xl grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-[1fr_2fr]">
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Account
+                账户
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Manage account settings and information.
+                管理账户设置和资料。
               </p>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
@@ -62,7 +62,7 @@ export default function General() {
                 <Motion.Resize layoutKey={editingAccount ? "edit" : "view"}>
                   {editingAccount ? (
                     <Account.Form.Edit
-                      title="Editing account"
+                      title="编辑账户"
                       onClose={() => setEditingAccount(false)}
                     />
                   ) : (
@@ -93,7 +93,7 @@ export default function General() {
                           }
                         />
                         <Attribute.Field
-                          label="Name"
+                          label="名称"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -104,7 +104,7 @@ export default function General() {
                           }
                         />
                         <Attribute.Field
-                          label="Slug"
+                          label="短名称"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -126,7 +126,7 @@ export default function General() {
                 You
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Manage your settings and information.
+                管理个人设置和资料。
               </p>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
@@ -134,7 +134,7 @@ export default function General() {
                 <Motion.Resize layoutKey={editingProfile ? "edit" : "view"}>
                   {editingProfile ? (
                     <Users.Form.Profile
-                      title="Editing profile"
+                      title="编辑个人档案"
                       onClose={() => setEditingProfile(false)}
                     />
                   ) : (
@@ -151,7 +151,7 @@ export default function General() {
                       </div>
                       <div className="flex flex-col gap-4 p-4">
                         <Attribute.Field
-                          label="Email"
+                          label="电子邮箱"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -162,26 +162,26 @@ export default function General() {
                           }
                         />
                         <Attribute.Field
-                          label="First name"
+                          label="名"
                           variant="none"
                           value={
                             <Attribute.Value
                               type="string"
                               value={user.attributes.firstName}
                               tooltip={UserAttributeDescriptions.firstName}
-                              emptyLabel="Not set"
+                              emptyLabel="未设置"
                             />
                           }
                         />
                         <Attribute.Field
-                          label="Last name"
+                          label="姓"
                           variant="none"
                           value={
                             <Attribute.Value
                               type="string"
                               value={user.attributes.lastName}
                               tooltip={UserAttributeDescriptions.lastName}
-                              emptyLabel="Not set"
+                              emptyLabel="未设置"
                             />
                           }
                         />
@@ -194,16 +194,16 @@ export default function General() {
 
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Portal
+                管理后台
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Manage portal appearance and preferences.
+                管理门户外观与偏好。
               </p>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
               <div className="flex flex-col gap-4 p-4">
                 <Attribute.Field
-                  label="Theme"
+                  label="主题"
                   variant="none"
                   value={
                     <Select
@@ -211,12 +211,12 @@ export default function General() {
                       onValueChange={setTheme}
                     >
                       <SelectTrigger size="sm" className="w-36">
-                        <SelectValue placeholder="System" />
+                        <SelectValue placeholder="跟随系统" />
                       </SelectTrigger>
                       <SelectContent align="end">
-                        <SelectItem value="light">Light</SelectItem>
-                        <SelectItem value="dark">Dark</SelectItem>
-                        <SelectItem value="system">System</SelectItem>
+                        <SelectItem value="light">浅色</SelectItem>
+                        <SelectItem value="dark">深色</SelectItem>
+                        <SelectItem value="system">跟随系统</SelectItem>
                       </SelectContent>
                     </Select>
                   }

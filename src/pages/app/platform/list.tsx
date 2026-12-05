@@ -27,7 +27,7 @@ export default function PlatformsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Platforms" />
+      <PageHeader title="平台" />
 
       <DataTable<Platform>
         data={platforms}

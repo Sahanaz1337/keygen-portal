@@ -434,7 +434,7 @@ export default function Menu({ open, onOpenChange }: MenuProps): ReactElement {
           {canGoBack && (
             <button
               type="button"
-              aria-label="Back"
+              aria-label="返回"
               onClick={() => transitionTo({ kind: "home" }, -1)}
               className="inline-flex w-12 shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors outline-none hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -478,7 +478,7 @@ export default function Menu({ open, onOpenChange }: MenuProps): ReactElement {
           </div>
           <button
             type="button"
-            aria-label="Close command menu"
+            aria-label="关闭命令菜单"
             onClick={close}
             className="inline-flex w-12 shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors outline-none hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
@@ -500,7 +500,7 @@ export default function Menu({ open, onOpenChange }: MenuProps): ReactElement {
               focusChipInput()
             }}
           >
-            Search by entering an attribute.
+            输入属性进行搜索。
           </Chip.Tip>
         )}
 
@@ -521,7 +521,7 @@ export default function Menu({ open, onOpenChange }: MenuProps): ReactElement {
                 }}
                 className="rounded-sm bg-accent px-1 text-xs font-medium text-content-normal transition-colors hover:bg-accent/80 hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                type:
+                类型
               </button>{" "}
               or select an option below.
             </p>

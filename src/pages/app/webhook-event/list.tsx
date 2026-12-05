@@ -28,7 +28,7 @@ export default function WebhookEventsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Webhook Events" />
+      <PageHeader title="Webhook 事件" />
 
       <DataTable<WebhookEvent>
         data={webhookEvents}

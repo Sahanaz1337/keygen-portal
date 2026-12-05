@@ -23,7 +23,7 @@ function SecondFactorCellContent({
   const { data: secondFactors, isLoading, isError } = useGetSecondFactor(userId)
 
   if (isError) {
-    return <Badge variant="disabled">Unknown</Badge>
+    return <Badge variant="disabled">未知</Badge>
   }
 
   const enabled = secondFactors?.some((sf) => sf.attributes.enabled) ?? false
@@ -31,7 +31,7 @@ function SecondFactorCellContent({
   return (
     <ResourceCell isEmpty={!secondFactors} isLoading={isLoading}>
       <Badge variant={enabled ? "success" : "warning"}>
-        {enabled ? "Enabled" : "Disabled"}
+        {enabled ? "已启用" : "已禁用"}
       </Badge>
     </ResourceCell>
   )

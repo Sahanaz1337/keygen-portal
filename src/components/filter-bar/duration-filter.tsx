@@ -126,7 +126,7 @@ export function DurationPickerSegment({
     >
       {displayValue || (
         <span className="bg-background-2/60 text-content-disabled italic hover:brightness-125">
-          select...
+          请选择…
         </span>
       )}
     </FilterPopoverSegment>

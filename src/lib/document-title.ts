@@ -1,9 +1,11 @@
+import { portalLabel } from "@/lib/portal-labels"
+
 export const APP_NAME = "Sahanaz 授权管理"
 
 // formats a browser tab title with the app name
 // e.g. "卡密 | Sahanaz 授权管理"
 export function documentTitle(title?: string | null): string {
-  return title ? `${title} | ${APP_NAME}` : APP_NAME
+  return title ? `${portalLabel(title)} | ${APP_NAME}` : APP_NAME
 }
 
 // sets the document title in a component's head meta tags

@@ -62,9 +62,9 @@ export default function Find({
           onFirstResultValueChange={onFirstResultValueChange}
         />
       ) : commandSearchText.trim() && visibleCommands.length === 0 ? (
-        <div className="py-6 text-center text-sm">No matching commands.</div>
+        <div className="py-6 text-center text-sm">没有匹配的命令。</div>
       ) : (
-        <CommandGroup heading="Find">
+        <CommandGroup heading="查找">
           {visibleCommands.map((command) => (
             <CommandRow
               key={command.id}

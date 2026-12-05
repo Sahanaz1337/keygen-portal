@@ -40,6 +40,7 @@ import {
 import { PRICING_URL } from "@/lib/url"
 
 import GaugeCard from "./gauge-card"
+import CommunityAnalytics from "./community-analytics"
 import EventCharts from "./event-charts"
 import Leaderboards from "./leaderboards"
 import SectionHeader from "./section-header"
@@ -57,7 +58,7 @@ function UpgradeButton() {
   return (
     <Button size="sm" asChild>
       <a href={PRICING_URL} target="_blank" rel="noreferrer">
-        View pricing
+        查看价格
       </a>
     </Button>
   )
@@ -69,7 +70,7 @@ function AnalyticsPermissionLockedOverlay() {
       className="min-h-[720px]"
       icon={<Lock className="size-4" />}
       title="需要统计权限"
-      description="Ask an account admin for analytics read access to view this dashboard."
+      description="请联系管理员获取统计读取权限。"
     >
       <Skeletons.AnalyticsCharts.Dashboard static />
     </LockedOverlay>
@@ -119,7 +120,7 @@ function RequestUsageSummary({
           <span className="font-semibold text-content-muted">
             {formattedCount}
           </span>{" "}
-          API requests today
+          次 API 请求
           {hasLimit && (
             <>
               ,{" "}
@@ -148,7 +149,7 @@ function RequestUsageSummary({
             {environmentName != null ? (
               <span className="font-semibold">{environmentName}</span>
             ) : (
-              "global"
+              "全局"
             )}{" "}
             environment.
             {hasLimit && " Your limit applies to all environments combined."}
@@ -224,12 +225,12 @@ function AnalyticsContent({
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <GaugeCard
-          title="ALUs"
+          title="活跃授权用户"
           metric="alus"
           range={gaugeRange}
           enabled
           sparkEnabled={canUseGaugeSparks}
-          tooltip="An Active Licensed User (ALU) is a user licensed to use your product, identified through a license or user object, with activity in the last 90 days."
+          tooltip="过去 90 天内有活动的授权用户，按卡密或用户识别。"
         />
         <GaugeCard
           title="用户"
@@ -374,6 +375,8 @@ export default function Dashboard() {
   if (!hasPermission) {
     return <AnalyticsPermissionLockedOverlay />
   }
+
+  if (isCE) return <CommunityAnalytics />
 
   return (
     <AnalyticsContent

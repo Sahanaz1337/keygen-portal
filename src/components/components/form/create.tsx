@@ -41,7 +41,7 @@ export default function CreateComponentForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Components.CreateValues) => {
       const component = await createComponent.mutateAsync(values)
-      toast({ message: "Component created", variant: "success" })
+      toast({ message: "已创建组件", variant: "success" })
       await navigateToResource(component)
     },
     [createComponent, navigateToResource],
@@ -53,8 +53,8 @@ export default function CreateComponentForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createComponent.isPending}
-          description="Creating a new component"
-          errorMessage="Failed to create component"
+          description="新建组件"
+          errorMessage="组件创建失败"
         >
           <Forms.Section.Step
             crumb="Component attributes"
@@ -70,7 +70,7 @@ export default function CreateComponentForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Component attributes">
+            <Forms.Section.Card title="组件属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Components.Form.Fields

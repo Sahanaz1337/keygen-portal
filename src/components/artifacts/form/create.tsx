@@ -56,7 +56,7 @@ export default function CreateArtifactForm({
     async (values: Schemas.Artifacts.CreateValues) => {
       const artifact = await createArtifact.mutateAsync(values)
 
-      toast({ message: "Artifact created", variant: "success" })
+      toast({ message: "已创建发行文件", variant: "success" })
 
       const redirect = artifact.links?.redirect
       if (redirect) {
@@ -84,8 +84,8 @@ export default function CreateArtifactForm({
             onBack={() => onOpenChange(false)}
             onSubmit={handleSubmit}
             isPending={createArtifact.isPending}
-            description="Creating a new artifact"
-            errorMessage="Failed to create artifact"
+            description="新建发行文件"
+            errorMessage="发行文件创建失败"
             className="md:h-[52vh]!"
           >
             <Forms.Section.Step
@@ -102,7 +102,7 @@ export default function CreateArtifactForm({
                 />
               </Forms.Field.Title>
 
-              <Forms.Section.Card title="Artifact attributes">
+              <Forms.Section.Card title="发行文件属性">
                 <Artifacts.Form.Fields
                   schema="create"
                   include={["releaseId"]}
@@ -133,7 +133,7 @@ export default function CreateArtifactForm({
               crumb="Additional configuration"
               fields={["platform", "arch", "signature", "checksum", "metadata"]}
             >
-              <Forms.Section.Card title="Additional configuration">
+              <Forms.Section.Card title="附加设置">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Artifacts.Form.Fields

@@ -158,7 +158,7 @@ export default function TagInput({
               <CommandEmpty className="flex px-2 py-3 text-xs text-nowrap">
                 <span>No matches. Press </span>
                 <kbd className="mx-2 rounded-[3px] border-t border-content-subdued bg-background-5 px-1 text-xs text-nowrap text-content-muted">
-                  Enter
+                  回车
                 </kbd>{" "}
                 <span>to add new {name}.</span>
               </CommandEmpty>

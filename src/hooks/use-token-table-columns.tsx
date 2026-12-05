@@ -28,7 +28,7 @@ export function useTokenTableColumns() {
             <div className="flex items-center gap-2">
               <Badge variant="secondary">{TokenKindLabels[kind] ?? kind}</Badge>
               {isCurrentToken(info.row.original.id) && (
-                <Badge variant="success">Current</Badge>
+                <Badge variant="success">当前</Badge>
               )}
             </div>
           )
@@ -52,7 +52,7 @@ export function useTokenTableColumns() {
           return value ? (
             <TimestampCell value={value} />
           ) : (
-            <Tables.EmptyCell label="Never" />
+            <Tables.EmptyCell label="从未" />
           )
         },
       }),

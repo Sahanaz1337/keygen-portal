@@ -99,10 +99,10 @@ export default function ComponentDetails() {
   const handleDeleteComponent = async () => {
     try {
       await removeComponent.mutateAsync()
-      toast({ message: "Component deleted", variant: "success" })
+      toast({ message: "已删除组件", variant: "success" })
       await back()
     } catch {
-      toast({ message: "Failed to delete component", variant: "error" })
+      toast({ message: "组件删除失败", variant: "error" })
     }
   }
 
@@ -120,7 +120,7 @@ export default function ComponentDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Components
+                  组件
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -156,7 +156,7 @@ export default function ComponentDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                   <Separator />
                 </Can>
@@ -168,7 +168,7 @@ export default function ComponentDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 </Can>
               </DropdownMenuContent>
@@ -181,7 +181,7 @@ export default function ComponentDetails() {
                   disabled={componentLoading}
                   onClick={() => toggleOpen("edit", true)}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="component.delete">
@@ -190,7 +190,7 @@ export default function ComponentDetails() {
                   disabled={componentLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -206,7 +206,7 @@ export default function ComponentDetails() {
                 <h1 className="font-owners-wide text-2xl font-medium">
                   {component.attributes.name || (
                     <span className="flex items-center text-lg font-normal text-content-disabled">
-                      {"(name not set)"}
+                      {"（未命名）"}
                     </span>
                   )}
                 </h1>
@@ -222,11 +222,11 @@ export default function ComponentDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Attributes">
+                <CollapsibleCard title="属性">
                   <div className="flex flex-col space-y-4 md:flex-row md:space-y-0">
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
-                        label="Fingerprint"
+                        label="设备指纹"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -244,7 +244,7 @@ export default function ComponentDetails() {
 
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
-                        label="Name"
+                        label="名称"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -258,21 +258,21 @@ export default function ComponentDetails() {
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联信息">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={component.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Machine"
+                      label="设备"
                       value={
                         <ResourceLink
                           linkage={component.relationships.machine?.data}
@@ -281,7 +281,7 @@ export default function ComponentDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="License"
+                      label="卡密"
                       value={
                         <ResourceLink
                           linkage={component.relationships.license?.data}
@@ -290,7 +290,7 @@ export default function ComponentDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Product"
+                      label="产品"
                       value={
                         <ResourceLink
                           linkage={component.relationships.product?.data}
@@ -300,19 +300,16 @@ export default function ComponentDetails() {
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={component} />
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard
-                    title="Other attributes"
-                    contentClass="space-y-2"
-                  >
+                  <CollapsibleCard title="其他属性" contentClass="space-y-2">
                     {component ? (
-                      <CollapsibleMenu title="Properties" className="space-y-2">
+                      <CollapsibleMenu title="基本信息" className="space-y-2">
                         <Attribute.Field
-                          label="Created at"
+                          label="创建时间"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -323,7 +320,7 @@ export default function ComponentDetails() {
                           }
                         />
                         <Attribute.Field
-                          label="Updated at"
+                          label="更新时间"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -345,7 +342,7 @@ export default function ComponentDetails() {
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "component", id } }}
@@ -360,7 +357,7 @@ export default function ComponentDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看全部属性
                   </Button>
                 )}
               </div>
@@ -390,8 +387,8 @@ export default function ComponentDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概览", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -399,16 +396,16 @@ export default function ComponentDetails() {
               <TabsContent value="overview">
                 {component ? (
                   <>
-                    <Property.Section title="Properties" className="p-4">
+                    <Property.Section title="基本信息" className="p-4">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建时间"
                         type="date"
                         value={component.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新时间"
                         type="date"
                         value={component.attributes.updated}
                       />
@@ -442,7 +439,7 @@ export default function ComponentDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看全部属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -456,12 +453,12 @@ export default function ComponentDetails() {
 
       <ConfirmationModal
         title={`Delete ${component?.attributes.name || truncateId(id)}`}
-        description="Are you sure you want to delete this component? This action cannot be undone."
+        description="确定删除此组件吗？此操作无法撤销。"
         open={open.delete}
         disabled={componentLoading}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeleteComponent}
-        label="Delete"
+        label="删除"
         variant="destructive"
         confirmText={component?.attributes.name || "delete component"}
       />

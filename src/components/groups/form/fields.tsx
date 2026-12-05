@@ -136,7 +136,7 @@ function NameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Group name"
+            label="分组名称"
             variant={fieldVariant}
             tooltip={descriptions.name}
           >
@@ -146,7 +146,7 @@ function NameField({
                   {...field}
                   value={field.value || ""}
                   variant="title"
-                  placeholder="Enter group name..."
+                  placeholder="输入分组名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? field.value.length === 0}
                   autoComplete="off"
@@ -155,7 +155,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value || ""}
-                  placeholder="Enter group name..."
+                  placeholder="输入分组名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -187,7 +187,7 @@ function MaxUsersField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max users"
+            label="用户上限"
             variant={fieldVariant}
             tooltip={descriptions.maxUsers}
             optional
@@ -225,7 +225,7 @@ function MaxLicensesField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max licenses"
+            label="卡密上限"
             variant={fieldVariant}
             tooltip={descriptions.maxLicenses}
             optional
@@ -263,7 +263,7 @@ function MaxMachinesField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Max machines"
+            label="设备上限"
             variant={fieldVariant}
             tooltip={descriptions.maxMachines}
             optional

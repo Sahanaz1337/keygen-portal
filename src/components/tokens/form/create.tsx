@@ -73,7 +73,7 @@ export default function CreateTokenForm({
   const handleSubmit = async (values: Schemas.Tokens.CreateValues) => {
     const token = await createToken.mutateAsync(values)
 
-    toast({ message: "Token created", variant: "success" })
+    toast({ message: "已创建令牌", variant: "success" })
     form.reset(defaultValues)
     setSecret(token.attributes.token ?? null)
   }
@@ -85,7 +85,7 @@ export default function CreateTokenForm({
           <Forms.Layout.Wizard
             onSubmit={handleSubmit}
             isPending={createToken.isPending}
-            submitLabel="Create Token"
+            submitLabel="创建令牌"
             description={
               <BadgeGroup prefix="Creating a new" suffix="token">
                 <BadgeGroupItem>
@@ -94,7 +94,7 @@ export default function CreateTokenForm({
                 </BadgeGroupItem>
               </BadgeGroup>
             }
-            errorMessage="Failed to create token"
+            errorMessage="令牌创建失败"
           >
             {fixedBearerKind == null && (
               <Forms.Section.Step crumb="Bearer type" fields={["bearerKind"]}>
@@ -112,7 +112,7 @@ export default function CreateTokenForm({
                 />
               </Forms.Field.Title>
 
-              <Forms.Section.Card title="Attributes">
+              <Forms.Section.Card title="属性">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Tokens.Form.Fields
@@ -140,7 +140,7 @@ export default function CreateTokenForm({
               crumb="Token permissions"
               fields={["permissions"]}
             >
-              <Forms.Section.Card title="Token permissions">
+              <Forms.Section.Card title="令牌权限">
                 {keygen.config.isCE ? (
                   <Permissions.Upgrade />
                 ) : (

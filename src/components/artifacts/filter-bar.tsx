@@ -61,7 +61,7 @@ export default function ArtifactFilterBar({
       onClearAll={() => onChange({})}
       pinned={
         <Filters.EnumFilter
-          label="Status"
+          label="状态"
           icon={CircleDot}
           options={STATUS_OPTIONS}
           value={filters.status}
@@ -70,7 +70,7 @@ export default function ArtifactFilterBar({
       }
     >
       <Filters.ResourceFilter
-        label="Product"
+        label="产品"
         icon={Box}
         resource="products"
         options={products}
@@ -79,7 +79,7 @@ export default function ArtifactFilterBar({
         onChange={(product) => onChange({ ...filters, product })}
       />
       <Filters.ResourceFilter
-        label="Release"
+        label="版本"
         icon={Package}
         resource="releases"
         options={releases}
@@ -88,14 +88,14 @@ export default function ArtifactFilterBar({
         onChange={(release) => onChange({ ...filters, release })}
       />
       <Filters.EnumFilter
-        label="Channel"
+        label="渠道"
         icon={Hash}
         options={CHANNEL_OPTIONS}
         value={filters.channel}
         onChange={(channel) => onChange({ ...filters, channel })}
       />
       <Filters.ResourceFilter
-        label="Platform"
+        label="平台"
         icon={Monitor}
         resource="platforms"
         options={platforms}
@@ -104,7 +104,7 @@ export default function ArtifactFilterBar({
         onChange={(platform) => onChange({ ...filters, platform })}
       />
       <Filters.ResourceFilter
-        label="Arch"
+        label="架构"
         icon={Cpu}
         resource="arches"
         options={arches}
@@ -113,9 +113,9 @@ export default function ArtifactFilterBar({
         onChange={(arch) => onChange({ ...filters, arch })}
       />
       <Filters.StringFilter
-        label="Filetype"
+        label="文件类型"
         icon={File}
-        placeholder="e.g. zip"
+        placeholder="例如 zip"
         value={filters.filetype}
         onChange={(filetype) => onChange({ ...filters, filetype })}
       />

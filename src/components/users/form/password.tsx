@@ -38,7 +38,7 @@ export default function ChangePasswordForm({
         oldPassword: values.oldPassword,
         newPassword: values.newPassword,
       })
-      toast({ message: "Password changed", variant: "success" })
+      toast({ message: "密码已更改", variant: "success" })
       form.reset()
     },
     [changePassword, form],
@@ -50,9 +50,9 @@ export default function ChangePasswordForm({
         <Forms.Layout.Sheet
           title={title}
           onSubmit={handleSubmit}
-          errorMessage="Failed to change password"
+          errorMessage="更改密码失败"
           isPending={changePassword.isPending}
-          submitLabel="Change password"
+          submitLabel="更改密码"
           onClose={onClose}
           inline
         >

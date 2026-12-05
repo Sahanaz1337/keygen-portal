@@ -95,7 +95,7 @@ export default function EditPolicyForm({
         })
 
       await updatePolicy.mutateAsync(values)
-      toast({ message: "Policy updated", variant: "success" })
+      toast({ message: "已更新授权策略", variant: "success" })
     },
     [
       form,
@@ -118,17 +118,17 @@ export default function EditPolicyForm({
         <Forms.Layout.Sheet
           title="编辑授权策略"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update policy"
+          errorMessage="授权策略更新失败"
           isPending={
             updatePolicy.isPending ||
             attachEntitlements.isPending ||
             detachEntitlements.isPending ||
             createEntitlement.isPending
           }
-          submitLabel="Update"
+          submitLabel="更新"
           size="fullscreen"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Policies.Form.Fields
                 schema="edit"

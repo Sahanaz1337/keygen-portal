@@ -109,7 +109,7 @@ export default function ProductDetails() {
     deleteProduct.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "Product deleted",
+          message: "已删除产品",
           variant: "success",
         })
         await back()
@@ -129,7 +129,7 @@ export default function ProductDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Products
+                  产品
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -163,7 +163,7 @@ export default function ProductDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                   <Separator />
                 </Can>
@@ -175,7 +175,7 @@ export default function ProductDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 </Can>
               </DropdownMenuContent>
@@ -188,7 +188,7 @@ export default function ProductDetails() {
                   disabled={isLoading}
                   onClick={() => toggleOpen("edit", true)}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="product.delete">
@@ -197,7 +197,7 @@ export default function ProductDetails() {
                   disabled={isLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -245,12 +245,12 @@ export default function ProductDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Attributes">
+                <CollapsibleCard title="属性">
                   <div className="flex flex-col space-y-4 md:flex-row md:space-y-0">
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
                         variant="none"
-                        label="Code"
+                        label="代码"
                         value={
                           <Attribute.Value
                             type="raw"
@@ -266,8 +266,8 @@ export default function ProductDetails() {
                           <Attribute.Value
                             type="raw"
                             value={product.attributes.url}
-                            emptyLabel="Not set"
-                            tooltip="The product's website or homepage URL."
+                            emptyLabel="未设置"
+                            tooltip="产品网站或主页地址。"
                           />
                         }
                       />
@@ -278,7 +278,7 @@ export default function ProductDetails() {
                     <div className="flex-1 space-y-4">
                       <Attribute.Field
                         variant="none"
-                        label="Distribution Strategy"
+                        label="发行策略"
                         value={
                           <Attribute.Value
                             type="enum"
@@ -290,13 +290,13 @@ export default function ProductDetails() {
                         }
                       />
                       <Attribute.Array
-                        label="Platforms"
+                        label="平台"
                         array={product.attributes.platforms || []}
                       />
                     </div>
                   </div>
                   {!keygen.config.isCE && (
-                    <CollapsibleMenu title="Permissions" defaultOpen={false}>
+                    <CollapsibleMenu title="权限" defaultOpen={false}>
                       {product.attributes.permissions != null &&
                       product.attributes.permissions.length > 0 ? (
                         <div className="flex max-w-full flex-wrap gap-2">
@@ -313,93 +313,93 @@ export default function ProductDetails() {
                         </div>
                       ) : (
                         <p className="text-sm text-content-muted">
-                          No permissions defined.
+                          暂无权限设置。
                         </p>
                       )}
                     </CollapsibleMenu>
                   )}
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联信息">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={product.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Policies"
+                      label="授权策略"
                       value={
                         <GoToButton
                           path="/$accountId/app/policies"
                           params={{ accountId: keygen.config.id }}
                           search={{ product: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Licenses"
+                      label="卡密"
                       value={
                         <GoToButton
                           path="/$accountId/app/licenses"
                           params={{ accountId: keygen.config.id }}
                           search={{ product: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Machines"
+                      label="设备"
                       value={
                         <GoToButton
                           path="/$accountId/app/machines"
                           params={{ accountId: keygen.config.id }}
                           search={{ product: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Users"
+                      label="用户"
                       value={
                         <GoToButton
                           path="/$accountId/app/users"
                           params={{ accountId: keygen.config.id }}
                           search={{ product: id }}
-                          label="View all"
+                          label="查看全部"
                         />
                       }
                     />
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={product} />
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard title="Properties" contentClass="space-y-2">
+                  <CollapsibleCard title="基本信息" contentClass="space-y-2">
                     {product ? (
                       <>
                         <Property.Field
                           icon={SquarePlus}
-                          label="Created at"
+                          label="创建时间"
                           type="date"
                           value={product.attributes.created}
                         />
                         <Property.Field
                           icon={SquarePen}
-                          label="Updated at"
+                          label="更新时间"
                           type="date"
                           value={product.attributes.updated}
                         />
@@ -415,7 +415,7 @@ export default function ProductDetails() {
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "product", id } }}
@@ -430,7 +430,7 @@ export default function ProductDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看全部属性
                   </Button>
                 )}
               </div>
@@ -460,8 +460,8 @@ export default function ProductDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概览", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -469,16 +469,16 @@ export default function ProductDetails() {
               <TabsContent value="overview" className="space-y-4 p-4">
                 {product ? (
                   <>
-                    <Property.Section title="Properties">
+                    <Property.Section title="基本信息">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建时间"
                         type="date"
                         value={product.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新时间"
                         type="date"
                         value={product.attributes.updated}
                       />
@@ -510,7 +510,7 @@ export default function ProductDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看全部属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -524,12 +524,12 @@ export default function ProductDetails() {
 
       <ConfirmationModal
         title={`Delete ${product?.attributes.name}`}
-        description="Are you sure you want to delete this product?"
+        description="确定删除此产品吗？"
         open={open.delete}
         disabled={deleteProduct.isPending}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeleteProduct}
-        label="Delete"
+        label="删除"
         variant="destructive"
         confirmText={product?.attributes.name || "delete product"}
       />

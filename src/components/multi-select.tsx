@@ -78,7 +78,7 @@ export default function MultiSelect({
   const normalizedOptions = useMemo(() => {
     const base = options.slice()
     if (includeWildcard && !base.some((o) => o.value === "*")) {
-      base.unshift({ label: "All", value: "*" })
+      base.unshift({ label: "全部", value: "*" })
     }
     return base
   }, [options, includeWildcard])
@@ -163,7 +163,7 @@ export default function MultiSelect({
                   toggle(NONE, open)
                 }}
               >
-                None <span className="ml-1">&times;</span>
+                无 <span className="ml-1">&times;</span>
               </Badge>
             )}
             {items.map((value) => {
@@ -260,7 +260,7 @@ export default function MultiSelect({
                     checked={isNoneSelected}
                     className="pointer-events-none mr-2"
                   />
-                  None
+                  无
                 </CommandItem>
               )}
               {visibleOptions.map(({ label, value }) => {
@@ -311,7 +311,7 @@ export default function MultiSelect({
             </ScrollArea>
 
             <CommandEmpty className="p-2 text-sm text-content-normal">
-              No results found
+              未找到结果
             </CommandEmpty>
           </CommandList>
         </Command>

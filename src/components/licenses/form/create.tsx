@@ -116,7 +116,7 @@ export default function CreateLicenseForm({
       const userIds = settledUserIds.filter((id) => id !== ownerId)
 
       await settleRelationships({
-        message: "License created",
+        message: "已创建卡密",
         steps: [
           ownerId && {
             failure: "the owner could not be assigned",
@@ -178,8 +178,8 @@ export default function CreateLicenseForm({
             createUser.isPending ||
             attachUsers.isPending
           }
-          description="Creating a new license"
-          errorMessage="Failed to create license"
+          description="新建卡密"
+          errorMessage="卡密创建失败"
         >
           <Forms.Section.Step
             crumb="General attributes"
@@ -195,7 +195,7 @@ export default function CreateLicenseForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="General attributes">
+            <Forms.Section.Card title="基本属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Licenses.Form.Fields
@@ -218,7 +218,7 @@ export default function CreateLicenseForm({
           </Forms.Section.Step>
 
           <Forms.Section.Step crumb="License expiration" fields={["expiry"]}>
-            <Forms.Section.Card title="License expiration">
+            <Forms.Section.Card title="卡密到期">
               <Licenses.Form.Fields
                 schema="create"
                 include={["expiry"]}
@@ -241,7 +241,7 @@ export default function CreateLicenseForm({
               "maxUses",
             ]}
           >
-            <Forms.Section.Card title="License limits">
+            <Forms.Section.Card title="卡密限额">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Licenses.Form.Fields
@@ -266,8 +266,7 @@ export default function CreateLicenseForm({
                 </Forms.Section.Column>
               </Forms.Section.Columns>
               <p className="mb-2 text-sm text-content-muted">
-                Leave empty to inherit limits from the policy. Set a value to
-                override the policy's limits for this specific license.
+                留空继承授权策略的限额。填写数值可单独调整这张卡密的限额。
               </p>
             </Forms.Section.Card>
 
@@ -285,7 +284,7 @@ export default function CreateLicenseForm({
               "users.create",
             ]}
           >
-            <Forms.Section.Card title="Relationships configuration">
+            <Forms.Section.Card title="关联设置">
               <Licenses.Form.Fields
                 schema="create"
                 include={["entitlements.attach", "entitlements.create"]}
@@ -323,7 +322,7 @@ export default function CreateLicenseForm({
             crumb="License permissions"
             fields={["permissions"]}
           >
-            <Forms.Section.Card title="License permissions">
+            <Forms.Section.Card title="卡密权限">
               {keygen.config.isCE ? (
                 <Permissions.Upgrade />
               ) : (
@@ -342,7 +341,7 @@ export default function CreateLicenseForm({
             crumb="Additional configuration"
             fields={["protected", "suspended", "metadata"]}
           >
-            <Forms.Section.Card title="Additional configuration">
+            <Forms.Section.Card title="附加设置">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Licenses.Form.Fields

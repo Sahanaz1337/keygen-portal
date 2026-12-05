@@ -314,7 +314,7 @@ export default function SidebarPanel(): React.ReactElement {
               )}
             </DropdownMenuTrigger>
             <DropdownMenuContent className="ml-8 w-56">
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuLabel>我的账户</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 {isCloud && can("account.billing.read") && (
@@ -323,7 +323,7 @@ export default function SidebarPanel(): React.ReactElement {
                       to="/$accountId/app/billing"
                       params={{ accountId: keygen.config.id }}
                     >
-                      Billing
+                      账单
                     </Link>
                   </DropdownMenuItem>
                 )}
@@ -332,24 +332,24 @@ export default function SidebarPanel(): React.ReactElement {
                     to="/$accountId/app/general"
                     params={{ accountId: keygen.config.id }}
                   >
-                    Settings
+                    设置
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>Theme</DropdownMenuSubTrigger>
+                  <DropdownMenuSubTrigger>主题</DropdownMenuSubTrigger>
                   <DropdownMenuSubContent>
                     <DropdownMenuRadioGroup
                       value={theme}
                       onValueChange={setTheme}
                     >
                       <DropdownMenuRadioItem value="light">
-                        Light
+                        浅色
                       </DropdownMenuRadioItem>
                       <DropdownMenuRadioItem value="dark">
-                        Dark
+                        深色
                       </DropdownMenuRadioItem>
                       <DropdownMenuRadioItem value="system">
-                        System
+                        跟随系统
                       </DropdownMenuRadioItem>
                     </DropdownMenuRadioGroup>
                   </DropdownMenuSubContent>
@@ -363,7 +363,7 @@ export default function SidebarPanel(): React.ReactElement {
               </DropdownMenuItem>
               {keygen.config.supportEmail && (
                 <DropdownMenuItem asChild>
-                  <a href={`mailto:${keygen.config.supportEmail}`}>Support</a>
+                  <a href={`mailto:${keygen.config.supportEmail}`}>支持</a>
                 </DropdownMenuItem>
               )}
               <DropdownMenuItem asChild>
@@ -427,7 +427,9 @@ export default function SidebarPanel(): React.ReactElement {
             <SidebarMenu>
               {currentView && (
                 <>
-                  <SidebarGroupLabel>{portalLabel(currentView.label)}</SidebarGroupLabel>
+                  <SidebarGroupLabel>
+                    {portalLabel(currentView.label)}
+                  </SidebarGroupLabel>
                   {visibleRoutes.map((route) => {
                     const isFavorite = allFavorites.some(
                       (favorite) =>

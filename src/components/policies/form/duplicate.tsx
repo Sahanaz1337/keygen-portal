@@ -100,7 +100,7 @@ export default function DuplicatePolicyForm({
           entitlementIds: createdEntitlementIds,
         })
 
-      toast({ message: "Policy created", variant: "success" })
+      toast({ message: "已创建授权策略", variant: "success" })
       await navigateToResource(created)
     },
     [
@@ -123,9 +123,7 @@ export default function DuplicatePolicyForm({
 
   if (policyError || !policy) {
     return (
-      <p className="text-center text-sm text-destructive">
-        Failed to load policy.
-      </p>
+      <p className="text-center text-sm text-destructive">授权策略加载失败</p>
     )
   }
 
@@ -142,22 +140,22 @@ export default function DuplicatePolicyForm({
           </div>
         ) : policyError || !policy ? (
           <p className="text-center text-sm text-destructive">
-            Failed to load policy.
+            授权策略加载失败
           </p>
         ) : (
           <Forms.Layout.Sheet
-            title="Duplicating an existing policy"
+            title="复制现有授权策略"
             onSubmit={handleSubmit}
-            errorMessage="Failed to create policy"
+            errorMessage="授权策略创建失败"
             isPending={
               createPolicy.isPending ||
               createEntitlement.isPending ||
               attachEntitlements.isPending
             }
-            submitLabel="Create"
+            submitLabel="创建"
             size="fullscreen"
           >
-            <Forms.Section.Columns title="Attributes">
+            <Forms.Section.Columns title="属性">
               <Forms.Section.Column>
                 <Policies.Form.Fields
                   schema="create"
@@ -241,7 +239,7 @@ export default function DuplicatePolicyForm({
             <Separator className="my-8" />
 
             <CollapsibleCard
-              title="Offline configuration"
+              title="离线配置"
               defaultOpen={false}
               containerClass="w-full"
             >
@@ -253,14 +251,10 @@ export default function DuplicatePolicyForm({
                 />
                 <Notice variant="warning">
                   <Notice.Title>
-                    Setting a cryptographic scheme on this policy will
-                    cryptographically sign its license keys.
+                    为此策略设置密码方案后，卡密会使用数字签名。
                   </Notice.Title>
                   <Notice.Description>
-                    This will make the data embedded in each key immutable. For
-                    most use cases, checking out a license file is recommended
-                    instead. License files do not require a cryptographic
-                    scheme. Avoid combining signed keys with license files.
+                    签名会让卡密中嵌入的数据无法修改。大多数场景可签出卡密文件，卡密文件无需单独设置密码方案。请避免同时使用签名卡密和卡密文件。
                   </Notice.Description>
                 </Notice>
               </div>

@@ -74,7 +74,7 @@ export default function UserFilterBar({
       onClearAll={() => onChange({ roles: AllRoles })}
       pinned={
         <Filters.EnumFilter
-          label="Status"
+          label="状态"
           icon={CircleDot}
           options={STATUS_OPTIONS}
           value={filters.status}
@@ -83,13 +83,13 @@ export default function UserFilterBar({
       }
     >
       <Filters.BooleanFilter
-        label="Assigned"
+        label="已分配"
         icon={UserCheck}
         value={filters.assigned}
         onChange={(assigned) => onChange({ ...filters, assigned })}
       />
       <Filters.ResourceFilter
-        label="Product"
+        label="产品"
         icon={Box}
         resource="products"
         options={products}
@@ -98,7 +98,7 @@ export default function UserFilterBar({
         onChange={(product) => onChange({ ...filters, product })}
       />
       <Filters.ResourceFilter
-        label="Group"
+        label="分组"
         icon={SquareStack}
         resource="groups"
         options={groups}
@@ -107,7 +107,7 @@ export default function UserFilterBar({
         onChange={(group) => onChange({ ...filters, group })}
       />
       <Filters.ArrayFilter
-        label="Roles"
+        label="角色"
         icon={Shield}
         options={ROLE_OPTIONS}
         value={
@@ -116,7 +116,7 @@ export default function UserFilterBar({
         onChange={(roles) => onChange({ ...filters, roles: roles ?? AllRoles })}
       />
       <Filters.MetadataFilter
-        label="Metadata"
+        label="元数据"
         icon={Braces}
         value={filters.metadata}
         onChange={(metadata) => onChange({ ...filters, metadata })}

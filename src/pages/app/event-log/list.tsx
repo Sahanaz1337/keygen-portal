@@ -212,7 +212,7 @@ export default function EventLogList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Event Logs" />
+      <PageHeader title="事件日志" />
 
       {content}
     </section>

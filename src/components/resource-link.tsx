@@ -88,8 +88,7 @@ function ResourceLinkView({
           />
         </TooltipTrigger>
         <TooltipContent className="max-w-64 bg-background-4 text-pretty text-content-muted">
-          This resource could not be loaded. It may not be accessible from this
-          environment, or you may not have permission.
+          资源加载失败。当前环境或账户可能没有访问权限。
         </TooltipContent>
       </Tooltip>
     )

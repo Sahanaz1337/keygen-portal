@@ -156,8 +156,8 @@ const MODE_OPTIONS: {
   label: string
   icon: React.ComponentType<{ className?: string }>
 }[] = [
-  { value: "fields", label: "Fields", icon: Text },
-  { value: "raw", label: "Raw", icon: CurlyBraces },
+  { value: "fields", label: "字段", icon: Text },
+  { value: "raw", label: "原始数据", icon: CurlyBraces },
 ]
 
 function ModeToggle({
@@ -207,7 +207,7 @@ function ModeToggle({
   return (
     <div
       ref={listRef}
-      aria-label="Metadata editor mode"
+      aria-label="元数据编辑模式"
       className="relative inline-flex items-center gap-0.5 rounded-md bg-background-1 p-0.5 text-xs"
     >
       <span

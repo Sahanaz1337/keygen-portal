@@ -123,9 +123,7 @@ export default function GroupedSearchSelect<T extends SearchOption>({
 
   const visibleGroups = useMemo(() => {
     if (searchType != null && searchData) {
-      return [
-        { key: "__search__", label: "Search results", options: searchData },
-      ]
+      return [{ key: "__search__", label: "搜索结果", options: searchData }]
     }
 
     if (!query) return groups
@@ -213,7 +211,7 @@ export default function GroupedSearchSelect<T extends SearchOption>({
             />
             <button
               type="button"
-              aria-label="Dismiss"
+              aria-label="关闭"
               className="absolute top-1/2 right-4 -translate-y-1/2 cursor-pointer rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden"
               onClick={() => {
                 setOpen(false)

@@ -43,7 +43,7 @@ export default function LicensesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Licenses">
+      <PageHeader title="卡密">
         <Can permission="license.create">
           <Button
             size="sm"

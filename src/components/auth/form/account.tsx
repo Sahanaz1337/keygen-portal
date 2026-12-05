@@ -71,9 +71,7 @@ export default function AccountForm() {
 
           {!keygen.config.hasFixedAccount && (
             <div className="space-x-2 rounded border border-content-subdued p-2 text-center text-sm select-none">
-              <span className="text-content-subdued">
-                Don't have an account?
-              </span>
+              <span className="text-content-subdued">还没有账户？</span>
               <Button
                 asChild
                 variant="link"
@@ -84,7 +82,7 @@ export default function AccountForm() {
                   to="/auth/register"
                   className="underline-slide py-0.5 font-bold"
                 >
-                  Create one
+                  创建一个
                 </Link>
               </Button>
             </div>

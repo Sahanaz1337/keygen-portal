@@ -13,7 +13,7 @@ export interface NewProps {
 export default function New({ commands, selectedValue, onSelect }: NewProps) {
   return (
     <>
-      <CommandGroup heading="New">
+      <CommandGroup heading="新建">
         {commands.map((command) => (
           <CommandRow
             key={command.id}

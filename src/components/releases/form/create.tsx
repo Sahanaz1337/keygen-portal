@@ -75,7 +75,7 @@ export default function CreateReleaseForm({
       const packageId = values.packageId
 
       await settleRelationships({
-        message: "Release created",
+        message: "已创建版本",
         steps: [
           entitlementIds.length > 0 && {
             failure: "constraints could not be attached",
@@ -114,12 +114,12 @@ export default function CreateReleaseForm({
               {selectedChannel === ReleaseChannel.Stable ? (
                 <BadgeGroupItem>
                   <Package />
-                  Stable
+                  稳定版
                 </BadgeGroupItem>
               ) : selectedChannel === ReleaseChannel.Rc ? (
                 <BadgeGroupItem>
                   <PackageOpen />
-                  Release Candidate
+                  发行候选
                 </BadgeGroupItem>
               ) : selectedChannel === ReleaseChannel.Beta ? (
                 <BadgeGroupItem>
@@ -139,11 +139,11 @@ export default function CreateReleaseForm({
               )}
             </BadgeGroup>
           }
-          errorMessage="Failed to create release"
+          errorMessage="版本创建失败"
           className="md:h-[52vh]!"
         >
           <Forms.Section.Step crumb="Release channel" fields={["channel"]}>
-            <Forms.Field.CardSelector title="Release channel">
+            <Forms.Field.CardSelector title="发行渠道">
               <Releases.Form.Fields schema="create" include={["channel"]} />
             </Forms.Field.CardSelector>
 
@@ -164,7 +164,7 @@ export default function CreateReleaseForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Release attributes">
+            <Forms.Section.Card title="版本属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Releases.Form.Fields
@@ -195,7 +195,7 @@ export default function CreateReleaseForm({
             crumb="Relationships"
             fields={["constraints.attach", "packageId"]}
           >
-            <Forms.Section.Card title="Relationships">
+            <Forms.Section.Card title="关联信息">
               <Releases.Form.Fields
                 schema="create"
                 include={["constraints.attach"]}
@@ -215,7 +215,7 @@ export default function CreateReleaseForm({
             crumb="Additional configuration"
             fields={["description", "metadata"]}
           >
-            <Forms.Section.Card title="Release attributes">
+            <Forms.Section.Card title="版本属性">
               <Releases.Form.Fields
                 schema="create"
                 include={["description"]}

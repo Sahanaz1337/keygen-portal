@@ -255,7 +255,7 @@ function EmailField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Email"
+            label="电子邮箱"
             variant={fieldVariant}
             tooltip={descriptions.email}
           >
@@ -266,7 +266,7 @@ function EmailField({
                   type="email"
                   value={field.value || ""}
                   variant="title"
-                  placeholder="Enter user email..."
+                  placeholder="输入用户邮箱…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? field.value.length === 0}
                   autoComplete="off"
@@ -276,7 +276,7 @@ function EmailField({
                   {...field}
                   type="email"
                   value={field.value || ""}
-                  placeholder="Enter user email..."
+                  placeholder="输入用户邮箱…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -308,7 +308,7 @@ function PasswordField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Password"
+            label="密码"
             variant={fieldVariant}
             optional
             tooltip={descriptions.password}
@@ -318,7 +318,7 @@ function PasswordField({
               <Input
                 {...field}
                 type="password"
-                placeholder="Enter new password..."
+                placeholder="输入新密码…"
                 value={field.value ?? ""}
                 onChange={(e) => field.onChange(e.target.value || null)}
                 autoFocus={autoFocus}
@@ -351,14 +351,14 @@ function FirstNameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="First name"
+            label="名"
             variant={fieldVariant}
             optional
             tooltip={descriptions.firstName}
           >
             <FormControl>
               <Input
-                placeholder="First name..."
+                placeholder="输入名…"
                 {...field}
                 value={field.value ?? ""}
                 onChange={(e) => field.onChange(e.target.value || null)}
@@ -391,14 +391,14 @@ function LastNameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Last name"
+            label="姓"
             variant={fieldVariant}
             optional
             tooltip={descriptions.lastName}
           >
             <FormControl>
               <Input
-                placeholder="Last name..."
+                placeholder="输入姓…"
                 {...field}
                 value={field.value ?? ""}
                 onChange={(e) => field.onChange(e.target.value || null)}
@@ -433,7 +433,7 @@ function RoleField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Role"
+            label="角色"
             variant={fieldVariant}
             tooltip={descriptions.role}
           >
@@ -457,11 +457,11 @@ function RoleField({
                 }}
               >
                 <SelectTrigger className="w-full" autoFocus={autoFocus}>
-                  <SelectValue placeholder="Select a role" />
+                  <SelectValue placeholder="请选择角色" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectLabel>External</SelectLabel>
+                    <SelectLabel>外部</SelectLabel>
                     {ExternalRoles.map((role) => (
                       <TooltipSelectItem
                         key={role}
@@ -474,7 +474,7 @@ function RoleField({
                     ))}
                   </SelectGroup>
                   <SelectGroup>
-                    <SelectLabel>Internal</SelectLabel>
+                    <SelectLabel>内部</SelectLabel>
                     {InternalRoles.map((role) => (
                       <TooltipSelectItem
                         key={role}
@@ -516,7 +516,7 @@ function InternalRoleField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Role"
+            label="角色"
             variant={fieldVariant}
             tooltip={descriptions.role}
           >
@@ -539,11 +539,11 @@ function InternalRoleField({
                 }}
               >
                 <SelectTrigger className="w-full" autoFocus={autoFocus}>
-                  <SelectValue placeholder="Select a role" />
+                  <SelectValue placeholder="请选择角色" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectLabel>Internal</SelectLabel>
+                    <SelectLabel>内部</SelectLabel>
                     {InternalRoles.map((role) => (
                       <TooltipSelectItem
                         key={role}
@@ -602,7 +602,7 @@ function PermissionsField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Permissions"
+            label="权限"
             variant={fieldVariant}
             optional
             tooltip={descriptions.permissions}
@@ -618,8 +618,8 @@ function PermissionsField({
               requiredOptions={requiredOptions}
               placeholder={
                 schema === "create" || schema === "invite"
-                  ? "Leave blank to use defaults"
-                  : "Select permissions..."
+                  ? "留空使用默认值"
+                  : "选择权限…"
               }
               autoFocus={autoFocus}
             />
@@ -642,8 +642,8 @@ const requiredOptionsFor = (
       value: permission,
       tooltip:
         permission === "admin.read"
-          ? "This permission is required for admins to read their own user."
-          : "This permission is required for Portal access.",
+          ? "管理员读取自身用户资料需要此权限。"
+          : "进入管理后台需要此权限。",
     }))
 
 function InternalPermissionsField({
@@ -683,15 +683,13 @@ function InternalPermissionsField({
         return (
           <FormItem>
             <Forms.Field.Header
-              label="Permissions"
+              label="权限"
               variant={fieldVariant}
               tooltip={descriptions.permissions}
               warning={
                 missingPortalPermissions.length > 0 ? (
                   <>
-                    <div>
-                      Missing some permissions required for Portal access:
-                    </div>
+                    <div>缺少进入管理后台所需的部分权限。</div>
                     <ul className="mt-1 list-disc pl-4">
                       {missingPortalPermissions.map((p) => (
                         <li key={p}>{p}</li>
@@ -767,7 +765,7 @@ function GroupIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Group"
+            label="分组"
             variant={fieldVariant}
             tooltip={descriptions.group}
             optional
@@ -808,7 +806,7 @@ function OldPasswordField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Current password"
+            label="当前密码"
             variant={fieldVariant}
             tooltip={descriptions.oldPassword}
           >
@@ -817,7 +815,7 @@ function OldPasswordField({
                 {...field}
                 type="password"
                 toggle={true}
-                placeholder="Enter current password..."
+                placeholder="输入当前密码…"
                 autoFocus={autoFocus}
                 autoComplete="current-password"
               />
@@ -848,7 +846,7 @@ function NewPasswordField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="New password"
+            label="新密码"
             variant={fieldVariant}
             tooltip={descriptions.newPassword}
           >
@@ -857,7 +855,7 @@ function NewPasswordField({
                 {...field}
                 type="password"
                 toggle={true}
-                placeholder="Enter new password..."
+                placeholder="输入新密码…"
                 autoFocus={autoFocus}
                 autoComplete="new-password"
               />
@@ -888,7 +886,7 @@ function ConfirmPasswordField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Confirm password"
+            label="确认密码"
             variant={fieldVariant}
             tooltip={descriptions.confirmPassword}
           >
@@ -897,7 +895,7 @@ function ConfirmPasswordField({
                 {...field}
                 type="password"
                 toggle={true}
-                placeholder="Confirm new password..."
+                placeholder="再次输入新密码…"
                 autoFocus={autoFocus}
                 autoComplete="new-password"
               />
@@ -956,7 +954,7 @@ function InvitesField({
         onClick={() => append(emptyInvite(currentPermissions))}
         className="text-content-muted"
       >
-        + Add teammate
+        + 添加团队成员
       </Button>
     </div>
   )
@@ -994,7 +992,7 @@ function InviteRow({
           render={({ field }) => (
             <FormItem>
               <Forms.Field.Header
-                label="Email"
+                label="电子邮箱"
                 variant={fieldVariant}
                 tooltip={descriptions.email}
               >
@@ -1002,7 +1000,7 @@ function InviteRow({
                   <Input
                     {...field}
                     type="email"
-                    placeholder="Enter email..."
+                    placeholder="输入邮箱…"
                     autoComplete="off"
                   />
                 </FormControl>
@@ -1018,7 +1016,7 @@ function InviteRow({
           render={({ field }) => (
             <FormItem>
               <Forms.Field.Header
-                label="Role"
+                label="角色"
                 variant={fieldVariant}
                 tooltip={descriptions.role}
               >
@@ -1043,7 +1041,7 @@ function InviteRow({
                     }}
                   >
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select a role" />
+                      <SelectValue placeholder="请选择角色" />
                     </SelectTrigger>
                     <SelectContent>
                       {InternalRoles.map((internalRole) => (
@@ -1070,7 +1068,7 @@ function InviteRow({
           render={({ field }) => (
             <FormItem>
               <Forms.Field.Header
-                label="First name"
+                label="名"
                 variant={fieldVariant}
                 tooltip={descriptions.firstName}
                 optional
@@ -1079,7 +1077,7 @@ function InviteRow({
                   <Input
                     {...field}
                     value={field.value ?? ""}
-                    placeholder="Enter first name..."
+                    placeholder="输入名…"
                     autoComplete="off"
                   />
                 </FormControl>
@@ -1095,7 +1093,7 @@ function InviteRow({
           render={({ field }) => (
             <FormItem>
               <Forms.Field.Header
-                label="Last name"
+                label="姓"
                 variant={fieldVariant}
                 tooltip={descriptions.lastName}
                 optional
@@ -1104,7 +1102,7 @@ function InviteRow({
                   <Input
                     {...field}
                     value={field.value ?? ""}
-                    placeholder="Enter last name..."
+                    placeholder="输入姓…"
                     autoComplete="off"
                   />
                 </FormControl>
@@ -1131,15 +1129,13 @@ function InviteRow({
               return (
                 <FormItem>
                   <Forms.Field.Header
-                    label="Permissions"
+                    label="权限"
                     variant={fieldVariant}
                     tooltip={descriptions.permissions}
                     warning={
                       missingPortalPermissions.length > 0 ? (
                         <>
-                          <div>
-                            Missing some permissions required for Portal access:
-                          </div>
+                          <div>缺少进入管理后台所需的部分权限。</div>
                           <ul className="mt-1 list-disc pl-4">
                             {missingPortalPermissions.map((p) => (
                               <li key={p}>{p}</li>

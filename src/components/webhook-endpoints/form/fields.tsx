@@ -200,7 +200,7 @@ function SubscriptionsField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Subscriptions"
+            label="订阅"
             variant={fieldVariant}
             tooltip={descriptions.subscriptions}
           >
@@ -213,7 +213,7 @@ function SubscriptionsField({
                   value: event,
                 }))}
                 includeWildcard
-                placeholder="Select events..."
+                placeholder="选择事件…"
                 autoFocus={autoFocus}
               />
             </FormControl>
@@ -243,7 +243,7 @@ function SignatureAlgorithmField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Signature algorithm"
+            label="签名算法"
             variant={fieldVariant}
             tooltip={descriptions.signatureAlgorithm}
           >
@@ -257,7 +257,7 @@ function SignatureAlgorithmField({
                   data-invalid={!!fieldState.error}
                   autoFocus={autoFocus}
                 >
-                  <SelectValue placeholder="Select algorithm..." />
+                  <SelectValue placeholder="选择算法…" />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
@@ -294,7 +294,7 @@ function ApiVersionField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="API version"
+            label="API 版本"
             variant={fieldVariant}
             tooltip={descriptions.apiVersion}
           >
@@ -308,7 +308,7 @@ function ApiVersionField({
                   data-invalid={!!fieldState.error}
                   autoFocus={autoFocus}
                 >
-                  <SelectValue placeholder="Select version..." />
+                  <SelectValue placeholder="选择版本…" />
                 </SelectTrigger>
               </FormControl>
               <SelectContent>
@@ -355,7 +355,7 @@ function ProductField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Product"
+            label="产品"
             variant={fieldVariant}
             optional
             tooltip={descriptions.product}

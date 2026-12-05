@@ -44,7 +44,7 @@ export default function CreateEnvironmentForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Environments.CreateValues) => {
       await createEnvironment.mutateAsync(values)
-      toast({ message: "Environment created", variant: "success" })
+      toast({ message: "已创建环境", variant: "success" })
     },
     [createEnvironment],
   )
@@ -59,18 +59,18 @@ export default function CreateEnvironmentForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createEnvironment.isPending}
-          errorMessage="Failed to create environment"
+          errorMessage="环境创建失败"
           description={
             <BadgeGroup prefix="Creating a new" suffix="environment">
               {selectedStrategy === IsolationStrategy.Isolated ? (
                 <BadgeGroupItem>
                   <GlobeLock />
-                  Isolated
+                  隔离
                 </BadgeGroupItem>
               ) : (
                 <BadgeGroupItem>
                   <Globe />
-                  Shared
+                  共享
                 </BadgeGroupItem>
               )}
             </BadgeGroup>
@@ -80,7 +80,7 @@ export default function CreateEnvironmentForm({
             crumb="Isolation strategy"
             fields={["isolationStrategy"]}
           >
-            <Forms.Field.CardSelector title="Isolation strategy">
+            <Forms.Field.CardSelector title="隔离策略">
               <Environments.Form.Fields
                 schema="create"
                 include={["isolationStrategy"]}
@@ -110,7 +110,7 @@ export default function CreateEnvironmentForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Environment attributes">
+            <Forms.Section.Card title="环境属性">
               <Environments.Form.Fields
                 schema="create"
                 include={["code"]}

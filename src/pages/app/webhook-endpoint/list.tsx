@@ -36,7 +36,7 @@ export default function WebhookEndpointsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Webhook Endpoints">
+      <PageHeader title="Webhook 端点">
         <Can permission="webhook-endpoint.create">
           <Button size="sm" disabled={isLoading} onClick={() => setOpen(true)}>
             新建Webhook 端点

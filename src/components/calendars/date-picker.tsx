@@ -69,14 +69,14 @@ export default function DatePickerCalendar({
           onClick={handleCancel}
           className="flex-1 rounded-sm text-sm"
         >
-          Cancel
+          取消
         </Button>
         <Button
           size="sm"
           onClick={handleApply}
           className="flex-1 rounded-sm text-sm"
         >
-          Apply
+          应用
         </Button>
       </div>
     </div>

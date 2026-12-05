@@ -71,7 +71,7 @@ export default function BillingPage() {
 
       window.location.href = url
     } catch {
-      toast({ message: "Unable to open billing portal.", variant: "error" })
+      toast({ message: "无法打开账单门户。", variant: "error" })
     }
   }
 
@@ -80,28 +80,28 @@ export default function BillingPage() {
       await cancelSubscription.mutateAsync()
 
       toast({
-        message: "Subscription cancellation scheduled.",
+        message: "已安排取消订阅。",
         variant: "success",
       })
       setConfirmingCancel(false)
     } catch {
-      toast({ message: "Unable to cancel subscription.", variant: "error" })
+      toast({ message: "无法取消订阅。", variant: "error" })
     }
   }
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Billing" />
+      <PageHeader title="账单" />
 
       <ScrollArea className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex flex-col px-4 py-4 md:px-10 md:py-8">
           <div className="grid w-full max-w-5xl grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-[1fr_2fr]">
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Current Plan
+                当前方案
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Overview of your current subscription and plan limits.
+                查看当前订阅和方案限额。
               </p>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
@@ -116,25 +116,25 @@ export default function BillingPage() {
                 ) : (
                   <>
                     <Attribute.Field
-                      label="Name"
+                      label="名称"
                       variant="none"
                       value={
                         <Attribute.Value
                           type="raw"
                           value={plan?.attributes.name ?? null}
-                          emptyLabel="Not set"
+                          emptyLabel="未设置"
                           tooltip={PlanAttributeDescriptions.name}
                         />
                       }
                     />
                     <Attribute.Field
-                      label="Status"
+                      label="状态"
                       variant="none"
                       value={
                         <Attribute.Value
                           type="raw"
                           value={state ? BillingStateLabels[state] : null}
-                          emptyLabel="Not set"
+                          emptyLabel="未设置"
                           tooltip={
                             state
                               ? BillingStateDescriptions[state]
@@ -144,13 +144,13 @@ export default function BillingPage() {
                       }
                     />
                     <Attribute.Field
-                      label="Billing Period"
+                      label="账单周期"
                       variant="none"
                       value={
                         <Attribute.Value
                           type="raw"
                           value={billingPeriod}
-                          emptyLabel="Not set"
+                          emptyLabel="未设置"
                           tooltip={
                             BillingAttributeDescriptions.subscriptionPeriodEnd
                           }
@@ -158,7 +158,7 @@ export default function BillingPage() {
                       }
                     />
                     <Attribute.Field
-                      label="Price"
+                      label="价格"
                       variant="none"
                       value={
                         <Attribute.Value
@@ -172,7 +172,7 @@ export default function BillingPage() {
                       }
                     />
                     <Attribute.Field
-                      label="API requests per day"
+                      label="每日 API 请求次数"
                       variant="none"
                       value={
                         <Attribute.Value
@@ -182,13 +182,13 @@ export default function BillingPage() {
                               ? String(plan.attributes.maxReqs)
                               : null
                           }
-                          emptyLabel="Unlimited"
+                          emptyLabel="不限"
                           tooltip={PlanAttributeDescriptions.maxReqs}
                         />
                       }
                     />
                     <Attribute.Field
-                      label="License user limit"
+                      label="卡密用户上限"
                       variant="none"
                       value={
                         <Attribute.Value
@@ -198,13 +198,13 @@ export default function BillingPage() {
                               ? String(plan.attributes.maxUsers)
                               : null
                           }
-                          emptyLabel="Unlimited"
+                          emptyLabel="不限"
                           tooltip={PlanAttributeDescriptions.maxUsers}
                         />
                       }
                     />
                     <Attribute.Field
-                      label="Product limit"
+                      label="产品限额"
                       variant="none"
                       value={
                         <Attribute.Value
@@ -214,13 +214,13 @@ export default function BillingPage() {
                               ? String(plan.attributes.maxProducts)
                               : null
                           }
-                          emptyLabel="Unlimited"
+                          emptyLabel="不限"
                           tooltip={PlanAttributeDescriptions.maxProducts}
                         />
                       }
                     />
                     <Attribute.Field
-                      label="Policy limit"
+                      label="策略限额"
                       variant="none"
                       value={
                         <Attribute.Value
@@ -230,13 +230,13 @@ export default function BillingPage() {
                               ? String(plan.attributes.maxPolicies)
                               : null
                           }
-                          emptyLabel="Unlimited"
+                          emptyLabel="不限"
                           tooltip={PlanAttributeDescriptions.maxPolicies}
                         />
                       }
                     />
                     <Attribute.Field
-                      label="Admin limit"
+                      label="管理员上限"
                       variant="none"
                       value={
                         <Attribute.Value
@@ -246,7 +246,7 @@ export default function BillingPage() {
                               ? String(plan.attributes.maxAdmins)
                               : null
                           }
-                          emptyLabel="Unlimited"
+                          emptyLabel="不限"
                           tooltip={PlanAttributeDescriptions.maxAdmins}
                         />
                       }
@@ -258,7 +258,7 @@ export default function BillingPage() {
 
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Billing
+                账单
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
                 Change plans, add or edit payment methods, edit your address,
@@ -274,14 +274,14 @@ export default function BillingPage() {
                     disabled={manageSubscription.isPending}
                   >
                     <ExternalLink className="size-4" />
-                    Open Billing Portal
+                    打开账单门户
                   </Button>
                   {isCanceling ? (
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <span tabIndex={0} className="rounded-md">
                           <Button variant="destructive" size="sm" disabled>
-                            Cancel Subscription
+                            取消订阅
                           </Button>
                         </span>
                       </TooltipTrigger>
@@ -298,7 +298,7 @@ export default function BillingPage() {
                       onClick={() => setConfirmingCancel(true)}
                       disabled={cancelSubscription.isPending}
                     >
-                      Cancel Subscription
+                      取消订阅
                     </Button>
                   )}
                 </div>
@@ -312,9 +312,9 @@ export default function BillingPage() {
         open={confirmingCancel}
         onClose={() => setConfirmingCancel(false)}
         onConfirm={handleCancelSubscription}
-        title="Cancel subscription"
+        title="取消订阅"
         description={`You are canceling your account's subscription. All API access will be disabled after your current subscription period ends on ${periodEndLabel}.`}
-        label="Cancel Subscription"
+        label="取消订阅"
         variant="destructive"
         confirmText="cancel"
         disabled={cancelSubscription.isPending}

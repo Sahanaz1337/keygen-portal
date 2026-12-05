@@ -126,7 +126,7 @@ function PidField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Process ID (PID)"
+            label="进程 ID（PID）"
             variant={fieldVariant}
             tooltip={descriptions.pid}
           >
@@ -138,7 +138,7 @@ function PidField({
                       {...field}
                       value={field.value || ""}
                       variant={titleVariant ? "title" : "default"}
-                      placeholder="Enter process pid..."
+                      placeholder="输入进程 PID…"
                       className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                       autoFocus={!field.value}
                       autoComplete="off"
@@ -164,7 +164,7 @@ function PidField({
                 <Input
                   {...field}
                   value={field.value || ""}
-                  placeholder="Enter process pid..."
+                  placeholder="输入进程 PID…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -201,7 +201,7 @@ function MachineIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Machine"
+            label="设备"
             variant={fieldVariant}
             tooltip={descriptions.machine}
           >

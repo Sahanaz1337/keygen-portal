@@ -23,7 +23,7 @@ export default function AllAttributes({
   return (
     <AttributeGroup
       machine={machine}
-      title="Attributes"
+      title="属性"
       keys={keys}
       className={className}
     />

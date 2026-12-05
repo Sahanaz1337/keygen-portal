@@ -44,7 +44,7 @@ export default function EditComponentForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Components.UpdateValues) => {
       await updateComponent.mutateAsync(values)
-      toast({ message: "Component updated", variant: "success" })
+      toast({ message: "已更新组件", variant: "success" })
     },
     [updateComponent],
   )
@@ -55,11 +55,11 @@ export default function EditComponentForm({
         <Forms.Layout.Sheet
           title="编辑组件"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update component"
+          errorMessage="组件更新失败"
           isPending={updateComponent.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Components.Form.Fields
                 schema="edit"

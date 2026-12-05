@@ -31,48 +31,48 @@ import NumberInput from "@/components/number-input"
 type Unit = { key: string; label: string; seconds: number | null }
 
 const DEFAULT_UNITS: Unit[] = [
-  { key: "unlimited", label: "Unlimited", seconds: null },
-  { key: "seconds", label: "Seconds", seconds: 1 },
-  { key: "minutes", label: "Minutes", seconds: SECONDS_PER_MINUTE },
-  { key: "hours", label: "Hours", seconds: SECONDS_PER_HOUR },
-  { key: "days", label: "Days", seconds: SECONDS_PER_DAY },
-  { key: "weeks", label: "Weeks", seconds: SECONDS_PER_WEEK },
-  { key: "months", label: "Months", seconds: SECONDS_PER_MONTH },
-  { key: "years", label: "Years", seconds: SECONDS_PER_YEAR },
+  { key: "unlimited", label: "不限", seconds: null },
+  { key: "seconds", label: "秒", seconds: 1 },
+  { key: "minutes", label: "分钟", seconds: SECONDS_PER_MINUTE },
+  { key: "hours", label: "小时", seconds: SECONDS_PER_HOUR },
+  { key: "days", label: "天", seconds: SECONDS_PER_DAY },
+  { key: "weeks", label: "周", seconds: SECONDS_PER_WEEK },
+  { key: "months", label: "月", seconds: SECONDS_PER_MONTH },
+  { key: "years", label: "年", seconds: SECONDS_PER_YEAR },
 ]
 
 type Preset = { label: string; seconds: number | null }
 
 const DEFAULT_PRESETS: Preset[] = [
-  { seconds: null, label: "Unlimited" },
+  { seconds: null, label: "不限" },
 
-  { seconds: SECONDS_PER_DAY * 1, label: "1 Day" },
-  { seconds: SECONDS_PER_DAY * 2, label: "2 Days" },
-  { seconds: SECONDS_PER_DAY * 3, label: "3 Days" },
-  { seconds: SECONDS_PER_DAY * 4, label: "4 Days" },
-  { seconds: SECONDS_PER_DAY * 5, label: "5 Days" },
+  { seconds: SECONDS_PER_DAY * 1, label: "1 天" },
+  { seconds: SECONDS_PER_DAY * 2, label: "2 天" },
+  { seconds: SECONDS_PER_DAY * 3, label: "3 天" },
+  { seconds: SECONDS_PER_DAY * 4, label: "4 天" },
+  { seconds: SECONDS_PER_DAY * 5, label: "5 天" },
 
-  { seconds: SECONDS_PER_WEEK * 1, label: "1 Week" },
-  { seconds: SECONDS_PER_WEEK * 2, label: "2 Weeks" },
-  { seconds: SECONDS_PER_WEEK * 3, label: "3 Weeks" },
-  { seconds: SECONDS_PER_WEEK * 4, label: "4 Weeks" },
-  { seconds: SECONDS_PER_WEEK * 5, label: "5 Weeks" },
+  { seconds: SECONDS_PER_WEEK * 1, label: "1 周" },
+  { seconds: SECONDS_PER_WEEK * 2, label: "2 周" },
+  { seconds: SECONDS_PER_WEEK * 3, label: "3 周" },
+  { seconds: SECONDS_PER_WEEK * 4, label: "4 周" },
+  { seconds: SECONDS_PER_WEEK * 5, label: "5 周" },
 
-  { seconds: SECONDS_PER_MONTH * 1, label: "1 Month" },
-  { seconds: SECONDS_PER_MONTH + SECONDS_PER_DAY * 1, label: "31 Days" },
-  { seconds: SECONDS_PER_MONTH + SECONDS_PER_DAY * 2, label: "32 Days" },
+  { seconds: SECONDS_PER_MONTH * 1, label: "1 个月" },
+  { seconds: SECONDS_PER_MONTH + SECONDS_PER_DAY * 1, label: "31 天" },
+  { seconds: SECONDS_PER_MONTH + SECONDS_PER_DAY * 2, label: "32 天" },
 
-  { seconds: SECONDS_PER_MONTH * 2, label: "2 Months" },
-  { seconds: SECONDS_PER_MONTH * 3, label: "3 Months" },
-  { seconds: SECONDS_PER_MONTH * 4, label: "4 Months" },
-  { seconds: SECONDS_PER_MONTH * 5, label: "5 Months" },
-  { seconds: SECONDS_PER_MONTH * 6, label: "6 Months" },
-  { seconds: SECONDS_PER_MONTH * 9, label: "9 Months" },
-  { seconds: SECONDS_PER_MONTH * 13, label: "13 Months" },
+  { seconds: SECONDS_PER_MONTH * 2, label: "2 个月" },
+  { seconds: SECONDS_PER_MONTH * 3, label: "3 个月" },
+  { seconds: SECONDS_PER_MONTH * 4, label: "4 个月" },
+  { seconds: SECONDS_PER_MONTH * 5, label: "5 个月" },
+  { seconds: SECONDS_PER_MONTH * 6, label: "6 个月" },
+  { seconds: SECONDS_PER_MONTH * 9, label: "9 个月" },
+  { seconds: SECONDS_PER_MONTH * 13, label: "13 个月" },
 
-  { seconds: SECONDS_PER_YEAR * 1, label: "1 Year" },
-  { seconds: SECONDS_PER_YEAR * 2, label: "2 Years" },
-  { seconds: SECONDS_PER_YEAR * 3, label: "3 Years" },
+  { seconds: SECONDS_PER_YEAR * 1, label: "1 年" },
+  { seconds: SECONDS_PER_YEAR * 2, label: "2 年" },
+  { seconds: SECONDS_PER_YEAR * 3, label: "3 年" },
 ]
 
 function selectUnit(
@@ -261,7 +261,7 @@ export default function DurationInput({
           >
             <ScrollArea type="always" className="h-64">
               <label className="ml-1 font-owners-text text-sm font-medium text-content-subdued">
-                Presets
+                预设
               </label>
               <ul>
                 {availablePresets.map((p) => (

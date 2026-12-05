@@ -36,12 +36,12 @@ export default function ArtifactUploadDialog({
       try {
         await uploadFile(url, selected, setProgress)
         setProgress(100)
-        toast({ message: "File uploaded successfully", variant: "success" })
+        toast({ message: "文件上传成功", variant: "success" })
       } catch (e) {
         const message = e instanceof Error ? e.message : "Upload failed"
         setError(message)
         toast({
-          message: "Failed to upload artifact",
+          message: "上传发行文件失败",
           description: message,
           variant: "error",
         })
@@ -56,7 +56,7 @@ export default function ArtifactUploadDialog({
       onOpenChange={(next) => {
         if (!next) onClose()
       }}
-      title="Upload artifact file"
+      title="上传发行文件"
       warning="The artifact will not be available to download until after a file has been uploaded."
       acknowledgment="I understand and/or I have uploaded a file."
       isAcknowledged={uploaded}
@@ -67,9 +67,7 @@ export default function ArtifactUploadDialog({
             {file ? (
               file.name
             ) : (
-              <span className="text-content-subdued italic">
-                No file selected.
-              </span>
+              <span className="text-content-subdued italic">未选择文件。</span>
             )}
           </span>
           <Button
@@ -80,7 +78,7 @@ export default function ArtifactUploadDialog({
             disabled={uploading}
           >
             <Upload />
-            Choose file
+            选择文件
           </Button>
           <input
             ref={fileInputRef}
@@ -116,7 +114,7 @@ export default function ArtifactUploadDialog({
                 ? error
                 : progress < 100
                   ? `Uploading... ${progress}%`
-                  : "Upload complete"}
+                  : "上传完成"}
             </span>
           </div>
         )}

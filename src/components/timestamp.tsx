@@ -166,7 +166,7 @@ export function TimestampPopover({
         <Button
           variant="ghost"
           size="icon"
-          title="Copy UTC timestamp"
+          title="复制 UTC 时间戳"
           onClick={async (e) => {
             e.stopPropagation() // prevent click from propagating, e.g. selecting a table row
             await copyToClipboard(value)

@@ -138,7 +138,7 @@ function NameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Package name"
+            label="软件包名称"
             variant={fieldVariant}
             tooltip={descriptions.name}
           >
@@ -148,7 +148,7 @@ function NameField({
                   {...field}
                   value={field.value ?? ""}
                   variant="title"
-                  placeholder="Enter package name..."
+                  placeholder="输入软件包名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? (field.value ?? "").length === 0}
                   autoComplete="off"
@@ -157,7 +157,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="Enter package name..."
+                  placeholder="输入软件包名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -189,7 +189,7 @@ function KeyField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Key"
+            label="卡密"
             variant={fieldVariant}
             tooltip={descriptions.key}
           >
@@ -197,7 +197,7 @@ function KeyField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="e.g. my-package"
+                placeholder="例如 my-package"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -314,7 +314,7 @@ function ProductIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Product"
+            label="产品"
             variant={fieldVariant}
             tooltip={descriptions.product}
           >

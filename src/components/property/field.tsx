@@ -61,7 +61,7 @@ export default function PropertyField({
   contentClassName,
   suffix,
   isEmpty = defaultIsEmpty,
-  emptyLabel = "Not set",
+  emptyLabel = "未设置",
   className,
 }: PropertyFieldProps): React.ReactElement {
   switch (type) {

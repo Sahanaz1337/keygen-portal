@@ -49,12 +49,12 @@ import GuardModal from "@/components/guard-modal"
 import DurationInput from "@/components/duration-input"
 
 const INCLUDE_OPTIONS = [
-  { value: "entitlements", label: "Entitlements" },
-  { value: "product", label: "Product" },
-  { value: "policy", label: "Policy" },
-  { value: "group", label: "Group" },
-  { value: "owner", label: "Owner" },
-  { value: "users", label: "Users" },
+  { value: "entitlements", label: "权益" },
+  { value: "product", label: "产品" },
+  { value: "policy", label: "授权策略" },
+  { value: "group", label: "分组" },
+  { value: "owner", label: "所有者" },
+  { value: "users", label: "用户" },
 ]
 
 interface CheckOutLicenseFormProps {
@@ -120,7 +120,7 @@ export default function CheckOutLicenseForm({
           },
           onError: () => {
             toast({
-              message: "Failed to check out license",
+              message: "卡密签出失败",
               variant: "error",
             })
           },
@@ -155,30 +155,30 @@ export default function CheckOutLicenseForm({
             onSubmit={handleCheckOut}
             autoClose={false}
             isPending={checkOutLicense.isPending}
-            submitLabel="Checkout license"
-            description="Checking out a license"
+            submitLabel="签出卡密文件"
+            description="正在签出卡密文件"
           >
             <Forms.Section.Step
               crumb="Include relationships"
               fields={["include"]}
             >
-              <Forms.Section.Card title="Relationships">
+              <Forms.Section.Card title="关联信息">
                 <FormField
                   control={form.control}
                   name="include"
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Relationships"
+                        label="关联信息"
                         variant="stacking"
-                        tooltip="Select the resource relationships to include in the license file, if any."
+                        tooltip="选择需要写入卡密文件的资源关联项。"
                       >
                         <FormControl>
                           <MultiSelect
                             value={field.value ?? []}
                             onChange={(value) => field.onChange(value ?? [])}
                             options={INCLUDE_OPTIONS}
-                            placeholder="Select relationships..."
+                            placeholder="选择关联项…"
                           />
                         </FormControl>
                       </Forms.Field.Header>
@@ -193,7 +193,7 @@ export default function CheckOutLicenseForm({
               crumb="Time to live"
               fields={["ttlMode", "ttl"]}
             >
-              <Forms.Section.Card title="Time to live">
+              <Forms.Section.Card title="有效时长">
                 <FormField
                   control={form.control}
                   name="ttlMode"
@@ -243,9 +243,9 @@ export default function CheckOutLicenseForm({
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Duration"
+                        label="时长"
                         variant="stacking"
-                        tooltip="Set a custom TTL duration for the license file."
+                        tooltip="设置卡密文件的自定义有效时长。"
                       >
                         <FormControl>
                           <DurationInput
@@ -268,16 +268,16 @@ export default function CheckOutLicenseForm({
               crumb="Additional configuration"
               fields={["encrypt", "algorithm"]}
             >
-              <Forms.Section.Card title="Additional options">
+              <Forms.Section.Card title="附加选项">
                 <FormField
                   control={form.control}
                   name="encryptEnabled"
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Encrypt the license file"
+                        label="加密卡密文件"
                         variant="inline"
-                        tooltip="Encryption adds another layer of security to your offline licensing system."
+                        tooltip="加密可以进一步保护离线授权。"
                       >
                         <FormControl>
                           <Checkbox
@@ -296,9 +296,9 @@ export default function CheckOutLicenseForm({
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Signing algorithm"
+                        label="签名算法"
                         variant="stacking"
-                        tooltip="The cryptographic algorithm used to sign the license file."
+                        tooltip="为卡密文件签名的密码算法。"
                       >
                         <FormControl>
                           <Select
@@ -325,33 +325,26 @@ export default function CheckOutLicenseForm({
               </Forms.Section.Card>
 
               <div className="space-y-2 px-8 text-sm text-content-subdued">
-                <p>
-                  Checking out a license will generate a License File, which can
-                  be decoded and used in offline/air-gap environments.
-                </p>
+                <p>签出会生成卡密文件，可解码后在离线或隔离环境使用。</p>
                 <ul className="list-inside list-disc space-y-2">
                   <li>
                     You're currently checking out an{" "}
-                    {encryptEnabled ? "encrypted" : "unencrypted"} license file,
-                    signed with{" "}
+                    {encryptEnabled ? "已加密" : "未加密"} 卡密文件，签名算法为{" "}
                     {SigningAlgorithmLabels[algorithm as SigningAlgorithm] ??
                       algorithm}
                     {encryptEnabled && " and encrypted with AES-256-GCM"}.
                   </li>
                   {include.length > 0 && (
-                    <li>
-                      The following relationships will be included in the
-                      license file: {include.join(", ")}.
-                    </li>
+                    <li>卡密文件将包含以下关联项。 {include.join(", ")}.</li>
                   )}
                   <li>
                     {ttlMode === TtlMode.Custom
                       ? `The license file has a TTL of ${formatTtlLabel(ttl)}.`
                       : ttlMode === TtlMode.Expiry
-                        ? "The license file's TTL matches the license expiry."
+                        ? "卡密文件的有效期与卡密到期时间一致。"
                         : ttlMode === TtlMode.None
-                          ? "The license file has no TTL."
-                          : "It has the default TTL of 30 days."}
+                          ? "卡密文件永久有效。"
+                          : "默认有效期为 30 天。"}
                   </li>
                 </ul>
               </div>
@@ -364,13 +357,13 @@ export default function CheckOutLicenseForm({
         <GuardModal
           open={open}
           onOpenChange={handleOpenChange}
-          title="Checkout summary"
+          title="签出摘要"
           warning={
             "Once this modal is closed, the license file cannot be read again.\nPlease download the file and store it in a safe location before continuing."
           }
           acknowledgment="I understand and/or I have downloaded or copied the license file."
           action={{
-            label: "Download file",
+            label: "下载文件",
             onClick: () => downloadBlob(certificate, `license-${id}.lic`),
           }}
         >

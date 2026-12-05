@@ -123,7 +123,7 @@ export default function ArtifactDetails() {
     deleteArtifact.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "Artifact deleted",
+          message: "已删除发行文件",
           variant: "success",
         })
         await back()
@@ -141,7 +141,7 @@ export default function ArtifactDetails() {
       await openDownloadUrl(() => downloadArtifact.mutateAsync())
     } catch (e) {
       toast({
-        message: "Failed to download artifact",
+        message: "下载发行文件失败",
         description: e instanceof Error ? e.message : undefined,
         variant: "error",
       })
@@ -162,7 +162,7 @@ export default function ArtifactDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Artifacts
+                  发行文件
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -197,7 +197,7 @@ export default function ArtifactDetails() {
                       onClick={handleDownloadArtifact}
                       className="pb-2 text-base"
                     >
-                      Download
+                      下载
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </>
@@ -210,7 +210,7 @@ export default function ArtifactDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                 </Can>
@@ -222,7 +222,7 @@ export default function ArtifactDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 </Can>
               </DropdownMenuContent>
@@ -235,7 +235,7 @@ export default function ArtifactDetails() {
                   disabled={downloadArtifact.isPending}
                   onClick={handleDownloadArtifact}
                 >
-                  Download
+                  下载
                 </Button>
               )}
               <Can permission="artifact.update">
@@ -244,7 +244,7 @@ export default function ArtifactDetails() {
                   disabled={isLoading}
                   onClick={() => toggleOpen("edit", true)}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="artifact.delete">
@@ -253,7 +253,7 @@ export default function ArtifactDetails() {
                   disabled={isLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -292,7 +292,7 @@ export default function ArtifactDetails() {
               </div>
               <div className="mt-2 flex h-4 items-center text-sm text-content-subdued">
                 <Tag className="mr-2 size-4 pt-0.5" />
-                <span>Release:</span>
+                <span>版本</span>
                 {release ? (
                   <GoToButton
                     path="/$accountId/app/releases/$id"
@@ -309,49 +309,49 @@ export default function ArtifactDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Attributes">
+                <CollapsibleCard title="属性">
                   <div className="md:grid md:grid-cols-2 md:gap-x-6 md:divide-x md:divide-dashed">
                     <div className="space-y-4 md:pr-3">
                       <Attribute.Field
-                        label="Filetype"
+                        label="文件类型"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="string"
                             value={artifact.attributes.filetype}
                             tooltip={ArtifactAttributeDescriptions.filetype}
-                            emptyLabel="Not set"
+                            emptyLabel="未设置"
                           />
                         }
                       />
                       <Attribute.Field
-                        label="Platform"
+                        label="平台"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="string"
                             value={artifact.attributes.platform}
                             tooltip={ArtifactAttributeDescriptions.platform}
-                            emptyLabel="Not set"
+                            emptyLabel="未设置"
                           />
                         }
                       />
                       <Attribute.Field
-                        label="Signature"
+                        label="签名"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="string"
                             value={artifact.attributes.signature}
                             tooltip={ArtifactAttributeDescriptions.signature}
-                            emptyLabel="Not set"
+                            emptyLabel="未设置"
                           />
                         }
                       />
                     </div>
                     <div className="mt-4 space-y-4 md:mt-0 md:pl-3">
                       <Attribute.Field
-                        label="Filesize"
+                        label="文件大小"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -362,26 +362,26 @@ export default function ArtifactDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Architecture"
+                        label="架构"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="string"
                             value={artifact.attributes.arch}
                             tooltip={ArtifactAttributeDescriptions.arch}
-                            emptyLabel="Not set"
+                            emptyLabel="未设置"
                           />
                         }
                       />
                       <Attribute.Field
-                        label="Checksum"
+                        label="校验和"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="string"
                             value={artifact.attributes.checksum}
                             tooltip={ArtifactAttributeDescriptions.checksum}
-                            emptyLabel="Not set"
+                            emptyLabel="未设置"
                           />
                         }
                       />
@@ -389,21 +389,21 @@ export default function ArtifactDetails() {
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联信息">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={artifact.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Release"
+                      label="版本"
                       value={
                         <ResourceLink
                           linkage={artifact.relationships.release?.data}
@@ -413,23 +413,23 @@ export default function ArtifactDetails() {
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={artifact} />
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard title="Properties" contentClass="space-y-2">
+                  <CollapsibleCard title="基本信息" contentClass="space-y-2">
                     {artifact ? (
                       <>
                         <Property.Field
                           icon={SquarePlus}
-                          label="Created at"
+                          label="创建时间"
                           type="date"
                           value={artifact.attributes.created}
                         />
                         <Property.Field
                           icon={SquarePen}
-                          label="Updated at"
+                          label="更新时间"
                           type="date"
                           value={artifact.attributes.updated}
                         />
@@ -445,7 +445,7 @@ export default function ArtifactDetails() {
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "artifact", id } }}
@@ -460,7 +460,7 @@ export default function ArtifactDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看全部属性
                   </Button>
                 )}
               </div>
@@ -490,8 +490,8 @@ export default function ArtifactDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概览", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -499,16 +499,16 @@ export default function ArtifactDetails() {
               <TabsContent value="overview" className="space-y-4 p-4">
                 {artifact ? (
                   <>
-                    <Property.Section title="Properties">
+                    <Property.Section title="基本信息">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建时间"
                         type="date"
                         value={artifact.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新时间"
                         type="date"
                         value={artifact.attributes.updated}
                       />
@@ -540,7 +540,7 @@ export default function ArtifactDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看全部属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -554,12 +554,12 @@ export default function ArtifactDetails() {
 
       <ConfirmationModal
         title={`Delete ${artifact?.attributes.filename}`}
-        description="Are you sure you want to delete this artifact? This action is irreversible."
+        description="确定删除此发行文件吗？此操作无法撤销。"
         open={open.delete}
         disabled={deleteArtifact.isPending}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeleteArtifact}
-        label="Delete"
+        label="删除"
         variant="destructive"
         confirmText="delete artifact"
       />

@@ -43,7 +43,7 @@ export default function ArtifactsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Artifacts">
+      <PageHeader title="发行文件">
         <Can permission="artifact.create">
           <Button
             size="sm"

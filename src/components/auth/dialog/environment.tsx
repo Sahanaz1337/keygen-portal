@@ -31,10 +31,8 @@ export default function EnvironmentDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="p-0">
         <DialogHeader className="gap-1 border-b border-accent p-4 text-start">
-          <DialogTitle className="sr-only text-base">Environment</DialogTitle>
-          <DialogDescription>
-            登录指定环境
-          </DialogDescription>
+          <DialogTitle className="sr-only text-base">环境</DialogTitle>
+          <DialogDescription>登录指定环境</DialogDescription>
         </DialogHeader>
         <EnvironmentForm onDone={() => onOpenChange(false)} />
       </DialogContent>
@@ -73,14 +71,11 @@ function EnvironmentForm({ onDone }: { onDone: () => void }) {
         <div className="flex flex-col gap-4 p-4">
           <Auth.Form.Fields include={["environment"]} autoFocus="environment" />
           <Notice>
-            <p>
-              Environment codes are case-sensitive. If you are unsure of your
-              environment code or ID, please check with your administrator.
-            </p>
+            <p>环境代码区分大小写。若不确定环境代码或 ID，请咨询管理员。</p>
           </Notice>
         </div>
         <DialogFooter className="gap-4 border-t border-accent p-4">
-          <Button type="submit">Switch</Button>
+          <Button type="submit">切换</Button>
         </DialogFooter>
       </form>
     </Forms.Provider>

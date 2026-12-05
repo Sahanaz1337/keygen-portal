@@ -46,7 +46,7 @@ export default function PolicyOnboardingForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Policies.CreateValues) => {
       await createPolicy.mutateAsync(values)
-      toast({ message: "Policy created", variant: "success" })
+      toast({ message: "已创建授权策略", variant: "success" })
       fathom.track("onboarding: policy completed")
     },
     [createPolicy],
@@ -58,9 +58,9 @@ export default function PolicyOnboardingForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createPolicy.isPending}
-          description="Creating a new policy"
-          errorMessage="Failed to create policy"
-          submitLabel="Submit"
+          description="新建授权策略"
+          errorMessage="授权策略创建失败"
+          submitLabel="提交"
           className="md:h-[56vh]!"
         >
           <Forms.Section.Step
@@ -91,7 +91,7 @@ export default function PolicyOnboardingForm({
                 />
               </Forms.Field.Title>
 
-              <Forms.Section.Card title="Policy attributes">
+              <Forms.Section.Card title="授权策略属性">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Policies.Form.Fields
@@ -101,8 +101,7 @@ export default function PolicyOnboardingForm({
                     />
                     <Notice className="max-w-3xl">
                       <Notice.Description>
-                        This should be the product you created in the previous
-                        step.
+                        选择上一步创建的产品。
                       </Notice.Description>
                     </Notice>
                   </Forms.Section.Column>
@@ -114,8 +113,7 @@ export default function PolicyOnboardingForm({
                     />
                     <Notice className="max-w-3xl">
                       <Notice.Description>
-                        Licenses that implement this policy will be valid for
-                        the duration you specify.
+                        使用此策略的卡密将在指定时长内有效。
                       </Notice.Description>
                     </Notice>
                   </Forms.Section.Column>

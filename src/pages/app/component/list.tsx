@@ -43,7 +43,7 @@ export default function ComponentsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Components">
+      <PageHeader title="组件">
         <Can permission="component.create">
           <Button
             size="sm"

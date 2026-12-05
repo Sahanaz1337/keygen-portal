@@ -4,7 +4,7 @@ import { Separator } from "@/components/ui/separator"
 export default function PolicyFieldsSkeleton(): React.ReactElement {
   return (
     <div className="p-4">
-      <h2 className="text-content-loud/90">General</h2>
+      <h2 className="text-content-loud/90">常规</h2>
       <section className="mt-4 flex flex-col md:flex-row">
         <div className="w-full space-y-3">
           <Skeleton className="h-5 w-32" />
@@ -23,7 +23,7 @@ export default function PolicyFieldsSkeleton(): React.ReactElement {
 
       <Separator className="my-6" />
 
-      <h2 className="text-content-loud/90">Attributes</h2>
+      <h2 className="text-content-loud/90">属性</h2>
       <section className="mt-4 flex flex-col md:flex-row">
         <div className="w-full space-y-6">
           <Skeleton className="h-9 w-3/4" />

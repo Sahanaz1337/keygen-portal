@@ -80,7 +80,7 @@ export default function SidebarNoticeOnboarding({
 
   return (
     <SidebarNoticeCard
-      title="Get started with Keygen"
+      title="开始使用授权管理"
       description={
         canCreateEnvironment
           ? "Invite teammates, configure an environment and learn how to create a product, a policy, and your first license."
@@ -91,7 +91,7 @@ export default function SidebarNoticeOnboarding({
     >
       <Button size="sm" asChild>
         <Link to="/$accountId/app/learn" params={{ accountId }}>
-          Get started
+          开始使用
         </Link>
       </Button>
     </SidebarNoticeCard>

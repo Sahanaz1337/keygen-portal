@@ -23,7 +23,7 @@ export default function AllAttributes({
   return (
     <AttributeGroup
       process={process}
-      title="Attributes"
+      title="属性"
       keys={keys}
       className={className}
     />

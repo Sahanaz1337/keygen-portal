@@ -23,19 +23,16 @@ export default function TokenSecretDialog({
     <AlertDialog open={!!secret} onOpenChange={(open) => !open && onClose()}>
       <AlertDialogContent className="p-0">
         <AlertDialogHeader className="px-6 pt-6 text-start">
-          <AlertDialogTitle className="text-base">
-            Save your token
-          </AlertDialogTitle>
+          <AlertDialogTitle className="text-base">保存令牌</AlertDialogTitle>
           <AlertDialogDescription>
-            This is the only time we'll show this token. Copy it and store it
-            somewhere safe — you won't be able to retrieve it again.
+            此令牌只显示一次。请复制并妥善保存，之后无法再次查看。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="px-6 py-4">
           {secret && <ClipboardValue value={secret} />}
         </div>
         <AlertDialogFooter className="gap-4 border-t border-accent p-4">
-          <Button onClick={onClose}>Done</Button>
+          <Button onClick={onClose}>完成</Button>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

@@ -45,7 +45,7 @@ export default function EnvironmentOnboardingForm({
       await createEnvironment.mutateAsync(values)
 
       toast({
-        message: "Environment created",
+        message: "已创建环境",
         variant: "success",
       })
       fathom.track("onboarding: environment completed")
@@ -63,25 +63,21 @@ export default function EnvironmentOnboardingForm({
             <BadgeGroup prefix="Creating a new" suffix="environment">
               <BadgeGroupItem>
                 <Globe />
-                Shared
+                共享
               </BadgeGroupItem>
             </BadgeGroup>
           }
-          errorMessage="Failed to create environment"
-          submitLabel="Submit"
+          errorMessage="环境创建失败"
+          submitLabel="提交"
         >
           <Forms.Section.Step
             crumb="Environment attributes"
             fields={["name", "code"]}
           >
             <Notice className="m-4 mb-0 max-w-3xl">
-              <Notice.Title>
-                You can use environments to separate your production data from
-                your integration and testing data.
-              </Notice.Title>
+              <Notice.Title>可用环境隔离生产数据与集成测试数据。</Notice.Title>
               <Notice.Description>
-                This is useful for testing new features or integrations without
-                affecting production.
+                可在此测试新功能和集成，生产数据保持隔离。
               </Notice.Description>
             </Notice>
 
@@ -95,7 +91,7 @@ export default function EnvironmentOnboardingForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Environment attributes">
+            <Forms.Section.Card title="环境属性">
               <>
                 <Environments.Form.Fields
                   schema="create"

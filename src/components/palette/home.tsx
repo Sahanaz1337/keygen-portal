@@ -97,9 +97,9 @@ export default function Home({
 
   return (
     <div>
-      <CommandEmpty>No matching commands.</CommandEmpty>
+      <CommandEmpty>没有匹配的命令。</CommandEmpty>
 
-      <CommandGroup heading="Quick actions">
+      <CommandGroup heading="快捷操作">
         <CommandItem
           value="action:find"
           keywords={["find", "search"]}
@@ -108,7 +108,7 @@ export default function Home({
           onSelect={onOpenFind}
         >
           <Search />
-          <span className="min-w-0 flex-1 truncate">Find</span>
+          <span className="min-w-0 flex-1 truncate">查找</span>
           <div className="ml-auto flex shrink-0 items-center gap-2">
             <EnterHint visible={showFindEnterHint} />
             <ChevronRight className="size-4 text-muted-foreground" />
@@ -122,7 +122,7 @@ export default function Home({
           onSelect={onOpenFilter}
         >
           <Filter />
-          <span className="min-w-0 flex-1 truncate">Filter</span>
+          <span className="min-w-0 flex-1 truncate">筛选</span>
           <div className="ml-auto flex shrink-0 items-center gap-2">
             <EnterHint visible={showFilterEnterHint} />
             <ChevronRight className="size-4 text-muted-foreground" />
@@ -136,7 +136,7 @@ export default function Home({
           onSelect={onOpenNew}
         >
           <Plus />
-          <span className="min-w-0 flex-1 truncate">New</span>
+          <span className="min-w-0 flex-1 truncate">新建</span>
           <div className="ml-auto flex shrink-0 items-center gap-2">
             <EnterHint visible={showNewEnterHint} />
             <ChevronRight className="size-4 text-muted-foreground" />
@@ -151,14 +151,14 @@ export default function Home({
         >
           {isPageFavorited ? <StarOff /> : <Star />}
           <span className="min-w-0 flex-1 truncate">
-            {isPageFavorited ? "Unfavorite this page" : "Favorite this page"}
+            {isPageFavorited ? "取消收藏当前页面" : "收藏当前页面"}
           </span>
           <EnterHint visible={showFavoritePageEnterHint} className="ml-auto" />
         </CommandItem>
       </CommandGroup>
 
       {favoriteCommands.length > 0 && (
-        <CommandGroup heading="Favorites">
+        <CommandGroup heading="收藏">
           {favoriteCommands.map((command) => (
             <div key={command.id} data-reorder-item>
               <CommandRow
@@ -186,7 +186,7 @@ export default function Home({
       )}
 
       {liveRecents.length > 0 && (
-        <CommandGroup heading="Recent">
+        <CommandGroup heading="最近使用">
           {liveRecents.map((item) => (
             <RecentRow
               key={recentKey(item)}
@@ -205,7 +205,7 @@ export default function Home({
 
       {isTyping && (
         <>
-          <CommandGroup heading="Find">
+          <CommandGroup heading="查找">
             {findCommands.map((command) => (
               <CommandRow
                 key={command.id}
@@ -215,7 +215,7 @@ export default function Home({
               />
             ))}
           </CommandGroup>
-          <CommandGroup heading="Filter">
+          <CommandGroup heading="筛选">
             {filterCommands.map((command) => (
               <CommandRow
                 key={command.id}
@@ -225,7 +225,7 @@ export default function Home({
               />
             ))}
           </CommandGroup>
-          <CommandGroup heading="New">
+          <CommandGroup heading="新建">
             {newCommands.map((command) => (
               <CommandRow
                 key={command.id}
@@ -238,7 +238,7 @@ export default function Home({
         </>
       )}
 
-      <CommandGroup heading="Account">
+      <CommandGroup heading="账户">
         <CommandItem
           value="account:copy-id"
           keywords={["copy", "account", "id"]}
@@ -247,7 +247,7 @@ export default function Home({
           onSelect={onCopyAccountId}
         >
           <Copy />
-          <span className="min-w-0 flex-1 truncate">Copy account ID</span>
+          <span className="min-w-0 flex-1 truncate">复制账户 ID</span>
           <EnterHint visible={showCopyAccountIdEnterHint} className="ml-auto" />
         </CommandItem>
         {accountCommands.map((command) => (
@@ -260,7 +260,7 @@ export default function Home({
         ))}
       </CommandGroup>
 
-      <CommandGroup heading="Help">
+      <CommandGroup heading="帮助">
         {helpCommands.map((command) => (
           <CommandRow
             key={command.id}

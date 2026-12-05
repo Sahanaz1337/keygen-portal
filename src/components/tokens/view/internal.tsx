@@ -49,7 +49,7 @@ export default function InternalTokensPage() {
             onClick={() => setCreateOpen(true)}
             className="border-none bg-background-4 dark:bg-background-2"
           >
-            New Token
+            新建令牌
           </Button>
         </div>
       </Can>
@@ -62,8 +62,7 @@ export default function InternalTokensPage() {
           </div>
         ) : internalTokens.length === 0 ? (
           <span className="p-4 text-sm text-content-subdued">
-            No internal access tokens yet. Create one to start integrating with
-            the Keygen API.
+            暂无内部访问令牌。可新建令牌来集成 Keygen API。
           </span>
         ) : (
           <>
@@ -83,7 +82,7 @@ export default function InternalTokensPage() {
                 onClick={() => setViewAllOpen(true)}
                 className="h-12 rounded-t-none border-t border-accent text-sm text-primary transition-colors hover:bg-background-2"
               >
-                View all tokens
+                查看全部令牌
               </Button>
             )}
           </>
@@ -116,7 +115,7 @@ function TokenRow({ token, onNavigate }: TokenRowProps) {
           <span className="truncate text-sm text-content-loud">
             {token.attributes.name || (
               <span className="flex items-center font-normal text-content-disabled">
-                {"(name not set)"}
+                {"（未命名）"}
               </span>
             )}
           </span>
@@ -125,7 +124,7 @@ function TokenRow({ token, onNavigate }: TokenRowProps) {
           </Badge>
           {isCurrentToken(token.id) && (
             <Badge variant="success" className="px-1 text-xs">
-              Current
+              当前
             </Badge>
           )}
         </div>
@@ -133,12 +132,12 @@ function TokenRow({ token, onNavigate }: TokenRowProps) {
           {token.attributes.expiry ? (
             <>
               {new Date(token.attributes.expiry) < new Date()
-                ? "Expired"
-                : "Expires"}{" "}
+                ? "已过期"
+                : "到期时间"}{" "}
               <Timestamp value={token.attributes.expiry} />
             </>
           ) : (
-            "Never expires"
+            "长期有效"
           )}
         </span>
       </div>

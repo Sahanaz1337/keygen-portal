@@ -157,7 +157,7 @@ function NameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Product name"
+            label="产品名称"
             variant={fieldVariant}
             tooltip={descriptions.name}
           >
@@ -166,7 +166,7 @@ function NameField({
                 <Input
                   {...field}
                   variant="title"
-                  placeholder="Enter product name..."
+                  placeholder="输入产品名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus ?? field.value.length === 0}
                   autoComplete="off"
@@ -174,7 +174,7 @@ function NameField({
               ) : (
                 <Input
                   {...field}
-                  placeholder="Enter product name..."
+                  placeholder="输入产品名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -206,7 +206,7 @@ function CodeField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Code"
+            label="代码"
             variant={fieldVariant}
             tooltip={descriptions.code}
           >
@@ -266,19 +266,19 @@ function DistributionStrategyField() {
   const strategyOptions: CardOption<DistributionStrategy>[] = [
     {
       value: DistributionStrategy.Licensed,
-      label: "Licensed",
+      label: "需要授权",
       icon: <Award className="size-6 text-content-subdued md:size-5" />,
       tooltip: DistributionStrategyDescriptions[DistributionStrategy.Licensed],
     },
     {
       value: DistributionStrategy.Open,
-      label: "Open",
+      label: "开放",
       icon: <Unlock className="size-6 text-content-subdued md:size-5" />,
       tooltip: DistributionStrategyDescriptions[DistributionStrategy.Open],
     },
     {
       value: DistributionStrategy.Closed,
-      label: "Closed",
+      label: "已关闭",
       icon: <Lock className="size-6 text-content-subdued md:size-5" />,
       tooltip: DistributionStrategyDescriptions[DistributionStrategy.Closed],
     },
@@ -330,7 +330,7 @@ function PermissionsField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Permissions"
+            label="权限"
             variant={fieldVariant}
             tooltip={descriptions.permissions}
             optional
@@ -342,11 +342,7 @@ function PermissionsField({
               defaults={ProductPermissions}
               includeNone={schema === "edit"}
               includeWildcard
-              placeholder={
-                schema === "create"
-                  ? "Leave blank to use defaults"
-                  : "Select permissions..."
-              }
+              placeholder={schema === "create" ? "留空使用默认值" : "选择权限…"}
               autoFocus={autoFocus}
             />
           </Forms.Field.Header>
@@ -375,14 +371,14 @@ function PlatformsField({
       render={() => (
         <FormItem>
           <Forms.Field.Header
-            label="Platforms"
+            label="平台"
             variant={fieldVariant}
             tooltip={descriptions.platforms}
             optional
           >
             <TagInput
               name="platforms"
-              placeholder="e.g. Windows, macOS, Linux"
+              placeholder="例如 Windows, macOS, Linux"
               options={KnownPlatforms}
               autoFocus={autoFocus}
             />

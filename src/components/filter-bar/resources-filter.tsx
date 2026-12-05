@@ -149,7 +149,7 @@ function ResourcesMultiSelectSegment({
               className="flex-1 rounded-sm text-sm"
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -158,7 +158,7 @@ function ResourcesMultiSelectSegment({
               onClick={onActivate}
               disabled={isDraft && currentValue.length === 0}
             >
-              Apply
+              应用
             </Button>
           </div>
         </div>

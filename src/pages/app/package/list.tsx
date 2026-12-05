@@ -43,7 +43,7 @@ export default function PackagesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Packages">
+      <PageHeader title="软件包">
         <Can permission="package.create">
           <Button
             size="sm"

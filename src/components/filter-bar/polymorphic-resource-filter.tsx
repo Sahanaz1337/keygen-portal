@@ -134,7 +134,7 @@ export default function PolymorphicResourceFilter({
         onSelect={handleTypeChange}
       >
         {selectedType?.label ?? (
-          <span className="text-content-disabled italic">select...</span>
+          <span className="text-content-disabled italic">请选择…</span>
         )}
       </EnumFilterSegment>
 
@@ -224,7 +224,7 @@ function IdInputSegment({
     <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
         <button type="button" className={segmentTriggerClassName(isDraft)}>
-          {value ? truncate(value) : "select..."}
+          {value ? truncate(value) : "请选择…"}
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -253,7 +253,7 @@ function IdInputSegment({
             className="flex-1 rounded-sm text-sm"
             onClick={handleCancel}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="button"
@@ -262,7 +262,7 @@ function IdInputSegment({
             onClick={handleApply}
             disabled={!draft.trim()}
           >
-            Apply
+            应用
           </Button>
         </div>
       </PopoverContent>

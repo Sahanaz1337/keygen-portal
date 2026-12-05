@@ -43,7 +43,7 @@ export default function MachinesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Machines">
+      <PageHeader title="设备">
         <Can permission="machine.create">
           <Button
             size="sm"

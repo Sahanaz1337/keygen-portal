@@ -67,7 +67,7 @@ export function useLicenseTableColumns() {
         header: "Expiry",
         cell: (info) => {
           const value = info.getValue()
-          if (!value) return <Tables.EmptyCell label="Never" />
+          if (!value) return <Tables.EmptyCell label="从未" />
           return <TimestampCell value={value} />
         },
       }),

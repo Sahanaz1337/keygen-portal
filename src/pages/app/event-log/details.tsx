@@ -78,7 +78,7 @@ export default function EventLogDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Event Logs
+                  事件日志
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -119,51 +119,48 @@ export default function EventLogDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Changes" contentClass="p-0">
+                <CollapsibleCard title="更改" contentClass="p-0">
                   <Diff entries={diff} />
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联信息">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={environment}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                           truncate
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Whodunnit"
+                      label="操作者"
                       value={<ResourceLink linkage={whodunnit} truncate />}
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Resource"
+                      label="资源"
                       value={<ResourceLink linkage={resource} truncate />}
                     />
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata
                     resource={{ attributes: { metadata: displayMetadata } }}
                   />
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard
-                    title="Other attributes"
-                    contentClass="space-y-2"
-                  >
+                  <CollapsibleCard title="其他属性" contentClass="space-y-2">
                     {eventLog ? (
-                      <CollapsibleMenu title="Properties" className="space-y-2">
+                      <CollapsibleMenu title="基本信息" className="space-y-2">
                         <Attribute.Field
-                          label="Created at"
+                          label="创建时间"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -174,7 +171,7 @@ export default function EventLogDetails() {
                           }
                         />
                         <Attribute.Field
-                          label="Updated at"
+                          label="更新时间"
                           variant="none"
                           value={
                             <Attribute.Value
@@ -212,23 +209,23 @@ export default function EventLogDetails() {
           <Sidebar className="w-64 shrink-0" side="right">
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
-                options={[{ value: "overview", label: "Overview", icon: Menu }]}
+                options={[{ value: "overview", label: "概览", icon: Menu }]}
               />
             </SidebarHeader>
             <SidebarContent>
               <TabsContent value="overview">
                 {eventLog ? (
                   <>
-                    <Property.Section title="Properties" className="p-4">
+                    <Property.Section title="基本信息" className="p-4">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建时间"
                         type="date"
                         value={eventLog.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新时间"
                         type="date"
                         value={eventLog.attributes.updated}
                       />

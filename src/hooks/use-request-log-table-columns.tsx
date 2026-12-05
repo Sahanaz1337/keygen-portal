@@ -39,7 +39,7 @@ export function useRequestLogTableColumns() {
         cell: (info) => {
           const status = info.getValue()
 
-          if (!status) return <Tables.EmptyCell label="None" />
+          if (!status) return <Tables.EmptyCell label="无" />
 
           return (
             <Badge

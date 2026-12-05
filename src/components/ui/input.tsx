@@ -113,7 +113,7 @@ function Input({
         type="button"
         onClick={() => setIsPasswordVisible((prev) => !prev)}
         className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground"
-        aria-label={isPasswordVisible ? "Hide password" : "Show password"}
+        aria-label={isPasswordVisible ? "隐藏密码" : "显示密码"}
         disabled={disabled}
       >
         {isPasswordVisible ? (

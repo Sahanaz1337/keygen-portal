@@ -114,7 +114,7 @@ function AccountNameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Account name"
+            label="账户名称"
             variant={fieldVariant}
             tooltip={AccountFormFieldDescriptions.name}
           >
@@ -122,7 +122,7 @@ function AccountNameField({
               <Input
                 {...field}
                 value={field.value ?? ""}
-                placeholder="Account name"
+                placeholder="账户名称"
                 autoFocus={autoFocus}
               />
             </FormControl>
@@ -150,7 +150,7 @@ function AccountSlugField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Account slug"
+            label="账户短名称"
             variant={fieldVariant}
             tooltip={AccountFormFieldDescriptions.slug}
             tooltipVariant="destructive"
@@ -187,7 +187,7 @@ function ApiVersionField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="API Version"
+            label="API 版本"
             variant={fieldVariant}
             tooltip={AccountFormFieldDescriptions.apiVersion}
           >
@@ -223,7 +223,7 @@ function ProtectedField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Protected"
+            label="受保护"
             variant={fieldVariant}
             tooltip={AccountFormFieldDescriptions.protected}
           >
@@ -234,9 +234,7 @@ function ProtectedField({
                   onCheckedChange={field.onChange}
                   autoFocus={autoFocus}
                 />
-                <span className="text-sm text-content-muted">
-                  Enable account protection
-                </span>
+                <span className="text-sm text-content-muted">启用账户保护</span>
               </div>
             </FormControl>
           </Forms.Field.Header>
@@ -267,7 +265,7 @@ function LicensePermissionsField({ autoFocus }: { autoFocus?: boolean }) {
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="License permissions"
+            label="卡密权限"
             variant="stacking"
             tooltip={AccountFormFieldDescriptions.defaultLicensePermissions}
           >
@@ -297,7 +295,7 @@ function UserPermissionsField({ autoFocus }: { autoFocus?: boolean }) {
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="User permissions"
+            label="用户权限"
             variant="stacking"
             tooltip={AccountFormFieldDescriptions.defaultUserPermissions}
           >

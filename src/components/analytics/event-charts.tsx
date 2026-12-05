@@ -74,7 +74,7 @@ function EventSparkCard({
             path="/$accountId/app/event-logs"
             params={{ accountId: keygen.config.id }}
             search={{ events: eventLogFilters }}
-            label="View logs"
+            label="查看日志"
             className="[&_.group:hover_svg]:text-primary [&_button]:text-content-normal [&_button]:hover:text-content-loud [&_svg]:text-content-normal"
           />
         }

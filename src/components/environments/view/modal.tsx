@@ -102,7 +102,7 @@ export default function EnvironmentsViewModal({
     deleteEnvironment.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "Environment deleted",
+          message: "已删除环境",
           variant: "success",
         })
 
@@ -121,20 +121,20 @@ export default function EnvironmentsViewModal({
     <>
       <DialogHeader className="h-fit border-b border-accent p-2">
         <DialogDescription className="flex h-5 items-center space-x-1 text-xs">
-          Viewing environments
+          查看环境
         </DialogDescription>
         <DialogTitle>
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
                 {view === EnvironmentView.List ? (
-                  <BreadcrumbPage>Manage Environments</BreadcrumbPage>
+                  <BreadcrumbPage>管理环境</BreadcrumbPage>
                 ) : (
                   <BreadcrumbLink
                     className="cursor-pointer"
                     onClick={handleBackToList}
                   >
-                    Manage Environments
+                    管理环境
                   </BreadcrumbLink>
                 )}
               </BreadcrumbItem>
@@ -185,7 +185,7 @@ export default function EnvironmentsViewModal({
             onClick={() => onChangeMode(EnvironmentMode.Create)}
             disabled={switching}
           >
-            New Environment
+            新建环境
           </Button>
         )}
         {view === EnvironmentView.Details && viewEnvironment && (
@@ -194,7 +194,7 @@ export default function EnvironmentsViewModal({
             onClick={handleBackToList}
             disabled={switching}
           >
-            Back to List
+            返回列表
           </Button>
         )}
       </DialogFooter>

@@ -68,11 +68,9 @@ export default function InternalTokensDialog({
       <DialogContent className="flex h-screen min-w-screen flex-col overflow-hidden rounded-none p-0 md:h-[calc(100dvh-16rem)] md:max-w-4xl md:min-w-auto md:rounded-md">
         <DialogHeader className="h-fit border-b border-accent p-2">
           <DialogDescription className="flex h-5 items-center space-x-1 text-xs">
-            Viewing all internal access tokens
+            查看全部内部访问令牌
           </DialogDescription>
-          <DialogTitle className="text-start text-sm">
-            Internal access tokens
-          </DialogTitle>
+          <DialogTitle className="text-start text-sm">内部访问令牌</DialogTitle>
         </DialogHeader>
 
         <div className="border-b border-accent p-2">

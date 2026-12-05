@@ -43,7 +43,7 @@ export default function ReleasesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Releases">
+      <PageHeader title="版本">
         <Can permission="release.create">
           <Button
             size="sm"

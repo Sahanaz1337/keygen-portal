@@ -63,7 +63,7 @@ export default function LicenseEntitlementsDialog({
       <DialogContent className="flex h-screen min-w-screen flex-col overflow-hidden rounded-none p-0 md:h-[calc(100dvh-16rem)] md:max-w-4xl md:min-w-auto md:rounded-md">
         <DialogHeader className="h-fit border-b border-accent p-2">
           <DialogDescription className="flex h-5 items-center space-x-1 text-xs">
-            Viewing entitlements
+            查看权益
           </DialogDescription>
           <DialogTitle className="text-start text-sm">{title}</DialogTitle>
         </DialogHeader>

@@ -180,7 +180,7 @@ export function NumberInputSegment({
               className="flex-1 rounded-sm text-sm"
               onClick={() => handleCancel()}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -189,7 +189,7 @@ export function NumberInputSegment({
               onClick={() => handleSubmit()}
               disabled={!internalValue}
             >
-              Apply
+              应用
             </Button>
           </div>
         </div>

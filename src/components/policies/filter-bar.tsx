@@ -34,7 +34,7 @@ export default function PolicyFilterBar({
       onClearAll={() => onChange({})}
     >
       <Filters.ResourceFilter
-        label="Product"
+        label="产品"
         icon={Box}
         resource="products"
         options={products}

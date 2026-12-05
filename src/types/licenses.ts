@@ -215,12 +215,12 @@ export const LicenseStatusDescriptions: Readonly<
 } as const
 
 export const LicenseStatusLabels: Readonly<Record<LicenseStatus, string>> = {
-  [LicenseStatus.Active]: "Active",
-  [LicenseStatus.Inactive]: "Inactive",
-  [LicenseStatus.Expiring]: "Expiring",
-  [LicenseStatus.Expired]: "Expired",
-  [LicenseStatus.Suspended]: "Suspended",
-  [LicenseStatus.Banned]: "Banned",
+  [LicenseStatus.Active]: "有效",
+  [LicenseStatus.Inactive]: "未活跃",
+  [LicenseStatus.Expiring]: "即将到期",
+  [LicenseStatus.Expired]: "已过期",
+  [LicenseStatus.Suspended]: "已停用",
+  [LicenseStatus.Banned]: "已封禁",
 } as const
 
 export const LicenseStatusVariants: Readonly<

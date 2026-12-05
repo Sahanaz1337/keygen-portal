@@ -38,7 +38,7 @@ export default function AttributeValue({
   value: raw,
   tooltip,
   dateStyle = "relative",
-  emptyLabel = "Not set",
+  emptyLabel = "未设置",
   forceDisabled,
   className,
 }: AttributeValueProps): React.ReactElement {

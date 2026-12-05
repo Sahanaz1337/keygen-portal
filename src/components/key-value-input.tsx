@@ -208,7 +208,7 @@ export default function KeyValueInput<
                   </Select>
                 ) : type === "json" ? (
                   <Textarea
-                    placeholder='e.g. { "nested": true }'
+                    placeholder={'例如 { "nested": true }'}
                     value={value}
                     onChange={(e) => updateRow(id, { value: e.target.value })}
                     disabled={disabled}

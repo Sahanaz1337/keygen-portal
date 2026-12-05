@@ -117,7 +117,7 @@ def check_actions(page, base, artifacts):
         return row.id;
     }""")
     page.goto(f"{entry}/app/licenses/{license_id}", wait_until="domcontentloaded")
-    main.get_by_role("button", name="Edit", exact=True).click(timeout=12000)
+    main.get_by_role("button", name="编辑", exact=True).click(timeout=12000)
     # The edit screen can be inline or a dialog, based on the active layout.
     page.get_by_text("编辑卡密", exact=True).last.wait_for(timeout=12000)
     page.get_by_role("dialog").get_by_role("button", name="关闭", exact=True).click()
@@ -131,11 +131,11 @@ def check_actions(page, base, artifacts):
 
     original_expiry = license_attribute("expiry")
     for action, key, expected in (
-        ("Renew", "expiry", lambda current: current != original_expiry),
-        ("Suspend", "suspended", lambda current: current is True),
-        ("Reinstate", "suspended", lambda current: current is False),
+        ("续期", "expiry", lambda current: current != original_expiry),
+        ("停用", "suspended", lambda current: current is True),
+        ("恢复", "suspended", lambda current: current is False),
     ):
-        main.get_by_role("button", name="Actions", exact=True).click()
+        main.get_by_role("button", name="操作", exact=True).click()
         page.get_by_role("menuitem", name=action, exact=True).click()
         confirmation = page.get_by_role("alertdialog")
         confirmation.get_by_role("button", name=action, exact=True).click()
@@ -176,7 +176,7 @@ def check_auth(browser, base, tenant):
         f"/{tenant}/auth/login": "登录管理后台",
         f"/{tenant}/app/": "登录管理后台",
         f"/{tenant}/auth/forgot": "重置密码",
-        f"/{tenant}/auth/reset": "Set a new password",
+        f"/{tenant}/auth/reset": "设置新密码",
         f"/{tenant}/app/licenses": "登录管理后台",
         "/sso/error": "单点登录失败",
         "/goto/licenses": "登录管理后台",
@@ -207,12 +207,12 @@ def check_demo_mfa(context, base, artifacts):
     tenant = urlsplit(page.url).path.split("/")[2]
     demo_credentials = page.evaluate("() => window.demo.MOCK_CREDENTIALS")
     page.goto(f"{base}/demo/{tenant}/app/security", wait_until="domcontentloaded")
-    page.get_by_role("button", name="Enable", exact=True).click(timeout=12000)
+    page.get_by_role("button", name="启用", exact=True).click(timeout=12000)
     page.locator('input[autocomplete="current-password"]').fill(demo_credentials["password"])
-    page.get_by_role("button", name="Continue", exact=True).click(timeout=12000)
+    page.get_by_role("button", name="继续", exact=True).click(timeout=12000)
     fill_demo_code(page)
-    page.get_by_role("button", name="Activate", exact=True).click(timeout=12000)
-    page.get_by_role("button", name="Deactivate", exact=True).wait_for(timeout=12000)
+    page.get_by_role("button", name="激活", exact=True).click(timeout=12000)
+    page.get_by_role("button", name="停用", exact=True).wait_for(timeout=12000)
 
     # The upstream seed password is shorter than the login form's minimum.
     # Update only the browser demo's in-memory fixture for this login check.

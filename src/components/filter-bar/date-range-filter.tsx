@@ -56,7 +56,7 @@ function validateRange(
   const diff = differenceInCalendarDays(range.to, range.from)
   if (diff < 1) {
     return {
-      message: "End date must be after the start date.",
+      message: "结束日期必须晚于开始日期。",
       isError: true,
       valid: false,
     }
@@ -216,7 +216,7 @@ function DateRangeSegment({
             className="flex-1 rounded-sm text-sm"
             onClick={handleCancel}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="button"
@@ -225,7 +225,7 @@ function DateRangeSegment({
             onClick={handleApply}
             disabled={!validation.valid}
           >
-            Apply
+            应用
           </Button>
         </div>
       </PopoverContent>

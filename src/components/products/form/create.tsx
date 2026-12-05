@@ -58,7 +58,7 @@ export default function CreateProductForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Products.CreateValues) => {
       const product = await createProduct.mutateAsync(values)
-      toast({ message: "Product created", variant: "success" })
+      toast({ message: "已创建产品", variant: "success" })
       await navigateToResource(product)
     },
     [createProduct, navigateToResource],
@@ -75,31 +75,31 @@ export default function CreateProductForm({
               {selectedStrategy === DistributionStrategy.Licensed && (
                 <BadgeGroupItem>
                   <Award />
-                  Licensed
+                  需要授权
                 </BadgeGroupItem>
               )}
               {selectedStrategy === DistributionStrategy.Open && (
                 <BadgeGroupItem>
                   <Unlock />
-                  Open
+                  开放
                 </BadgeGroupItem>
               )}
               {selectedStrategy === DistributionStrategy.Closed && (
                 <BadgeGroupItem>
                   <Lock />
-                  Closed
+                  已关闭
                 </BadgeGroupItem>
               )}
             </BadgeGroup>
           }
-          errorMessage="Failed to create product"
+          errorMessage="产品创建失败"
           className="md:h-[52vh]!"
         >
           <Forms.Section.Step
             crumb="Distribution strategy"
             fields={["distributionStrategy"]}
           >
-            <Forms.Field.CardSelector title="Distribution strategy">
+            <Forms.Field.CardSelector title="发行策略">
               <Products.Form.Fields
                 schema="create"
                 include={["distributionStrategy"]}
@@ -123,7 +123,7 @@ export default function CreateProductForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Product attributes">
+            <Forms.Section.Card title="产品属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Products.Form.Fields
@@ -149,7 +149,7 @@ export default function CreateProductForm({
             crumb="Product permissions"
             fields={["permissions"]}
           >
-            <Forms.Section.Card title="Product permissions">
+            <Forms.Section.Card title="产品权限">
               {keygen.config.isCE ? (
                 <Permissions.Upgrade />
               ) : (
@@ -168,7 +168,7 @@ export default function CreateProductForm({
             crumb="Additional configuration"
             fields={["metadata"]}
           >
-            <Forms.Section.Card title="Additional configuration">
+            <Forms.Section.Card title="附加设置">
               <Products.Form.Fields
                 schema="create"
                 include={["metadata"]}

@@ -48,7 +48,7 @@ export default function ProductOnboardingForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Products.CreateValues) => {
       await createProduct.mutateAsync(values)
-      toast({ message: "Product created", variant: "success" })
+      toast({ message: "已创建产品", variant: "success" })
       fathom.track("onboarding: product completed")
     },
     [createProduct],
@@ -60,9 +60,9 @@ export default function ProductOnboardingForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createProduct.isPending}
-          description="Creating a new product"
-          errorMessage="Failed to create product"
-          submitLabel="Create product"
+          description="新建产品"
+          errorMessage="产品创建失败"
+          submitLabel="创建产品"
         >
           <Forms.Section.Step
             crumb="Create a product"

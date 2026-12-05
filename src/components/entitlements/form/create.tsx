@@ -40,7 +40,7 @@ export default function CreateEntitlementForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Entitlements.CreateValues) => {
       const entitlement = await createEntitlement.mutateAsync(values)
-      toast({ message: "Entitlement created", variant: "success" })
+      toast({ message: "已创建权益", variant: "success" })
       await navigateToResource(entitlement)
     },
     [createEntitlement, navigateToResource],
@@ -52,8 +52,8 @@ export default function CreateEntitlementForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createEntitlement.isPending}
-          description="Creating a new entitlement"
-          errorMessage="Failed to create entitlement"
+          description="新建权益"
+          errorMessage="权益创建失败"
         >
           <Forms.Section.Step
             crumb="Entitlement attributes"
@@ -69,7 +69,7 @@ export default function CreateEntitlementForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Entitlement attributes">
+            <Forms.Section.Card title="权益属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Entitlements.Form.Fields

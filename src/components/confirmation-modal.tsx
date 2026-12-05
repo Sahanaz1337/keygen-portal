@@ -125,7 +125,7 @@ export default function ConfirmationModal({
                 </span>
               </TooltipTrigger>
               <TooltipContent className="max-w-64 bg-background-4 text-pretty text-content-muted">
-                Enter the above to proceed.
+                输入上方内容以继续。
               </TooltipContent>
             </Tooltip>
           ) : (

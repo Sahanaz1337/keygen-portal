@@ -43,14 +43,14 @@ export default function ProcessesList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Processes">
+      <PageHeader title="进程">
         <Can permission="process.create">
           <Button
             size="sm"
             disabled={processesLoading}
             onClick={() => setOpen(true)}
           >
-            Spawn Process
+            启动进程
           </Button>
         </Can>
       </PageHeader>

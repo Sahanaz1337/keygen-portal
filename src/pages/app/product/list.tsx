@@ -39,7 +39,7 @@ export default function ProductsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Products">
+      <PageHeader title="产品">
         <Can permission="product.create">
           <Button
             size="sm"

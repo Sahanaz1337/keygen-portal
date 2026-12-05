@@ -205,7 +205,7 @@ export default function EditLicenseForm({
           entitlementIds: attachEntitlementIds,
         })
 
-      toast({ message: "License updated", variant: "success" })
+      toast({ message: "已更新卡密", variant: "success" })
     },
     [
       form,
@@ -239,7 +239,7 @@ export default function EditLicenseForm({
         <Forms.Layout.Sheet
           title="编辑卡密"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update license"
+          errorMessage="卡密更新失败"
           isPending={
             updateLicense.isPending ||
             changePolicy.isPending ||
@@ -252,10 +252,10 @@ export default function EditLicenseForm({
             attachUsers.isPending ||
             detachUsers.isPending
           }
-          submitLabel="Update"
+          submitLabel="更新"
           size="fullscreen"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Licenses.Form.Fields
                 schema="edit"
@@ -316,7 +316,7 @@ export default function EditLicenseForm({
 
           <Separator className="my-8" />
 
-          <Forms.Section.Columns title="Relationships">
+          <Forms.Section.Columns title="关联信息">
             <Forms.Section.Column>
               <Licenses.Form.Fields
                 schema="edit"

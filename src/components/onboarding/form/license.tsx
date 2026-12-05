@@ -43,7 +43,7 @@ export default function LicenseOnboardingForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Licenses.CreateValues) => {
       await createLicense.mutateAsync(values)
-      toast({ message: "License created", variant: "success" })
+      toast({ message: "已创建卡密", variant: "success" })
       fathom.track("onboarding: license completed")
     },
     [createLicense],
@@ -55,9 +55,9 @@ export default function LicenseOnboardingForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createLicense.isPending}
-          description="Creating a new license"
-          errorMessage="Failed to create license"
-          submitLabel="Create license"
+          description="新建卡密"
+          errorMessage="卡密创建失败"
+          submitLabel="创建卡密"
           className="md:h-[54vh]!"
         >
           <Forms.Section.Step
@@ -66,9 +66,7 @@ export default function LicenseOnboardingForm({
           >
             <div className="flex flex-col">
               <Notice className="m-4 mb-2 max-w-3xl">
-                <Notice.Title>
-                  Licenses grant access to your product
-                </Notice.Title>
+                <Notice.Title>卡密控制产品访问权限</Notice.Title>
                 <Notice.Description>
                   Each license resource will implement a policy, which will
                   define the "rules" which that license must follow to remain
@@ -86,7 +84,7 @@ export default function LicenseOnboardingForm({
                 />
               </Forms.Field.Title>
 
-              <Forms.Section.Card title="License attributes">
+              <Forms.Section.Card title="卡密属性">
                 <Forms.Section.Columns>
                   <Forms.Section.Column>
                     <Licenses.Form.Fields
@@ -96,8 +94,7 @@ export default function LicenseOnboardingForm({
                     />
                     <Notice className="max-w-3xl">
                       <Notice.Description>
-                        This should be the policy you created in the previous
-                        step.
+                        选择上一步创建的授权策略。
                       </Notice.Description>
                     </Notice>
                   </Forms.Section.Column>
@@ -109,8 +106,7 @@ export default function LicenseOnboardingForm({
                     />
                     <Notice className="max-w-3xl">
                       <Notice.Description>
-                        When creating a new license, you have the option to
-                        manually specify a license key.
+                        创建卡密时可以手动指定卡密值。
                       </Notice.Description>
                     </Notice>
                   </Forms.Section.Column>

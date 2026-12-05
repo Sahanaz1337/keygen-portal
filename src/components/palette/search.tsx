@@ -110,7 +110,7 @@ export default function Search({
       )}
 
       {canSearch && !search.isFetching && (search.data?.length ?? 0) === 0 && (
-        <CommandEmpty>No results.</CommandEmpty>
+        <CommandEmpty>暂无结果。</CommandEmpty>
       )}
 
       {canSearch && (search.data?.length ?? 0) > 0 && (

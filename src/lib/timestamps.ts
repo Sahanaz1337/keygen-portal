@@ -5,13 +5,14 @@ import {
   intervalToDuration,
   formatDistanceToNowStrict,
 } from "date-fns"
+import { zhCN } from "date-fns/locale"
 
 // non-precise relative time format, e.g. "2 days ago" or "in 3 months"
 export function formatRelativeTime(value: string): string {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return value
 
-  return formatDistanceToNowStrict(date, { addSuffix: true })
+  return formatDistanceToNowStrict(date, { addSuffix: true, locale: zhCN })
 }
 
 // precise relative time format, e.g. "2 days, 3 hours ago" or "in 3 months, 2 days"
@@ -38,9 +39,9 @@ export function formatPreciseRelative(value: string): string {
     ? present.slice(0, 2)
     : ["seconds"]
   const body =
-    formatDuration(duration, { format, delimiter: ", " }) || "0 seconds"
+    formatDuration(duration, { format, delimiter: " ", locale: zhCN }) || "0 秒"
 
-  return future ? `in ${body}` : `${body} ago`
+  return future ? `${body}后` : `${body}前`
 }
 
 export type ZonedTimestamp = {
@@ -65,15 +66,15 @@ function formatZonedTimestamp(
     }
   }
 
-  const parts = new Intl.DateTimeFormat("en-US", {
+  const parts = new Intl.DateTimeFormat("zh-CN", {
     timeZone,
-    month: "long",
+    month: "numeric",
     day: "numeric",
     year: "numeric",
     hour: "numeric",
     minute: "2-digit",
     second: "2-digit",
-    hour12: true,
+    hourCycle: "h23",
   }).formatToParts(date)
 
   const valueFor = (type: Intl.DateTimeFormatPartTypes) =>
@@ -81,10 +82,8 @@ function formatZonedTimestamp(
 
   return {
     label,
-    date: `${valueFor("month")} ${valueFor("day")}, ${valueFor("year")}`,
-    time:
-      [valueFor("hour"), valueFor("minute"), valueFor("second")].join(":") +
-      ` ${valueFor("dayPeriod")}`,
+    date: `${valueFor("year")}年${valueFor("month")}月${valueFor("day")}日`,
+    time: [valueFor("hour"), valueFor("minute"), valueFor("second")].join(":"),
   }
 }
 
@@ -96,11 +95,11 @@ export function formatUtcTimestamp(value: string): ZonedTimestamp {
 
 // local time zone abbreviation, e.g. "CST" or "EDT"
 function localTimeZoneAbbreviation(date: Date): string {
-  const parts = new Intl.DateTimeFormat("en-US", {
+  const parts = new Intl.DateTimeFormat("zh-CN", {
     timeZoneName: "short",
   }).formatToParts(date)
 
-  return parts.find((part) => part.type === "timeZoneName")?.value ?? "Local"
+  return parts.find((part) => part.type === "timeZoneName")?.value ?? "本地时间"
 }
 
 // formats an ISO timestamp as a local date and time
@@ -110,7 +109,7 @@ export function formatLocalTimestamp(value: string): ZonedTimestamp {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) {
     return {
-      label: "Local",
+      label: "本地时间",
       date: value,
       time: "",
     }
@@ -120,7 +119,7 @@ export function formatLocalTimestamp(value: string): ZonedTimestamp {
 }
 
 // utc date formatter, e.g. "01/01/2023"
-const utcDateFormatter = new Intl.DateTimeFormat("en-US", {
+const utcDateFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "UTC",
   month: "2-digit",
   day: "2-digit",

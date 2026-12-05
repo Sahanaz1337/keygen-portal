@@ -87,8 +87,7 @@ function ConfirmStep({
     } catch (error) {
       if (error instanceof APIError && error.code === "TOO_MANY_REQUESTS") {
         toast({
-          message:
-            "You've requested too many reset links. Please wait a while before trying again.",
+          message: "密码重置请求过多，请稍后重试。",
           variant: "error",
         })
         return
@@ -96,7 +95,7 @@ function ConfirmStep({
 
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务暂不可用，请稍后重试。",
         variant: "error",
       })
     }
@@ -121,8 +120,7 @@ function ConfirmStep({
                 重置密码
               </Forms.Section.Header>
               <p className="text-[13px] text-content-muted">
-                Enter the email address associated with your account, and we'll
-                send over a link to set a new one.
+                输入账户绑定的邮箱，我们会发送密码重置链接。
               </p>
               <Auth.Form.Fields include={["email"]} autoFocus="email" />
             </div>
@@ -156,12 +154,11 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
     try {
       await forgotPassword.mutateAsync({ email })
 
-      toast({ message: "We've resent the link.", variant: "success" })
+      toast({ message: "链接已重新发送。", variant: "success" })
     } catch (error) {
       if (error instanceof APIError && error.code === "TOO_MANY_REQUESTS") {
         toast({
-          message:
-            "You've requested too many reset links. Please wait a while before trying again.",
+          message: "密码重置请求过多，请稍后重试。",
           variant: "error",
         })
         return
@@ -169,7 +166,7 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
 
       console.error(error)
       toast({
-        message: "Service is unavailable. Please try again later.",
+        message: "服务暂不可用，请稍后重试。",
         variant: "error",
       })
     }
@@ -178,15 +175,10 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
   return (
     <section className="flex w-80 flex-col justify-center">
       <div className="flex flex-col space-y-4">
-        <BackButton
-          label="返回登录"
-          className="justify-start md:hidden"
-        />
-        <Forms.Section.Header variant="auth">
-          查看邮件
-        </Forms.Section.Header>
+        <BackButton label="返回登录" className="justify-start md:hidden" />
+        <Forms.Section.Header variant="auth">查看邮件</Forms.Section.Header>
         <div className="space-x-1 text-sm text-content-muted select-none">
-          <span>We sent a password reset link to</span>
+          <span>密码重置链接已发送至</span>
           {isMobile ? (
             <Popover>
               <PopoverTrigger onClick={(e) => e.stopPropagation()}>
@@ -199,14 +191,14 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
                 sideOffset={4}
                 className="max-w-56 bg-background-4 text-content-muted"
               >
-                <strong>Not the right email?</strong>
+                <strong>邮箱地址有误？</strong>
                 <br />
                 <button
                   type="button"
                   onClick={onEdit}
                   className="cursor-pointer text-primary"
                 >
-                  Go back to enter a different one.
+                  返回后重新输入。
                 </button>
               </PopoverContent>
             </Popover>
@@ -228,15 +220,14 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
                 sideOffset={4}
                 className="max-w-56 bg-background-4 text-wrap text-content-muted"
               >
-                <strong>Not the right email?</strong> Go back to enter a
-                different one.
+                <strong>邮箱地址有误？</strong> 返回后重新输入。
               </TooltipContent>
             </Tooltip>
           )}
         </div>
 
         <p className="text-sm text-content-normal">
-          Didn't get anything?{" "}
+          没有收到邮件？{" "}
           <Button
             type="button"
             variant="link"
@@ -245,7 +236,7 @@ function SentStep({ email, onEdit }: { email: string; onEdit: () => void }) {
             disabled={forgotPassword.isPending}
             onClick={onResend}
           >
-            Send it again
+            重新发送
           </Button>
           .
         </p>

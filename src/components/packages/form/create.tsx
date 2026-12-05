@@ -45,7 +45,7 @@ export default function CreatePackageForm({
     async (values: Schemas.Packages.CreateValues) => {
       const pkg = await createPackage.mutateAsync(values)
 
-      toast({ message: "Package created", variant: "success" })
+      toast({ message: "已创建软件包", variant: "success" })
       await navigateToResource(pkg)
     },
     [createPackage, navigateToResource],
@@ -58,12 +58,12 @@ export default function CreatePackageForm({
           onBack={() => onOpenChange(false)}
           onSubmit={handleSubmit}
           isPending={createPackage.isPending}
-          description="Creating a new package"
-          errorMessage="Failed to create package"
+          description="新建软件包"
+          errorMessage="软件包创建失败"
           className="md:h-[52vh]!"
         >
           <Forms.Section.Step crumb="Package engine" fields={["engine"]}>
-            <Forms.Field.CardSelector title="Package engine" optional>
+            <Forms.Field.CardSelector title="软件包引擎" optional>
               <Packages.Form.Fields schema="create" include={["engine"]} />
             </Forms.Field.CardSelector>
 
@@ -84,7 +84,7 @@ export default function CreatePackageForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Package attributes">
+            <Forms.Section.Card title="软件包属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Packages.Form.Fields
@@ -110,7 +110,7 @@ export default function CreatePackageForm({
             crumb="Additional configuration"
             fields={["metadata"]}
           >
-            <Forms.Section.Card title="Package attributes">
+            <Forms.Section.Card title="软件包属性">
               <Packages.Form.Fields
                 schema="create"
                 include={["metadata"]}

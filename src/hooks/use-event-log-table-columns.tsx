@@ -14,7 +14,7 @@ import ClipboardButton from "@/components/clipboard-button"
 const column = createTableColumnHelper<EventLog>()
 
 function relationshipIdCell(id?: string) {
-  if (!id) return <Tables.EmptyCell label="None" />
+  if (!id) return <Tables.EmptyCell label="无" />
 
   return <ClipboardButton value={id} maxLength={8} />
 }

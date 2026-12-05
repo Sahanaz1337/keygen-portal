@@ -31,8 +31,7 @@ import * as Auth from "@/components/auth"
 import * as Forms from "@/components/forms"
 import * as Loading from "@/components/loading"
 
-const INVALID_LINK_MESSAGE =
-  "重置链接无效或已过期，请重新申请。"
+const INVALID_LINK_MESSAGE = "重置链接无效或已过期，请重新申请。"
 
 const truncate = truncator("middle", { maxLength: 24 })
 
@@ -98,13 +97,13 @@ export default function ResetPasswordForm() {
           message: apiError?.detail || "Please choose a different password.",
         })
       } else if (apiError?.code === AuthErrorCode.EnvironmentInvalid) {
-        toast({ message: "Environment not found.", variant: "error" })
+        toast({ message: "找不到环境。", variant: "error" })
       } else if (apiError?.code === AuthErrorCode.EnvironmentNotSupported) {
-        toast({ message: "Environments are unavailable.", variant: "error" })
+        toast({ message: "环境功能不可用。", variant: "error" })
       } else {
         console.error(error)
         toast({
-          message: "Something went wrong. Please try again.",
+          message: "操作失败，请重试。",
           variant: "error",
         })
       }
@@ -126,14 +125,14 @@ export default function ResetPasswordForm() {
             className="my-3 space-y-7"
           >
             <Forms.Section.Header variant="auth" className="mb-1">
-              Set a new password
+              设置新密码
             </Forms.Section.Header>
 
             {(!keygen.config.hasFixedAccount || !keygen.config.isCE) && (
               <div className="space-x-1 text-sm text-content-subdued select-none">
                 {!keygen.config.hasFixedAccount && (
                   <>
-                    Resetting password for{" "}
+                    正在重置密码{" "}
                     <span className="inline-flex items-center rounded-sm bg-content-subdued/30 px-1 py-0.5 font-mono text-content-muted">
                       {accountLabel}
                     </span>
@@ -166,15 +165,14 @@ export default function ResetPasswordForm() {
                       sideOffset={4}
                       className="max-w-56 bg-background-4 text-wrap text-content-muted"
                     >
-                      <strong>Environment:</strong>{" "}
+                      <strong>环境</strong>{" "}
                       {env ? (
                         <span className="font-mono">{truncate(env)}</span>
                       ) : (
-                        "Global"
+                        "全局"
                       )}
                       <br />
-                      <strong>Not the right environment?</strong> Switch to a
-                      different one.
+                      <strong>环境有误？</strong> 切换到其他环境。
                     </TooltipContent>
                   </Tooltip>
                 )}
@@ -195,7 +193,7 @@ export default function ResetPasswordForm() {
               {isSubmitting ? (
                 <Loading.Dots className="bg-background" />
               ) : (
-                "Reset password"
+                "重置密码"
               )}
             </Button>
           </form>

@@ -157,7 +157,7 @@ export default function DuplicateLicenseForm({
       const userIds = settledUserIds.filter((id) => id !== ownerId)
 
       await settleRelationships({
-        message: "License created",
+        message: "已创建卡密",
         steps: [
           ownerId && {
             failure: "the owner could not be assigned",
@@ -209,9 +209,9 @@ export default function DuplicateLicenseForm({
         size="fullscreen"
       >
         <Forms.Layout.Sheet
-          title="Duplicating an existing license"
+          title="复制现有卡密"
           onSubmit={handleSubmit}
-          errorMessage="Failed to create license"
+          errorMessage="卡密创建失败"
           isPending={
             createLicense.isPending ||
             changeGroup.isPending ||
@@ -221,10 +221,10 @@ export default function DuplicateLicenseForm({
             createUser.isPending ||
             attachUsers.isPending
           }
-          submitLabel="Create"
+          submitLabel="创建"
           size="fullscreen"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Licenses.Form.Fields
                 schema="create"
@@ -286,7 +286,7 @@ export default function DuplicateLicenseForm({
 
           <Separator className="my-8" />
 
-          <Forms.Section.Columns title="Relationships">
+          <Forms.Section.Columns title="关联信息">
             <Forms.Section.Column>
               <Licenses.Form.Fields
                 schema="create"

@@ -39,7 +39,7 @@ export default function EntitlementsList() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Entitlements">
+      <PageHeader title="权益">
         <Can permission="entitlement.create">
           <Button
             size="sm"

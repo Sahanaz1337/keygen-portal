@@ -42,7 +42,7 @@ export default function CreateGroupForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Groups.CreateValues) => {
       const group = await createGroup.mutateAsync(values)
-      toast({ message: "Group created", variant: "success" })
+      toast({ message: "已创建分组", variant: "success" })
       await navigateToResource(group)
     },
     [createGroup, navigateToResource],
@@ -52,10 +52,10 @@ export default function CreateGroupForm({
     <Forms.Provider form={form}>
       <Forms.Container.Dialog open={open} onOpenChange={onOpenChange}>
         <Forms.Layout.Wizard
-          description="Creating a new group"
+          description="新建分组"
           onSubmit={handleSubmit}
           isPending={createGroup.isPending}
-          errorMessage="Failed to create group"
+          errorMessage="分组创建失败"
           className="md:h-[52vh]!"
         >
           <Forms.Section.Step
@@ -78,7 +78,7 @@ export default function CreateGroupForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Group attributes">
+            <Forms.Section.Card title="分组属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Groups.Form.Fields

@@ -80,7 +80,7 @@ function EventLogRow({
         <div className="mt-1 flex min-w-0 items-center gap-2 text-xs">
           <Timestamp value={created} hint className="shrink-0" />
           <span className="min-w-0 truncate text-content-normal">
-            {changes} {changes === 1 ? "change" : "changes"}
+            {changes} {changes === 1 ? "更改" : "项更改"}
           </span>
           <button
             onClick={(e) => {
@@ -106,16 +106,16 @@ function EventLogRow({
             onClick={(e) => e.stopPropagation()}
             className="mt-3 cursor-default space-y-0.5 text-xs"
           >
-            <EventLogLinkRow label="Whodunnit">
+            <EventLogLinkRow label="操作者">
               <ResourceLink linkage={whodunnit} buttonClassName="text-xs" />
             </EventLogLinkRow>
             <Can permission="request-log.read">
-              <EventLogLinkRow label="Request">
+              <EventLogLinkRow label="请求">
                 {request ? (
                   <GoToButton
                     path="/$accountId/app/request-logs/$id"
                     params={{ accountId: keygen.config.id, id: request.id }}
-                    label="View request log"
+                    label="查看请求日志"
                     buttonClassName="text-xs"
                   />
                 ) : (
@@ -123,11 +123,11 @@ function EventLogRow({
                 )}
               </EventLogLinkRow>
             </Can>
-            <EventLogLinkRow label="Details">
+            <EventLogLinkRow label="详情">
               <GoToButton
                 path="/$accountId/app/event-logs/$id"
                 params={{ accountId: keygen.config.id, id: eventLog.id }}
-                label="View event log"
+                label="查看事件日志"
                 buttonClassName="text-xs"
               />
             </EventLogLinkRow>
@@ -195,7 +195,7 @@ export default function EventLogFeed({
   if (!can("event-log.read")) {
     return (
       <div className="p-4 text-xs text-content-subdued">
-        You do not have permission to view event logs.
+        你没有查看事件日志的权限。
       </div>
     )
   }
@@ -212,9 +212,7 @@ export default function EventLogFeed({
               <Skeletons.EventLogs compact={compact} />
             ) : isError ? (
               <div className="p-4 text-xs text-destructive">
-                {error instanceof Error
-                  ? error.message
-                  : "Failed to load logs."}
+                {error instanceof Error ? error.message : "加载日志失败。"}
               </div>
             ) : eventLogs.length > 0 ? (
               eventLogs.map((eventLog, index) => (
@@ -226,9 +224,7 @@ export default function EventLogFeed({
                 />
               ))
             ) : (
-              <div className="p-4 text-xs text-content-subdued">
-                Nothing here yet.
-              </div>
+              <div className="p-4 text-xs text-content-subdued">暂无记录。</div>
             )}
           </div>
         </Motion.Slide>

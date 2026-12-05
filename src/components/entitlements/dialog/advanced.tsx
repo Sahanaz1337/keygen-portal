@@ -46,8 +46,8 @@ export default function AdvancedDialog({
     <Dialog open={open && !hasError} onOpenChange={onOpenChange}>
       <DialogContent className="flex h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden p-0 md:min-w-4xl">
         <DialogHeader className="flex items-start border-b border-accent p-4 pt-3">
-          <DialogTitle className="text-base">Advanced</DialogTitle>
-          <DialogDescription className="sr-only">Advanced</DialogDescription>
+          <DialogTitle className="text-base">高级</DialogTitle>
+          <DialogDescription className="sr-only">高级</DialogDescription>
         </DialogHeader>
         <div className="flex min-h-0 flex-1 flex-col">
           {!entitlement || entitlementLoading ? (
@@ -74,12 +74,12 @@ export default function AdvancedDialog({
                 options={[
                   {
                     value: "attributes",
-                    label: "Other attributes",
+                    label: "其他属性",
                     icon: Text,
                   },
                   {
                     value: "inspect",
-                    label: "Inspect entitlement",
+                    label: "查看权益",
                     icon: CurlyBraces,
                   },
                 ]}
@@ -92,7 +92,7 @@ export default function AdvancedDialog({
                   <div className="flex min-w-0 flex-col gap-2 p-2">
                     <Entitlements.AllAttributes entitlement={entitlement} />
 
-                    <CollapsibleCard title="Metadata" contentClass="p-0">
+                    <CollapsibleCard title="元数据" contentClass="p-0">
                       <Metadata resource={entitlement} className="p-2" />
                     </CollapsibleCard>
                   </div>

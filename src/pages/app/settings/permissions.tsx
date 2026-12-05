@@ -29,24 +29,24 @@ export default function PermissionsPage() {
 
   return (
     <section className="flex h-screen flex-col">
-      <PageHeader title="Permissions" />
+      <PageHeader title="权限" />
 
       <ScrollArea className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex flex-col px-4 py-4 md:px-10 md:py-8">
           <div className="grid w-full max-w-5xl grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-[1fr_2fr]">
             <div className="flex flex-col space-y-2">
               <h2 className="font-owners-wide text-lg text-content-loud">
-                Default Permissions
+                默认权限
               </h2>
               <p className="font-owners-text text-sm text-content-muted">
-                Configure default permissions for new licenses and users.
+                为新卡密和用户配置默认权限。
               </p>
             </div>
             <div className="overflow-hidden rounded border border-accent bg-background shadow-sm dark:border-none dark:bg-background-1">
               <Motion.Resize layoutKey={editingPermissions ? "edit" : "view"}>
                 {editingPermissions ? (
                   <Account.Form.Permissions
-                    title="Editing permissions"
+                    title="编辑权限"
                     onClose={() => setEditingPermissions(false)}
                   />
                 ) : (
@@ -65,7 +65,7 @@ export default function PermissionsPage() {
                     </div>
                     <div className="flex flex-col gap-4 p-4">
                       <Attribute.Field
-                        label="License permissions"
+                        label="卡密权限"
                         variant="stacking"
                         tooltip={
                           AccountFormFieldDescriptions.defaultLicensePermissions
@@ -88,7 +88,7 @@ export default function PermissionsPage() {
                       <Separator className="my-2 h-px bg-accent" />
 
                       <Attribute.Field
-                        label="User permissions"
+                        label="用户权限"
                         variant="stacking"
                         tooltip={
                           AccountFormFieldDescriptions.defaultUserPermissions

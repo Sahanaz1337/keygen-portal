@@ -138,7 +138,7 @@ export default function GuardModal({
                       disabled
                       className="w-full"
                     >
-                      Dismiss
+                      关闭
                     </Button>
                   </span>
                 </TooltipTrigger>
@@ -153,7 +153,7 @@ export default function GuardModal({
                 onClick={() => handleOpenChange(false)}
                 className="max-w-48 flex-1 basis-1/2"
               >
-                Dismiss
+                关闭
               </Button>
             )}
             {action && (

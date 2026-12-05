@@ -215,7 +215,7 @@ export default function ReleaseDetails() {
     deleteRelease.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "Release deleted",
+          message: "已删除版本",
           variant: "success",
         })
         await back()
@@ -226,20 +226,20 @@ export default function ReleaseDetails() {
   const handlePublishRelease = async () => {
     try {
       await publishRelease.mutateAsync()
-      toast({ message: "Release published", variant: "success" })
+      toast({ message: "版本已发布", variant: "success" })
       toggleOpen("publish", false)
     } catch {
-      toast({ message: "Failed to publish release", variant: "error" })
+      toast({ message: "版本发布失败", variant: "error" })
     }
   }
 
   const handleYankRelease = async () => {
     try {
       await yankRelease.mutateAsync()
-      toast({ message: "Release yanked", variant: "success" })
+      toast({ message: "版本已撤下", variant: "success" })
       toggleOpen("yank", false)
     } catch {
-      toast({ message: "Failed to yank release", variant: "error" })
+      toast({ message: "撤下版本失败", variant: "error" })
     }
   }
 
@@ -257,7 +257,7 @@ export default function ReleaseDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Releases
+                  版本
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -294,7 +294,7 @@ export default function ReleaseDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      Publish
+                      发布
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </Can>
@@ -308,7 +308,7 @@ export default function ReleaseDetails() {
                       }}
                       className="pb-2 text-base"
                     >
-                      Yank
+                      撤下
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                   </Can>
@@ -321,7 +321,7 @@ export default function ReleaseDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                 </Can>
@@ -333,7 +333,7 @@ export default function ReleaseDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 </Can>
               </DropdownMenuContent>
@@ -347,7 +347,7 @@ export default function ReleaseDetails() {
                     disabled={isLoading}
                     onClick={() => toggleOpen("publish", true)}
                   >
-                    Publish
+                    发布
                   </Button>
                 </Can>
               )}
@@ -358,7 +358,7 @@ export default function ReleaseDetails() {
                     disabled={isLoading}
                     onClick={() => toggleOpen("yank", true)}
                   >
-                    Yank
+                    撤下
                   </Button>
                 </Can>
               )}
@@ -368,7 +368,7 @@ export default function ReleaseDetails() {
                   disabled={isLoading}
                   onClick={() => toggleOpen("edit", true)}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="release.delete">
@@ -377,7 +377,7 @@ export default function ReleaseDetails() {
                   disabled={isLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -411,7 +411,7 @@ export default function ReleaseDetails() {
                 <h1 className="font-owners-wide text-2xl font-medium">
                   {release.attributes.name || (
                     <span className="flex items-center text-lg font-normal text-content-disabled">
-                      {"(name not set)"}
+                      {"（未命名）"}
                     </span>
                   )}
                 </h1>
@@ -428,7 +428,7 @@ export default function ReleaseDetails() {
               <div className="mt-2 flex items-center">
                 <div className="flex h-4 items-center text-sm text-content-subdued">
                   <Box className="mr-2 size-4 pt-0.5" />
-                  <span>Product:</span>
+                  <span>产品</span>
                   {product ? (
                     <GoToButton
                       path="/$accountId/app/products/$id"
@@ -448,7 +448,7 @@ export default function ReleaseDetails() {
 
                 <div className="flex h-4 items-center text-sm text-content-subdued">
                   <Package className="mr-2 size-4 pt-0.5" />
-                  <span>Package:</span>
+                  <span>软件包</span>
                   {pkg ? (
                     <GoToButton
                       path="/$accountId/app/packages/$id"
@@ -466,11 +466,11 @@ export default function ReleaseDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Attributes">
+                <CollapsibleCard title="属性">
                   <div className="md:grid md:grid-cols-2 md:gap-x-6 md:divide-x md:divide-dashed">
                     <div className="space-y-4 md:pr-3">
                       <Attribute.Field
-                        label="Version"
+                        label="版本"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -481,21 +481,21 @@ export default function ReleaseDetails() {
                         }
                       />
                       <Attribute.Field
-                        label="Tag"
+                        label="标签"
                         variant="none"
                         value={
                           <Attribute.Value
                             type="string"
                             value={release.attributes.tag}
                             tooltip={ReleaseAttributeDescriptions.tag}
-                            emptyLabel="Not set"
+                            emptyLabel="未设置"
                           />
                         }
                       />
                     </div>
                     <div className="mt-4 space-y-4 md:mt-0 md:pl-3">
                       <Attribute.Field
-                        label="Backdated"
+                        label="已追溯生效"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -510,15 +510,13 @@ export default function ReleaseDetails() {
 
                   <div className="mt-4">
                     <Attribute.Field
-                      label="Description"
+                      label="说明"
                       variant="stacking"
                       tooltip={ReleaseAttributeDescriptions.description}
                       value={
                         <p className="max-w-full rounded border border-accent bg-background bg-none p-2 text-sm whitespace-pre-wrap text-content-muted">
                           {release.attributes.description ?? (
-                            <span className="text-content-subdued">
-                              Not set
-                            </span>
+                            <span className="text-content-subdued">未设置</span>
                           )}
                         </p>
                       }
@@ -526,21 +524,21 @@ export default function ReleaseDetails() {
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联信息">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={release.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Product"
+                      label="产品"
                       value={
                         <ResourceLink
                           linkage={release.relationships.product?.data}
@@ -549,7 +547,7 @@ export default function ReleaseDetails() {
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Package"
+                      label="软件包"
                       value={
                         <ResourceLink
                           linkage={release.relationships.package?.data}
@@ -560,7 +558,7 @@ export default function ReleaseDetails() {
                 </CollapsibleCard>
 
                 <CollapsibleCard
-                  title="Constraints"
+                  title="约束"
                   subtitle={
                     <Badge className="ml-2 min-h-5 min-w-5 text-sm text-content-muted">
                       {constraints.length}
@@ -568,7 +566,7 @@ export default function ReleaseDetails() {
                   }
                 >
                   {constraintsError ? (
-                    <Badge variant="destructive">ERROR</Badge>
+                    <Badge variant="destructive">错误</Badge>
                   ) : constraintsLoading || constraintsFetching ? (
                     <div className="flex w-full justify-between">
                       <Skeleton className="h-5 w-48 rounded-sm" />
@@ -583,13 +581,13 @@ export default function ReleaseDetails() {
                     ))
                   ) : (
                     <span className="px-2 text-sm text-content-subdued">
-                      None
+                      无
                     </span>
                   )}
                 </CollapsibleCard>
 
                 <CollapsibleCard
-                  title="Artifacts"
+                  title="发行文件"
                   subtitle={
                     <Badge className="ml-2 min-h-5 min-w-5 text-sm text-content-muted">
                       {artifacts.length}
@@ -597,7 +595,7 @@ export default function ReleaseDetails() {
                   }
                 >
                   {artifactsError ? (
-                    <Badge variant="destructive">ERROR</Badge>
+                    <Badge variant="destructive">错误</Badge>
                   ) : artifactsLoading || artifactsFetching ? (
                     <div className="flex w-full justify-between">
                       <Skeleton className="h-5 w-48 rounded-sm" />
@@ -609,28 +607,28 @@ export default function ReleaseDetails() {
                     ))
                   ) : (
                     <span className="px-2 text-sm text-content-subdued">
-                      None
+                      无
                     </span>
                   )}
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={release} />
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard title="Properties" contentClass="space-y-2">
+                  <CollapsibleCard title="基本信息" contentClass="space-y-2">
                     {release ? (
                       <>
                         <Property.Field
                           icon={SquarePlus}
-                          label="Created at"
+                          label="创建时间"
                           type="date"
                           value={release.attributes.created}
                         />
                         <Property.Field
                           icon={SquarePen}
-                          label="Updated at"
+                          label="更新时间"
                           type="date"
                           value={release.attributes.updated}
                         />
@@ -646,7 +644,7 @@ export default function ReleaseDetails() {
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "release", id } }}
@@ -661,7 +659,7 @@ export default function ReleaseDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看全部属性
                   </Button>
                 )}
               </div>
@@ -691,8 +689,8 @@ export default function ReleaseDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概览", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -700,16 +698,16 @@ export default function ReleaseDetails() {
               <TabsContent value="overview" className="space-y-4 p-4">
                 {release ? (
                   <>
-                    <Property.Section title="Properties">
+                    <Property.Section title="基本信息">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建时间"
                         type="date"
                         value={release.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新时间"
                         type="date"
                         value={release.attributes.updated}
                       />
@@ -741,7 +739,7 @@ export default function ReleaseDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看全部属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -755,35 +753,35 @@ export default function ReleaseDetails() {
 
       <ConfirmationModal
         title={`Delete ${release?.attributes.name || truncateId(id)}`}
-        description="Are you sure you want to delete this release?"
+        description="确定删除此版本吗？"
         open={open.delete}
         disabled={deleteRelease.isPending}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeleteRelease}
-        label="Delete"
+        label="删除"
         variant="destructive"
         confirmText={release?.attributes.name || "delete release"}
       />
 
       <ConfirmationModal
         title={`Publish ${release?.attributes.name || truncateId(id)}`}
-        description="Are you sure you want to publish this release? Once published, it will be accessible to entitled users."
+        description="确定发布此版本吗？发布后有权益的用户可访问。"
         open={open.publish}
         disabled={publishRelease.isPending}
         onClose={() => toggleOpen("publish", false)}
         onConfirm={handlePublishRelease}
-        label="Publish"
+        label="发布"
         variant="default"
       />
 
       <ConfirmationModal
         title={`Yank ${release?.attributes.name || truncateId(id)}`}
-        description="Are you sure you want to yank this release? Yanked releases are delisted and no longer accessible to users."
+        description="确定撤下此版本吗？撤下后用户将无法访问此版本。"
         open={open.yank}
         disabled={yankRelease.isPending}
         onClose={() => toggleOpen("yank", false)}
         onConfirm={handleYankRelease}
-        label="Yank"
+        label="撤下"
         variant="destructive"
       />
 

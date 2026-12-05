@@ -45,7 +45,7 @@ export default function EditEntitlementForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Entitlements.UpdateValues) => {
       await updateEntitlement.mutateAsync(values)
-      toast({ message: "Entitlement updated", variant: "success" })
+      toast({ message: "已更新权益", variant: "success" })
     },
     [updateEntitlement],
   )
@@ -56,11 +56,11 @@ export default function EditEntitlementForm({
         <Forms.Layout.Sheet
           title="编辑权益"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update entitlement"
+          errorMessage="权益更新失败"
           isPending={updateEntitlement.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Entitlements.Form.Fields
                 schema="edit"

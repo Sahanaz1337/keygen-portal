@@ -96,10 +96,10 @@ export default function Dashboard({ className }: { className?: string }) {
   const reduced = useReducedMotion()
 
   const [metrics, setMetrics] = useState<MetricState[]>(() => [
-    { label: "ALUs", value: 16, spark: walk(24, 12, 4), color: GREEN },
-    { label: "Users", value: 5, spark: walk(24, 6, 2), color: PINK },
-    { label: "Licenses", value: 14, spark: walk(24, 12, 3), color: PINK },
-    { label: "Machines", value: 8, spark: walk(24, 8, 2), color: PINK },
+    { label: "活跃授权用户", value: 16, spark: walk(24, 12, 4), color: GREEN },
+    { label: "用户", value: 5, spark: walk(24, 6, 2), color: PINK },
+    { label: "卡密", value: 14, spark: walk(24, 12, 3), color: PINK },
+    { label: "设备", value: 8, spark: walk(24, 8, 2), color: PINK },
   ])
   const [requests, setRequests] = useState<Bar[]>(() => makeBars(60))
   const [validations, setValidations] = useState<Bar[]>(() => makeBars(60))
@@ -157,8 +157,8 @@ export default function Dashboard({ className }: { className?: string }) {
   }, [reduced])
 
   const activity = [
-    { title: "Requests", bars: requests },
-    { title: "Validations", bars: validations },
+    { title: "请求", bars: requests },
+    { title: "验证", bars: validations },
   ]
 
   return (
@@ -183,7 +183,7 @@ export default function Dashboard({ className }: { className?: string }) {
 
       <div className="min-w-0 flex-1 space-y-5 p-5">
         <h3 className="font-owners-wide text-sm font-medium text-content-loud">
-          Metrics
+          仪表盘
         </h3>
 
         <div className="grid grid-cols-4 gap-3">
@@ -205,14 +205,14 @@ export default function Dashboard({ className }: { className?: string }) {
         </div>
 
         <div>
-          <SectionHeader title="Heatmaps" range="Next 1 year" />
+          <SectionHeader title="热力图" range="Next 1 year" />
           <div className="rounded-lg border p-4">
             <div className="mb-3 flex items-center justify-between">
               <span className="text-xs font-medium text-content-muted">
-                License expirations
+                卡密到期
               </span>
               <span className="text-[11px] text-content-subdued">
-                View all ›
+                查看全部 ›
               </span>
             </div>
             <div
@@ -246,7 +246,7 @@ export default function Dashboard({ className }: { className?: string }) {
         </div>
 
         <div>
-          <SectionHeader title="Activity" range="Last 90 days" />
+          <SectionHeader title="活跃度" range="Last 90 days" />
           <div className="grid grid-cols-2 gap-3">
             {activity.map(({ title, bars }) => (
               <div key={title} className="rounded-lg border p-4">
@@ -263,7 +263,7 @@ export default function Dashboard({ className }: { className?: string }) {
         </div>
 
         <div>
-          <SectionHeader title="Events" range="Last 30 days" />
+          <SectionHeader title="事件" range="Last 30 days" />
           <div className="mb-3 flex gap-1 text-xs">
             {["Licenses", "Machines", "Processes", "Releases", "Users"].map(
               (tab, i) => (
@@ -301,7 +301,7 @@ export default function Dashboard({ className }: { className?: string }) {
                     />
                   ) : (
                     <span className="text-[11px] text-content-disabled">
-                      No analytics data for this range.
+                      这个时间范围暂无统计数据。
                     </span>
                   )}
                 </div>

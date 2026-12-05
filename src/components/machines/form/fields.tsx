@@ -212,7 +212,7 @@ function NameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Machine name"
+            label="设备名称"
             variant={fieldVariant}
             tooltip={descriptions.name}
             optional
@@ -223,7 +223,7 @@ function NameField({
                   {...field}
                   value={field.value || ""}
                   variant="title"
-                  placeholder="Enter machine name..."
+                  placeholder="输入设备名称…"
                   className="h-14 border-accent px-4 text-xl placeholder:text-content-subdued! md:text-2xl"
                   autoFocus={autoFocus}
                   autoComplete="off"
@@ -232,7 +232,7 @@ function NameField({
                 <Input
                   {...field}
                   value={field.value || ""}
-                  placeholder="Enter machine name..."
+                  placeholder="输入设备名称…"
                   autoFocus={autoFocus}
                   autoComplete="off"
                 />
@@ -264,7 +264,7 @@ function FingerprintField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Fingerprint"
+            label="设备指纹"
             variant={fieldVariant}
             tooltip={descriptions.fingerprint}
           >
@@ -272,7 +272,7 @@ function FingerprintField({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="Enter machine fingerprint..."
+                placeholder="输入设备指纹…"
                 autoFocus={autoFocus}
                 autoComplete="off"
               />
@@ -305,7 +305,7 @@ function LicenseIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="License"
+            label="卡密"
             variant={fieldVariant}
             tooltip={descriptions.license}
           >
@@ -344,7 +344,7 @@ function PlatformField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Platform"
+            label="平台"
             variant={fieldVariant}
             tooltip={descriptions.platform}
             optional
@@ -353,7 +353,7 @@ function PlatformField({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="Enter platform..."
+                placeholder="输入平台…"
                 autoFocus={autoFocus}
               />
             </FormControl>
@@ -383,7 +383,7 @@ function HostnameField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Hostname"
+            label="主机名"
             variant={fieldVariant}
             tooltip={descriptions.hostname}
             optional
@@ -392,7 +392,7 @@ function HostnameField({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="Enter hostname..."
+                placeholder="输入主机名…"
                 autoFocus={autoFocus}
               />
             </FormControl>
@@ -422,7 +422,7 @@ function IpField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="IP address"
+            label="IP 地址"
             variant={fieldVariant}
             tooltip={descriptions.ip}
             optional
@@ -431,7 +431,7 @@ function IpField({
               <Input
                 {...field}
                 value={field.value || ""}
-                placeholder="Enter IP address..."
+                placeholder="输入 IP 地址…"
                 autoFocus={autoFocus}
               />
             </FormControl>
@@ -461,7 +461,7 @@ function CoresField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Cores"
+            label="CPU 核心数"
             variant={fieldVariant}
             tooltip={descriptions.cores}
             optional
@@ -499,7 +499,7 @@ function MemoryField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Memory"
+            label="内存"
             variant={fieldVariant}
             tooltip={descriptions.memory}
             optional
@@ -538,7 +538,7 @@ function DiskField({
       render={({ field }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Disk"
+            label="磁盘"
             variant={fieldVariant}
             tooltip={descriptions.disk}
             optional
@@ -605,7 +605,7 @@ function GroupIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Group"
+            label="分组"
             variant={fieldVariant}
             tooltip={descriptions.group}
             optional
@@ -645,7 +645,7 @@ function OwnerIdField({
       render={({ field, fieldState }) => (
         <FormItem>
           <Forms.Field.Header
-            label="Owner"
+            label="所有者"
             variant={fieldVariant}
             tooltip={descriptions.owner}
             optional

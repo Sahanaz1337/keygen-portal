@@ -104,7 +104,7 @@ function LeaderboardCard({
   })
   const chartConfig = {
     count: {
-      label: "Requests",
+      label: "请求",
       color: GREEN,
     },
   } satisfies ChartConfig
@@ -225,7 +225,7 @@ function LeaderboardCard({
                 </span>
                 {requestLogSearch && (
                   <p className="mt-1.5 text-content-subdued">
-                    Click to view request logs
+                    点击查看请求日志
                   </p>
                 )}
               </>
@@ -247,11 +247,11 @@ function LicenseLeaderboardTooltip({ licenseId }: { licenseId: string }) {
       {isLoading ? (
         <Skeleton className="h-4 w-40 rounded-sm" />
       ) : unavailable ? (
-        <p className="font-medium text-content-muted">License unavailable</p>
+        <p className="font-medium text-content-muted">卡密不可用</p>
       ) : (
         <p className="truncate font-medium text-content-muted">
           {license?.attributes.name || (
-            <span className="text-content-disabled">(name not set)</span>
+            <span className="text-content-disabled">（未命名）</span>
           )}
         </p>
       )}
@@ -265,7 +265,7 @@ function LicenseLeaderboardTooltip({ licenseId }: { licenseId: string }) {
         {!unavailable && (
           <>
             <div className="flex items-center justify-between gap-3">
-              <dt className="text-content-subdued">Status</dt>
+              <dt className="text-content-subdued">状态</dt>
               <dd>
                 {isLoading ? (
                   <Skeleton className="h-4 w-16 rounded-sm" />
@@ -274,19 +274,19 @@ function LicenseLeaderboardTooltip({ licenseId }: { licenseId: string }) {
                     {LicenseStatusLabels[status]}
                   </Badge>
                 ) : (
-                  <span className="text-content-subdued">None</span>
+                  <span className="text-content-subdued">无</span>
                 )}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3">
-              <dt className="shrink-0 text-content-subdued">Owner</dt>
+              <dt className="shrink-0 text-content-subdued">所有者</dt>
               <dd className="min-w-0 truncate text-right text-content-normal">
                 {isLoading ? (
                   <Skeleton className="ml-auto h-4 w-24 rounded-sm" />
                 ) : ownerLinkage ? (
                   <Owner linkage={ownerLinkage} />
                 ) : (
-                  <span className="text-content-subdued">None</span>
+                  <span className="text-content-subdued">无</span>
                 )}
               </dd>
             </div>
@@ -296,13 +296,12 @@ function LicenseLeaderboardTooltip({ licenseId }: { licenseId: string }) {
 
       {unavailable && (
         <p className="mt-2 text-content-subdued">
-          This license may not be accessible from this environment, or you may
-          not have permission.
+          当前环境或账号可能没有访问这张卡密的权限。
         </p>
       )}
 
       <div className="my-2 h-px bg-accent" />
-      <p className="text-content-subdued">Click to view request logs</p>
+      <p className="text-content-subdued">点击查看请求日志</p>
     </div>
   )
 }

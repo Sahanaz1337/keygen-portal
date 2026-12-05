@@ -239,13 +239,13 @@ export default function PermissionSelect({
   }
 
   const summary = isNoneSelected ? (
-    <Badge className="h-5 text-content-muted">None</Badge>
+    <Badge className="h-5 text-content-muted">无</Badge>
   ) : isWildcardSelected ? (
-    <Badge className="h-5 text-content-muted">All permissions</Badge>
+    <Badge className="h-5 text-content-muted">全部权限</Badge>
   ) : items.length > 0 ? (
     <span className="flex items-center gap-2 text-content-muted">
       <Badge className="h-5 text-content-muted">{items.length}</Badge>
-      of {options.length} permissions
+      of {options.length} 权限
     </span>
   ) : (
     <span className="text-content-subdued">{placeholder}</span>
@@ -277,12 +277,12 @@ export default function PermissionSelect({
 
       <DialogContent className="flex h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden p-0 md:min-w-4xl">
         <DialogHeader className="flex items-start border-b border-accent p-4 pt-3">
-          <DialogTitle className="text-base">Permissions</DialogTitle>
+          <DialogTitle className="text-base">权限</DialogTitle>
           <DialogDescription className="text-sm text-content-subdued">
             {isNoneSelected
-              ? "No permissions"
+              ? "无权限"
               : isWildcardSelected
-                ? "All permissions"
+                ? "全部权限"
                 : items.length > 0
                   ? `${items.length} of ${options.length} permissions`
                   : emptyDescription}
@@ -293,7 +293,7 @@ export default function PermissionSelect({
           className="flex min-h-0 flex-1 flex-col bg-transparent"
           filter={permissionFilter}
         >
-          <CommandInput placeholder="Search permissions..." />
+          <CommandInput placeholder="搜索权限…" />
 
           <div ref={listRef} className="relative min-h-0 flex-1">
             <CommandList className="h-full max-h-none overflow-hidden [&_[cmdk-list-sizer]]:h-full">
@@ -321,7 +321,7 @@ export default function PermissionSelect({
             onClick={() => setOpen(false)}
             className="ml-auto max-w-48 flex-1 basis-1/3"
           >
-            Done
+            完成
           </Button>
         </div>
       </DialogContent>
@@ -369,7 +369,7 @@ function PermissionSelectList({
   return (
     <>
       <CommandEmpty className="p-4 text-sm text-content-normal">
-        No permissions found
+        未找到权限
       </CommandEmpty>
 
       {groups.map((group) => {
@@ -519,7 +519,7 @@ const PermissionRow = memo(function PermissionRow({
           {locked ? (
             <TooltipBadge
               value="Locked"
-              tooltip="You cannot grant this permission."
+              tooltip="你无法授予此权限。"
               className="px-1 pr-0.5 text-xs text-content-subdued"
               contentClassName="text-nowrap bg-background-4"
             />
@@ -527,7 +527,7 @@ const PermissionRow = memo(function PermissionRow({
             isDefault && (
               <TooltipBadge
                 value="Default"
-                tooltip="This permission is included by default for this role."
+                tooltip="此角色默认拥有此权限。"
                 className="px-1 pr-0.5 text-xs text-content-subdued"
                 contentClassName="text-nowrap bg-background-4"
               />
@@ -643,7 +643,7 @@ function RequiredScrollHint({
       >
         <Notice variant="warning">
           <Notice.Description className="flex items-center gap-2 text-nowrap">
-            Missing required permissions for Portal access
+            缺少进入管理后台所需权限
             <ArrowDown className="size-4" />
           </Notice.Description>
         </Notice>

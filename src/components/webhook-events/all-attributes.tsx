@@ -23,7 +23,7 @@ export default function AllAttributes({
   return (
     <AttributeGroup
       webhookEvent={webhookEvent}
-      title="Attributes"
+      title="属性"
       keys={keys}
       className={className}
     />

@@ -36,7 +36,7 @@ export default function TeamFilterBar({
       onClearAll={() => onChange({ roles: InternalRoles })}
     >
       <Filters.ArrayFilter
-        label="Roles"
+        label="角色"
         icon={Shield}
         options={ROLE_OPTIONS}
         value={
@@ -49,7 +49,7 @@ export default function TeamFilterBar({
         }
       />
       <Filters.MetadataFilter
-        label="Metadata"
+        label="元数据"
         icon={Braces}
         value={filters.metadata}
         onChange={(metadata) => onChange({ ...filters, metadata })}

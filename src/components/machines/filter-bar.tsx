@@ -25,8 +25,8 @@ import { type MachineFilters } from "@/queries/machines"
 import { HeartbeatStatus } from "@/types/machines"
 
 const STATUS_OPTIONS = [
-  { label: "Alive", value: HeartbeatStatus.Alive },
-  { label: "Dead", value: HeartbeatStatus.Dead },
+  { label: "心跳正常", value: HeartbeatStatus.Alive },
+  { label: "心跳失效", value: HeartbeatStatus.Dead },
 ]
 
 interface MachineFilterBarProps {
@@ -72,7 +72,7 @@ export default function MachineFilterBar({
       onClearAll={() => onChange({})}
       pinned={
         <Filters.EnumFilter
-          label="Status"
+          label="状态"
           icon={CircleDot}
           options={STATUS_OPTIONS}
           value={filters.status}
@@ -81,9 +81,9 @@ export default function MachineFilterBar({
       }
     >
       <Filters.StringFilter
-        label="Fingerprint"
+        label="设备指纹"
         icon={Fingerprint}
-        placeholder="e.g. 4d:Eq:UV:D3:XZ..."
+        placeholder="例如 4d:Eq:UV:D3:XZ..."
         value={filters.fingerprint}
         onChange={(fingerprint) => onChange({ ...filters, fingerprint })}
       />
@@ -95,14 +95,14 @@ export default function MachineFilterBar({
         onChange={(ip) => onChange({ ...filters, ip })}
       />
       <Filters.StringFilter
-        label="Hostname"
+        label="主机名"
         icon={Monitor}
-        placeholder="e.g. torvalds"
+        placeholder="例如 torvalds"
         value={filters.hostname}
         onChange={(hostname) => onChange({ ...filters, hostname })}
       />
       <Filters.ResourceFilter
-        label="Product"
+        label="产品"
         icon={Box}
         resource="products"
         options={products}
@@ -111,7 +111,7 @@ export default function MachineFilterBar({
         onChange={(product) => onChange({ ...filters, product })}
       />
       <Filters.ResourceFilter
-        label="Policy"
+        label="授权策略"
         icon={Shield}
         resource="policies"
         options={policies}
@@ -120,7 +120,7 @@ export default function MachineFilterBar({
         onChange={(policy) => onChange({ ...filters, policy })}
       />
       <Filters.ResourceFilter
-        label="License"
+        label="卡密"
         icon={KeyRound}
         resource="licenses"
         options={licenses}
@@ -129,7 +129,7 @@ export default function MachineFilterBar({
         onChange={(license) => onChange({ ...filters, license })}
       />
       <Filters.ResourceFilter
-        label="Owner"
+        label="所有者"
         icon={User}
         resource="users"
         options={users}
@@ -138,7 +138,7 @@ export default function MachineFilterBar({
         onChange={(owner) => onChange({ ...filters, owner })}
       />
       <Filters.ResourceFilter
-        label="User"
+        label="用户"
         icon={Users}
         resource="users"
         options={users}
@@ -147,7 +147,7 @@ export default function MachineFilterBar({
         onChange={(user) => onChange({ ...filters, user })}
       />
       <Filters.ResourceFilter
-        label="Group"
+        label="分组"
         icon={SquareStack}
         resource="groups"
         options={groups}
@@ -156,7 +156,7 @@ export default function MachineFilterBar({
         onChange={(group) => onChange({ ...filters, group })}
       />
       <Filters.MetadataFilter
-        label="Metadata"
+        label="元数据"
         icon={Braces}
         value={filters.metadata}
         onChange={(metadata) => onChange({ ...filters, metadata })}

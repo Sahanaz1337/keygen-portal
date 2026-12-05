@@ -211,7 +211,7 @@ export default function ValidationDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="flex w-full flex-col overflow-hidden p-0 focus:outline-none md:min-w-4xl">
         <DialogHeader className="flex items-start border-b border-accent p-4 pt-3">
-          <DialogTitle className="text-base">Validate your license</DialogTitle>
+          <DialogTitle className="text-base">验证卡密</DialogTitle>
           <DialogDescription className="sr-only" />
         </DialogHeader>
 
@@ -230,9 +230,7 @@ export default function ValidationDialog({
                 )}
               >
                 <Notice className="w-fit">
-                  <Notice.Title>
-                    Validate your license key against the Keygen API
-                  </Notice.Title>
+                  <Notice.Title>通过 Keygen API 验证卡密</Notice.Title>
                   <Notice.Description>
                     Copy the snippet below and run it from your own terminal, or
                     paste it into the terminal here.
@@ -252,9 +250,7 @@ export default function ValidationDialog({
             {phase === "done" && validation?.meta.valid && (
               <Motion.Rise duration={0.3}>
                 <Notice className="mt-4 w-fit">
-                  <Notice.Title>
-                    Congratulations — you've completed the Quickstart!
-                  </Notice.Title>
+                  <Notice.Title>已完成快速入门。</Notice.Title>
                   <Notice.Description>
                     <span className="mt-1 block">
                       {environment
@@ -268,7 +264,7 @@ export default function ValidationDialog({
                           disabled={switching}
                           onClick={handleSwitchEnvironment}
                         >
-                          Switch Environment
+                          切换环境
                         </Button>
                       ) : (
                         <ul className="mr-6 list-disc gap-1 text-sm text-content-normal">
@@ -276,7 +272,7 @@ export default function ValidationDialog({
                             <GoToButton
                               path="/$accountId/app/products"
                               params={{ accountId: keygen.config.id }}
-                              label="View Products"
+                              label="查看产品"
                               buttonClassName="text-xs"
                             />
                           </li>
@@ -284,7 +280,7 @@ export default function ValidationDialog({
                             <GoToButton
                               path="/$accountId/app/policies"
                               params={{ accountId: keygen.config.id }}
-                              label="View Policies"
+                              label="查看授权策略"
                               buttonClassName="text-xs"
                             />
                           </li>
@@ -292,7 +288,7 @@ export default function ValidationDialog({
                             <GoToButton
                               path="/$accountId/app/licenses"
                               params={{ accountId: keygen.config.id }}
-                              label="View Licenses"
+                              label="查看卡密"
                               buttonClassName="text-xs"
                             />
                           </li>
@@ -306,7 +302,7 @@ export default function ValidationDialog({
                           asChild
                         >
                           <a href={DOCS_URL} target="_blank" rel="noreferrer">
-                            Open documentation
+                            打开文档
                             <ExternalLink className="size-3.5" />
                           </a>
                         </Button>
@@ -322,7 +318,7 @@ export default function ValidationDialog({
                             target="_blank"
                             rel="noreferrer"
                           >
-                            Open API reference
+                            打开 API 参考
                             <ExternalLink className="size-3.5" />
                           </a>
                         </Button>
@@ -336,9 +332,9 @@ export default function ValidationDialog({
             {phase === "done" && validation && !validation.meta.valid && (
               <Motion.Rise duration={0.3}>
                 <Notice variant="warning" className="max-w-3xl">
-                  <Notice.Title>The license didn't validate.</Notice.Title>
+                  <Notice.Title>卡密验证未通过。</Notice.Title>
                   <Notice.Description>
-                    The API returned {validation.meta.code}; the license{" "}
+                    API 返回了 {validation.meta.code}; the license{" "}
                     {validation.meta.detail}. Adjust your policy or license,
                     then paste the command again to re-run the validation.
                   </Notice.Description>
@@ -349,7 +345,7 @@ export default function ValidationDialog({
         </ScrollArea>
 
         <DialogFooter className="gap-4 border-t border-accent p-4">
-          <Button onClick={() => handleOpenChange(false)}>Close</Button>
+          <Button onClick={() => handleOpenChange(false)}>关闭</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

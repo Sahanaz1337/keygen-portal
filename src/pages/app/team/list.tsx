@@ -76,7 +76,7 @@ export default function TeamPage() {
     <section className="flex h-screen flex-col">
       <PageHeader>
         <div className="flex w-full items-center gap-3">
-          <h1 className="font-semibold text-content-muted">Team</h1>
+          <h1 className="font-semibold text-content-muted">团队</h1>
           <Separator orientation="vertical" className="mt-0.5 ml-1 min-h-4" />
           {plan != null && !isMobile && (
             <p className="mt-0.25 text-sm text-content-subdued">
@@ -94,7 +94,7 @@ export default function TeamPage() {
         </div>
         <Can permission="admin.invite">
           <Button size="sm" onClick={() => setOpen({ inviteTeammate: true })}>
-            Invite Teammate
+            邀请团队成员
           </Button>
         </Can>
       </PageHeader>

@@ -14,7 +14,7 @@ export default function ResourceCell(
   }
 
   if (props.isEmpty) {
-    return <EmptyCell label="None" />
+    return <EmptyCell label="无" />
   }
 
   return props.children

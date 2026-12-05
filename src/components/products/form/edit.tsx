@@ -55,7 +55,7 @@ export default function EditProductForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Products.UpdateValues) => {
       await updateProduct.mutateAsync(values)
-      toast({ message: "Product updated", variant: "success" })
+      toast({ message: "已更新产品", variant: "success" })
     },
     [updateProduct],
   )
@@ -70,12 +70,12 @@ export default function EditProductForm({
         <Forms.Layout.Sheet
           title="编辑产品"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update product"
+          errorMessage="产品更新失败"
           isPending={updateProduct.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
           size={keygen.config.isCE ? "fullscreen" : "default"}
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <Products.Form.Fields
                 schema="edit"

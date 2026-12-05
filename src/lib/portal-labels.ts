@@ -37,6 +37,11 @@ const labels: Record<string, string> = {
   Permissions: "权限",
   Developers: "开发者",
   Billing: "账单",
+  "Sign in": "登录",
+  "Create an account": "创建账户",
+  "Forgot password": "忘记密码",
+  "Reset password": "重置密码",
+  "SSO error": "单点登录失败",
 }
 
 export function portalLabel(label: string) {

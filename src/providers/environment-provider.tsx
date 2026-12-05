@@ -70,7 +70,7 @@ function RootEnvironmentProvider({
           keygen.activeEnvironment.set({ ...selection, token })
         }
       } catch (error) {
-        toast({ message: "Unauthorized", variant: "error" })
+        toast({ message: "未授权", variant: "error" })
 
         throw error
       } finally {

@@ -27,12 +27,12 @@ import { LicenseStatus, LicenseStatusLabels } from "@/types/licenses"
 import { type LicenseFilters } from "@/queries/licenses"
 
 const DURATION_PRESETS = [
-  { label: "3 days", value: "P3D" },
-  { label: "7 days", value: "P7D" },
-  { label: "30 days", value: "P30D" },
-  { label: "60 days", value: "P60D" },
-  { label: "90 days", value: "P90D" },
-  { label: "1 year", value: "P1Y" },
+  { label: "3 天", value: "P3D" },
+  { label: "7 天", value: "P7D" },
+  { label: "30 天", value: "P30D" },
+  { label: "60 天", value: "P60D" },
+  { label: "90 天", value: "P90D" },
+  { label: "1 年", value: "P1Y" },
 ] as const
 
 const STATUS_OPTIONS = Object.values(LicenseStatus).map((status) => ({
@@ -43,50 +43,50 @@ const STATUS_OPTIONS = Object.values(LicenseStatus).map((status) => ({
 const EXPIRES_OPTIONS = [
   {
     type: "duration",
-    label: "Within",
+    label: "范围内",
     op: "within",
     options: DURATION_PRESETS,
   },
-  { type: "date", label: "On", op: "on" },
-  { type: "date", label: "Before", op: "before" },
-  { type: "date", label: "After", op: "after" },
+  { type: "date", label: "等于", op: "on" },
+  { type: "date", label: "早于", op: "before" },
+  { type: "date", label: "晚于", op: "after" },
 ] as const
 
 const EXPIRED_OPTIONS = [
   {
     type: "duration",
-    label: "Within",
+    label: "范围内",
     op: "within",
     options: DURATION_PRESETS,
   },
-  { type: "date", label: "On", op: "on" },
-  { type: "date", label: "Before", op: "before" },
-  { type: "date", label: "After", op: "after" },
+  { type: "date", label: "等于", op: "on" },
+  { type: "date", label: "早于", op: "before" },
+  { type: "date", label: "晚于", op: "after" },
 ] as const
 
 const ACTIVITY_OPTIONS = [
   {
     type: "duration",
-    label: "Inside",
+    label: "在范围内",
     op: "inside",
     options: DURATION_PRESETS,
   },
   {
     type: "duration",
-    label: "Outside",
+    label: "在范围外",
     op: "outside",
     options: DURATION_PRESETS,
   },
-  { type: "date", label: "Before", op: "before" },
-  { type: "date", label: "After", op: "after" },
+  { type: "date", label: "早于", op: "before" },
+  { type: "date", label: "晚于", op: "after" },
 ] as const
 
 const ACTIVATIONS_OPTIONS = [
-  { label: "Equal to", op: "eq" },
-  { label: "Greater than", op: "gt" },
-  { label: "At least", op: "gte" },
-  { label: "Less than", op: "lt" },
-  { label: "At most", op: "lte" },
+  { label: "等于", op: "eq" },
+  { label: "大于", op: "gt" },
+  { label: "至少", op: "gte" },
+  { label: "小于", op: "lt" },
+  { label: "至多", op: "lte" },
 ] as const
 
 interface LicenseFilterBarProps {
@@ -129,7 +129,7 @@ export default function LicenseFilterBar({
       onClearAll={() => onChange({})}
       pinned={
         <Filters.EnumFilter
-          label="Status"
+          label="状态"
           icon={CircleDot}
           options={STATUS_OPTIONS}
           value={filters.status}
@@ -138,53 +138,53 @@ export default function LicenseFilterBar({
       }
     >
       <Filters.TemporalFilter
-        label="Expires"
+        label="到期时间"
         icon={Clock}
         options={EXPIRES_OPTIONS}
         value={filters.expires}
         onChange={(expires) => onChange({ ...filters, expires })}
       />
       <Filters.TemporalFilter
-        label="Expired"
+        label="已过期"
         icon={ClockAlert}
         options={EXPIRED_OPTIONS}
         value={filters.expired}
         onChange={(expired) => onChange({ ...filters, expired })}
       />
       <Filters.TemporalFilter
-        label="Activity"
+        label="活跃度"
         icon={Activity}
         options={ACTIVITY_OPTIONS}
         value={filters.activity}
         onChange={(activity) => onChange({ ...filters, activity })}
       />
       <Filters.BooleanFilter
-        label="Activated"
+        label="已激活"
         icon={Workflow}
         value={filters.activated}
         onChange={(activated) => onChange({ ...filters, activated })}
       />
       <Filters.NumericFilter
-        label="Activations"
+        label="激活数量"
         icon={Network}
         options={ACTIVATIONS_OPTIONS}
         value={filters.activations}
         onChange={(activations) => onChange({ ...filters, activations })}
       />
       <Filters.BooleanFilter
-        label="Assigned"
+        label="已分配"
         icon={UserCheck}
         value={filters.assigned}
         onChange={(assigned) => onChange({ ...filters, assigned })}
       />
       <Filters.BooleanFilter
-        label="Unassigned"
+        label="未分配"
         icon={UserX}
         value={filters.unassigned}
         onChange={(unassigned) => onChange({ ...filters, unassigned })}
       />
       <Filters.ResourceFilter
-        label="Product"
+        label="产品"
         icon={Box}
         resource="products"
         options={products}
@@ -193,7 +193,7 @@ export default function LicenseFilterBar({
         onChange={(product) => onChange({ ...filters, product })}
       />
       <Filters.ResourceFilter
-        label="Policy"
+        label="授权策略"
         icon={Shield}
         resource="policies"
         options={policies}
@@ -202,7 +202,7 @@ export default function LicenseFilterBar({
         onChange={(policy) => onChange({ ...filters, policy })}
       />
       <Filters.ResourceFilter
-        label="Owner"
+        label="所有者"
         icon={User}
         resource="users"
         options={users}
@@ -211,7 +211,7 @@ export default function LicenseFilterBar({
         onChange={(owner) => onChange({ ...filters, owner })}
       />
       <Filters.ResourceFilter
-        label="User"
+        label="用户"
         icon={Users}
         resource="users"
         options={users}
@@ -220,7 +220,7 @@ export default function LicenseFilterBar({
         onChange={(user) => onChange({ ...filters, user })}
       />
       <Filters.ResourceFilter
-        label="Group"
+        label="分组"
         icon={SquareStack}
         resource="groups"
         options={groups}
@@ -229,7 +229,7 @@ export default function LicenseFilterBar({
         onChange={(group) => onChange({ ...filters, group })}
       />
       <Filters.MetadataFilter
-        label="Metadata"
+        label="元数据"
         icon={Braces}
         value={filters.metadata}
         onChange={(metadata) => onChange({ ...filters, metadata })}

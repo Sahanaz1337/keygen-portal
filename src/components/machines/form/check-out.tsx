@@ -49,14 +49,14 @@ import GuardModal from "@/components/guard-modal"
 import DurationInput from "@/components/duration-input"
 
 const INCLUDE_OPTIONS = [
-  { value: "license.entitlements", label: "Entitlements" },
-  { value: "components", label: "Components" },
-  { value: "license", label: "License" },
-  { value: "license.product", label: "Product" },
-  { value: "license.policy", label: "Policy" },
-  { value: "owner", label: "Owner" },
-  { value: "license.users", label: "Users" },
-  { value: "group", label: "Group" },
+  { value: "license.entitlements", label: "权益" },
+  { value: "components", label: "组件" },
+  { value: "license", label: "卡密" },
+  { value: "license.product", label: "产品" },
+  { value: "license.policy", label: "授权策略" },
+  { value: "owner", label: "所有者" },
+  { value: "license.users", label: "用户" },
+  { value: "group", label: "分组" },
 ]
 
 interface CheckOutMachineFormProps {
@@ -125,7 +125,7 @@ export default function CheckOutMachineForm({
           },
           onError: () => {
             toast({
-              message: "Failed to check out machine",
+              message: "设备签出失败",
               variant: "error",
             })
           },
@@ -160,30 +160,30 @@ export default function CheckOutMachineForm({
             onSubmit={handleCheckOut}
             autoClose={false}
             isPending={checkOutMachine.isPending}
-            submitLabel="Checkout machine"
-            description="Checking out a machine"
+            submitLabel="签出设备文件"
+            description="正在签出设备文件"
           >
             <Forms.Section.Step
               crumb="Include relationships"
               fields={["include"]}
             >
-              <Forms.Section.Card title="Relationships">
+              <Forms.Section.Card title="关联信息">
                 <FormField
                   control={form.control}
                   name="include"
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Relationships"
+                        label="关联信息"
                         variant="stacking"
-                        tooltip="Select the resource relationships to include in the machine file, if any."
+                        tooltip="选择需要写入设备文件的资源关联项。"
                       >
                         <FormControl>
                           <MultiSelect
                             value={field.value ?? []}
                             onChange={(value) => field.onChange(value ?? [])}
                             options={INCLUDE_OPTIONS}
-                            placeholder="Select relationships..."
+                            placeholder="选择关联项…"
                           />
                         </FormControl>
                       </Forms.Field.Header>
@@ -198,7 +198,7 @@ export default function CheckOutMachineForm({
               crumb="Time to live"
               fields={["ttlMode", "ttl"]}
             >
-              <Forms.Section.Card title="Time to live">
+              <Forms.Section.Card title="有效时长">
                 <FormField
                   control={form.control}
                   name="ttlMode"
@@ -248,9 +248,9 @@ export default function CheckOutMachineForm({
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Duration"
+                        label="时长"
                         variant="stacking"
-                        tooltip="Set a custom TTL duration for the machine file."
+                        tooltip="设置设备文件的自定义有效时长。"
                       >
                         <FormControl>
                           <DurationInput
@@ -273,16 +273,16 @@ export default function CheckOutMachineForm({
               crumb="Additional configuration"
               fields={["encrypt", "algorithm"]}
             >
-              <Forms.Section.Card title="Additional options">
+              <Forms.Section.Card title="附加选项">
                 <FormField
                   control={form.control}
                   name="encryptEnabled"
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Encrypt the machine file"
+                        label="加密设备文件"
                         variant="inline"
-                        tooltip="Encryption adds another layer of security to your offline licensing system."
+                        tooltip="加密可以进一步保护离线授权。"
                       >
                         <FormControl>
                           <Checkbox
@@ -301,9 +301,9 @@ export default function CheckOutMachineForm({
                   render={({ field }) => (
                     <FormItem>
                       <Forms.Field.Header
-                        label="Signing algorithm"
+                        label="签名算法"
                         variant="stacking"
-                        tooltip="The cryptographic algorithm used to sign the machine file."
+                        tooltip="为设备文件签名的密码算法。"
                       >
                         <FormControl>
                           <Select
@@ -330,33 +330,26 @@ export default function CheckOutMachineForm({
               </Forms.Section.Card>
 
               <div className="space-y-2 px-8 text-sm text-content-subdued">
-                <p>
-                  Checking out a machine will generate a Machine File, which can
-                  be decoded and used in offline/air-gap environments.
-                </p>
+                <p>签出会生成设备文件，可解码后在离线或隔离环境使用。</p>
                 <ul className="list-inside list-disc space-y-2">
                   <li>
                     You're currently checking out an{" "}
-                    {encryptEnabled ? "encrypted" : "unencrypted"} machine file,
-                    signed with{" "}
+                    {encryptEnabled ? "已加密" : "未加密"} 设备文件，签名算法为{" "}
                     {SigningAlgorithmLabels[algorithm as SigningAlgorithm] ??
                       algorithm}
                     {encryptEnabled && " and encrypted with AES-256-GCM"}.
                   </li>
                   {include.length > 0 && (
-                    <li>
-                      The following relationships will be included in the
-                      machine file: {include.join(", ")}.
-                    </li>
+                    <li>设备文件将包含以下关联项。 {include.join(", ")}.</li>
                   )}
                   <li>
                     {ttlMode === TtlMode.Custom
                       ? `The machine file has a TTL of ${formatTtlLabel(ttl)}.`
                       : ttlMode === TtlMode.Expiry
-                        ? "The machine file's TTL matches the license expiry."
+                        ? "设备文件的有效期与卡密到期时间一致。"
                         : ttlMode === TtlMode.None
-                          ? "The machine file has no TTL."
-                          : "It has the default TTL of 30 days."}
+                          ? "设备文件永久有效。"
+                          : "默认有效期为 30 天。"}
                   </li>
                 </ul>
               </div>
@@ -369,13 +362,13 @@ export default function CheckOutMachineForm({
         <GuardModal
           open={open}
           onOpenChange={handleOpenChange}
-          title="Checkout summary"
+          title="签出摘要"
           warning={
             "Once this modal is closed, the machine file cannot be read again.\nPlease download the file and store it in a safe location before continuing."
           }
           acknowledgment="I understand and/or I have downloaded or copied the machine file."
           action={{
-            label: "Download file",
+            label: "下载文件",
             onClick: () => downloadBlob(certificate, `machine-${id}.lic`),
           }}
         >

@@ -68,14 +68,14 @@ export function isLimitInherited(
 }
 
 export function formatLimitValue(value: number | null): string {
-  return value === null ? "unlimited" : String(value)
+  return value === null ? "不限" : String(value)
 }
 
 export function formatLimitDisplay(
   current: number,
   max: number | null,
 ): string {
-  return `${current} of ${formatLimitValue(max)}`
+  return `${current} / ${formatLimitValue(max)}`
 }
 
 export type LimitAttribute =
@@ -259,7 +259,7 @@ export function getLimitPlaceholder(
   policyValue: number | null | undefined,
 ): string {
   if (policyValue === null || policyValue === undefined) {
-    return "Unlimited"
+    return "不限"
   }
   return policyValue.toString()
 }

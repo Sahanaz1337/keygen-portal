@@ -10,16 +10,16 @@ import LockedOverlay from "@/components/locked-overlay"
 
 export default function PermissionsUpgrade() {
   return (
-    <Forms.Field.Header label="Permissions" variant="stacking">
+    <Forms.Field.Header label="权限" variant="stacking">
       <LockedOverlay
         className="h-64"
         icon={<Lock className="size-4" />}
-        title="Permissions is an EE offering"
-        description="Control what each user, license, product, and token can do across your account. Upgrade to Keygen EE to unlock permissions."
+        title="自定义权限需要企业版"
+        description="自定义账户内用户、卡密、产品和令牌的权限需要 Keygen 企业版。"
         action={
           <Button size="sm" asChild>
             <a href={PRICING_URL} target="_blank" rel="noreferrer">
-              View Pricing
+              查看价格
             </a>
           </Button>
         }

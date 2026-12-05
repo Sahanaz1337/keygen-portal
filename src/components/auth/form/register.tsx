@@ -56,7 +56,7 @@ export default function RegisterForm() {
       if (errors?.length || !data) {
         throw new APIError(
           errors?.[0] ?? {
-            title: "We couldn't sign you in. Please try logging in.",
+            title: "登录失败，请重试。",
           },
         )
       }
@@ -87,7 +87,7 @@ export default function RegisterForm() {
 
       await handleFormError({
         form,
-        toastMessage: "We couldn't create your account",
+        toastMessage: "账户创建失败",
         apiError,
       })
     }
@@ -167,9 +167,7 @@ export default function RegisterForm() {
                 </div>
 
                 <div className="space-x-2 rounded border border-accent p-2 text-center text-sm select-none">
-                  <span className="text-content-subdued">
-                    已有账户？
-                  </span>
+                  <span className="text-content-subdued">已有账户？</span>
                   <Button
                     asChild
                     variant="link"
@@ -184,24 +182,24 @@ export default function RegisterForm() {
               </form>
               <footer className="pb-8 md:pb-10">
                 <p className="text-center text-xs text-content-subdued select-none">
-                  By clicking the above <strong>Sign Up</strong> button, you
-                  agree to our{" "}
+                  By clicking the above <strong>注册</strong> button, you agree
+                  to our{" "}
                   <a
                     href={TERMS_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="underline transition-colors duration-150 hover:text-content-loud"
                   >
-                    Terms of Service
+                    服务条款
                   </a>{" "}
-                  and{" "}
+                  和{" "}
                   <a
                     href={PRIVACY_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="underline transition-colors duration-150 hover:text-content-loud"
                   >
-                    Privacy Policy
+                    隐私政策
                   </a>
                   .
                 </p>

@@ -127,7 +127,7 @@ function StringInputSegment({
                 : "bg-secondary text-white hover:text-white/75 dark:bg-secondary/20 dark:text-secondary dark:hover:text-secondary-light",
             )}
           >
-            edit...
+            编辑…
           </button>
         )}
       </PopoverTrigger>
@@ -161,7 +161,7 @@ function StringInputSegment({
               className="flex-1 rounded-sm text-sm"
               onClick={handleCancel}
             >
-              Cancel
+              取消
             </Button>
             <Button
               type="button"
@@ -170,7 +170,7 @@ function StringInputSegment({
               onClick={handleSubmit}
               disabled={!internalValue.trim()}
             >
-              Apply
+              应用
             </Button>
           </div>
         </div>

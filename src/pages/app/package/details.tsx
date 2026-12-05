@@ -102,7 +102,7 @@ export default function PackageDetails() {
     deletePackage.mutate(undefined, {
       onSuccess: async () => {
         toast({
-          message: "Package deleted",
+          message: "已删除软件包",
           variant: "success",
         })
         await back()
@@ -122,7 +122,7 @@ export default function PackageDetails() {
                   className="cursor-pointer"
                   onClick={() => breadcrumbBack()}
                 >
-                  Packages
+                  软件包
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -156,7 +156,7 @@ export default function PackageDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Edit
+                    编辑
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                 </Can>
@@ -168,7 +168,7 @@ export default function PackageDetails() {
                     }}
                     className="pb-2 text-base"
                   >
-                    Delete
+                    删除
                   </DropdownMenuItem>
                 </Can>
               </DropdownMenuContent>
@@ -181,7 +181,7 @@ export default function PackageDetails() {
                   disabled={isLoading}
                   onClick={() => toggleOpen("edit", true)}
                 >
-                  Edit
+                  编辑
                 </Button>
               </Can>
               <Can permission="package.delete">
@@ -190,7 +190,7 @@ export default function PackageDetails() {
                   disabled={isLoading}
                   onClick={() => toggleOpen("delete", true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </Can>
             </div>
@@ -218,7 +218,7 @@ export default function PackageDetails() {
               </div>
               <div className="mt-2 flex h-4 items-center text-sm text-content-subdued">
                 <Box className="mr-2 size-4 pt-0.5" />
-                <span>Product:</span>
+                <span>产品</span>
                 {product ? (
                   <GoToButton
                     path="/$accountId/app/products/$id"
@@ -235,11 +235,11 @@ export default function PackageDetails() {
               </div>
 
               <div className="mt-6 space-y-6 md:mt-8">
-                <CollapsibleCard title="Attributes">
+                <CollapsibleCard title="属性">
                   <div className="md:grid md:grid-cols-2 md:gap-x-6 md:divide-x md:divide-dashed">
                     <div className="space-y-4 md:pr-3">
                       <Attribute.Field
-                        label="Key"
+                        label="卡密"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -252,7 +252,7 @@ export default function PackageDetails() {
                     </div>
                     <div className="mt-4 space-y-4 md:mt-0 md:pl-3">
                       <Attribute.Field
-                        label="Engine"
+                        label="引擎"
                         variant="none"
                         value={
                           <Attribute.Value
@@ -263,7 +263,7 @@ export default function PackageDetails() {
                                 : null
                             }
                             tooltip={PackageAttributeDescriptions.engine}
-                            emptyLabel="Not set"
+                            emptyLabel="未设置"
                           />
                         }
                       />
@@ -271,21 +271,21 @@ export default function PackageDetails() {
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Relationships">
+                <CollapsibleCard title="关联信息">
                   <div className="grid gap-4">
                     <Attribute.Field
                       variant="text"
-                      label="Environment"
+                      label="环境"
                       value={
                         <ResourceLink
                           linkage={pkg.relationships.environment?.data}
-                          emptyLabel="Global"
+                          emptyLabel="全局"
                         />
                       }
                     />
                     <Attribute.Field
                       variant="text"
-                      label="Product"
+                      label="产品"
                       value={
                         <ResourceLink
                           linkage={pkg.relationships.product?.data}
@@ -295,23 +295,23 @@ export default function PackageDetails() {
                   </div>
                 </CollapsibleCard>
 
-                <CollapsibleCard title="Metadata" contentClass="p-0">
+                <CollapsibleCard title="元数据" contentClass="p-0">
                   <Metadata resource={pkg} />
                 </CollapsibleCard>
 
                 {isMobile && (
-                  <CollapsibleCard title="Properties" contentClass="space-y-2">
+                  <CollapsibleCard title="基本信息" contentClass="space-y-2">
                     {pkg ? (
                       <>
                         <Property.Field
                           icon={SquarePlus}
-                          label="Created at"
+                          label="创建时间"
                           type="date"
                           value={pkg.attributes.created}
                         />
                         <Property.Field
                           icon={SquarePen}
-                          label="Updated at"
+                          label="更新时间"
                           type="date"
                           value={pkg.attributes.updated}
                         />
@@ -327,7 +327,7 @@ export default function PackageDetails() {
                 )}
 
                 {isMobile && (
-                  <CollapsibleCard title="Events">
+                  <CollapsibleCard title="事件">
                     <EventLogs.Feed
                       compact
                       filters={{ resource: { type: "package", id } }}
@@ -342,7 +342,7 @@ export default function PackageDetails() {
                     className="w-full text-content-muted"
                   >
                     <Logs className="mt-0.5 size-4 text-content-normal" />
-                    View All Attributes
+                    查看全部属性
                   </Button>
                 )}
               </div>
@@ -372,8 +372,8 @@ export default function PackageDetails() {
             <SidebarHeader className="min-h-[70px] justify-end p-0">
               <TabsSwitch
                 options={[
-                  { value: "overview", label: "Overview", icon: Menu },
-                  { value: "events", label: "Events", icon: GitFork },
+                  { value: "overview", label: "概览", icon: Menu },
+                  { value: "events", label: "事件", icon: GitFork },
                 ]}
               />
             </SidebarHeader>
@@ -381,16 +381,16 @@ export default function PackageDetails() {
               <TabsContent value="overview" className="space-y-4 p-4">
                 {pkg ? (
                   <>
-                    <Property.Section title="Properties">
+                    <Property.Section title="基本信息">
                       <Property.Field
                         icon={SquarePlus}
-                        label="Created at"
+                        label="创建时间"
                         type="date"
                         value={pkg.attributes.created}
                       />
                       <Property.Field
                         icon={SquarePen}
-                        label="Updated at"
+                        label="更新时间"
                         type="date"
                         value={pkg.attributes.updated}
                       />
@@ -422,7 +422,7 @@ export default function PackageDetails() {
                 className="w-full text-content-muted"
               >
                 <Logs className="mt-0.5 size-4 text-content-normal" />
-                View All Attributes
+                查看全部属性
               </Button>
             </SidebarFooter>
           </Sidebar>
@@ -436,12 +436,12 @@ export default function PackageDetails() {
 
       <ConfirmationModal
         title={`Delete ${pkg?.attributes.name}`}
-        description="Are you sure you want to delete this package? This will also immediately delete any releases and artifacts."
+        description="确定删除此软件包吗？其版本和发行文件也会立即删除。"
         open={open.delete}
         disabled={deletePackage.isPending}
         onClose={() => toggleOpen("delete", false)}
         onConfirm={handleDeletePackage}
-        label="Delete"
+        label="删除"
         variant="destructive"
         confirmText={pkg?.attributes.name || "delete package"}
       />

@@ -49,7 +49,7 @@ export default function EditWebhookEndpointForm({
   const handleSubmit = useCallback(
     async (values: Schemas.WebhookEndpoints.UpdateValues) => {
       await updateWebhookEndpoint.mutateAsync(values)
-      toast({ message: "Webhook endpoint updated", variant: "success" })
+      toast({ message: "已更新Webhook 端点", variant: "success" })
     },
     [updateWebhookEndpoint],
   )
@@ -60,11 +60,11 @@ export default function EditWebhookEndpointForm({
         <Forms.Layout.Sheet
           title="编辑Webhook 端点"
           onSubmit={handleSubmit}
-          errorMessage="Failed to update webhook endpoint"
+          errorMessage="Webhook 端点更新失败"
           isPending={updateWebhookEndpoint.isPending}
-          submitLabel="Update"
+          submitLabel="更新"
         >
-          <Forms.Section.Columns title="Attributes">
+          <Forms.Section.Columns title="属性">
             <Forms.Section.Column>
               <WebhookEndpoints.Form.Fields
                 schema="edit"

@@ -40,7 +40,7 @@ export default function CreateProcessForm({
   const handleSubmit = useCallback(
     async (values: Schemas.Processes.CreateValues) => {
       const process = await createProcess.mutateAsync(values)
-      toast({ message: "Process spawned", variant: "success" })
+      toast({ message: "进程已启动", variant: "success" })
       await navigateToResource(process)
     },
     [createProcess, navigateToResource],
@@ -52,9 +52,9 @@ export default function CreateProcessForm({
         <Forms.Layout.Wizard
           onSubmit={handleSubmit}
           isPending={createProcess.isPending}
-          submitLabel="Spawn"
-          description="Spawning a new process"
-          errorMessage="Failed to spawn process"
+          submitLabel="启动"
+          description="启动新进程"
+          errorMessage="启动进程失败"
         >
           <Forms.Section.Step
             crumb="Process attributes"
@@ -70,7 +70,7 @@ export default function CreateProcessForm({
               />
             </Forms.Field.Title>
 
-            <Forms.Section.Card title="Process attributes">
+            <Forms.Section.Card title="进程属性">
               <Forms.Section.Columns>
                 <Forms.Section.Column>
                   <Processes.Form.Fields

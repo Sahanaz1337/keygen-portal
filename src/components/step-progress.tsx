@@ -42,7 +42,7 @@ export default function StepProgress({
       >
         {!isHorizontal && (
           <span className="mb-4 font-owners-text text-sm font-medium text-content-subdued">
-            Step {currentIndex + 1}/{steps.length}
+            步骤 {currentIndex + 1}/{steps.length}
           </span>
         )}
         {steps.map((step, i) => {

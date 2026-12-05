@@ -47,8 +47,8 @@ export default function ArtifactAdvancedDialog({
     <Dialog open={open && !hasError} onOpenChange={onOpenChange}>
       <DialogContent className="flex h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden p-0 md:min-w-4xl">
         <DialogHeader className="flex items-start border-b border-accent p-4 pt-3">
-          <DialogTitle className="text-base">Advanced</DialogTitle>
-          <DialogDescription className="sr-only">Advanced</DialogDescription>
+          <DialogTitle className="text-base">高级</DialogTitle>
+          <DialogDescription className="sr-only">高级</DialogDescription>
         </DialogHeader>
         <div className="flex min-h-0 flex-1 flex-col">
           {!artifact || artifactLoading ? (
@@ -75,12 +75,12 @@ export default function ArtifactAdvancedDialog({
                 options={[
                   {
                     value: "attributes",
-                    label: "Other attributes",
+                    label: "其他属性",
                     icon: Text,
                   },
                   {
                     value: "inspect",
-                    label: "Inspect artifact",
+                    label: "查看发行文件",
                     icon: CurlyBraces,
                   },
                 ]}
@@ -93,7 +93,7 @@ export default function ArtifactAdvancedDialog({
                   <div className="flex min-w-0 flex-col gap-2 p-2">
                     <Artifacts.Attributes artifact={artifact} />
 
-                    <CollapsibleCard title="Metadata" contentClass="p-0">
+                    <CollapsibleCard title="元数据" contentClass="p-0">
                       <Metadata resource={artifact} className="p-2" />
                     </CollapsibleCard>
                   </div>

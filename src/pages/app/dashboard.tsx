@@ -4,7 +4,7 @@ import * as Analytics from "@/components/analytics"
 export default function Dashboard() {
   return (
     <section>
-      <PageHeader title="Metrics" />
+      <PageHeader title="仪表盘" />
 
       <div className="space-y-6 p-4 md:p-6">
         <Analytics.Dashboard />
