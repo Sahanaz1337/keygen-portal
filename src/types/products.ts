@@ -63,8 +63,7 @@ export const ProductAttributeDescriptions: Readonly<
   url: "",
   platforms: "",
   permissions: "产品具备的权限。",
-  metadata:
-    "Store arbitrary key/value data on the product for book keeping purposes, additional product info, etc.",
+  metadata: "使用键值对为产品保存补充信息。",
 } as const
 
 export const ProductFormFieldDescriptions: typeof ProductAttributeDescriptions =
@@ -75,7 +74,7 @@ export const ProductFormFieldDescriptions: typeof ProductAttributeDescriptions =
 export const ProductCreateFormFieldDescriptions: typeof ProductFormFieldDescriptions =
   {
     ...ProductFormFieldDescriptions,
-    permissions: "产品具备的权限。 Leave blank to use defaults.",
+    permissions: "产品具备的权限。留空使用默认权限。",
   }
 
 export const ProductEditFormFieldDescriptions: typeof ProductFormFieldDescriptions =
@@ -87,19 +86,19 @@ export const DistributionStrategyDescriptions: Readonly<
   Record<DistributionStrategy, string>
 > = {
   [DistributionStrategy.Licensed]:
-    "Only licensed users, with a valid license, can access releases and release artifacts. API authentication is required.",
+    "持有有效授权的用户可以访问版本与发行文件，并须通过 API 验证。",
   [DistributionStrategy.Open]:
-    "Anybody can access releases. No API authentication required, so this is a great option for public downloads, open-source projects, or freemium products.",
+    "所有用户均可访问版本，无需 API 验证。适用于公开下载和开源项目。",
   [DistributionStrategy.Closed]:
-    "Only admins can access releases. Download links must be generated server-side. API authentication is required.",
+    "只有管理员可通过 API 访问版本。下载链接由服务器生成。",
 } as const
 
 export const DistributionStrategyLabels: Readonly<
   Record<DistributionStrategy, string>
 > = {
-  [DistributionStrategy.Licensed]: "Licensed",
-  [DistributionStrategy.Open]: "Open",
-  [DistributionStrategy.Closed]: "Closed",
+  [DistributionStrategy.Licensed]: "需要授权",
+  [DistributionStrategy.Open]: "公开",
+  [DistributionStrategy.Closed]: "仅管理员",
 } as const
 
 export const ProductPermissions: readonly Permission[] = [
