@@ -7,6 +7,12 @@ import PortalHelp from "@/components/portal-help"
 import CreateProductForm from "@/components/products/form/create"
 import { Button } from "@/components/ui/button"
 import config from "@/keygen/config"
+import { toast } from "@/lib/toast"
+import {
+  bridgeProductMetadataKey,
+  useBridgeProductAccess,
+} from "@/queries/portal-operations"
+import { useUpdateProduct } from "@/queries/products"
 
 export const bridgeProduct = z.object({
   id: z.string().uuid(),
@@ -31,6 +37,39 @@ export const bridgeEndpoint = z.object({
 
 const surface = "rounded-xl border border-accent bg-background-1 p-4"
 
+function RegisterBridgeProduct({ id, name }: { id: string; name: string }) {
+  const update = useUpdateProduct(id)
+  return (
+    <Button
+      size="sm"
+      variant="outline"
+      aria-label={`接入 Bridge：${name}`}
+      disabled={update.isPending}
+      onClick={() =>
+        update.mutate(
+          (current) => ({
+            metadata: {
+              ...current.attributes.metadata,
+              [bridgeProductMetadataKey]: true,
+            },
+          }),
+          {
+            onSuccess: () =>
+              toast({ message: "已接入 Bridge 总控", variant: "success" }),
+            onError: () =>
+              toast({
+                message: "接入 Bridge 失败，请检查产品权限后重试",
+                variant: "error",
+              }),
+          },
+        )
+      }
+    >
+      {update.isPending ? "正在接入" : "接入 Bridge"}
+    </Button>
+  )
+}
+
 export function BridgeOverview({
   section,
   products,
@@ -41,6 +80,14 @@ export function BridgeOverview({
   ingress?: z.infer<typeof bridgeEndpoint>[]
 }) {
   const [open, setOpen] = useState(false)
+  const canCreate = useBridgeProductAccess(
+    section === "products",
+    "product.create",
+  )
+  const canRegister = useBridgeProductAccess(
+    section === "products",
+    "product.update",
+  )
   const registered = products?.filter((item) => item.managed)
   const unregistered = products?.filter((item) => !item.managed)
   if (section === "ingress") {
@@ -87,10 +134,7 @@ export function BridgeOverview({
           <Can permission="product.create">
             <Button
               size="sm"
-              disabled={
-                !products ||
-                import.meta.env.VITE_PORTAL_BRIDGE_PRODUCTS !== "true"
-              }
+              disabled={!canCreate}
               onClick={() => setOpen(true)}
             >
               添加 Bridge 产品
@@ -154,9 +198,6 @@ export function BridgeOverview({
       {unregistered && unregistered.length > 0 && (
         <section className={surface}>
           <h2 className="font-semibold">可登记的 Keygen 产品</h2>
-          <p className="mt-2 text-sm text-content-muted">
-            打开产品并编辑，在「接入 Bridge 总控」中选择登记。
-          </p>
           <ul className="mt-2 divide-y divide-accent">
             {unregistered.map((item) => (
               <li
@@ -170,11 +211,16 @@ export function BridgeOverview({
                 >
                   {item.name}
                 </Link>
-                {item.defaultCoreAssets > 0 && (
-                  <span className="text-xs text-content-muted">
-                    已有 Bridge 默认资产
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {item.defaultCoreAssets > 0 && (
+                    <span className="text-xs text-content-muted">
+                      已有 Bridge 默认资产
+                    </span>
+                  )}
+                  {canRegister && (
+                    <RegisterBridgeProduct id={item.id} name={item.name} />
+                  )}
+                </div>
               </li>
             ))}
           </ul>

@@ -8,8 +8,11 @@ import PageHeader from "@/components/page-header"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import client from "@/keygen/client"
 import config from "@/keygen/config"
+import {
+  portalOperationsKey,
+  readPortalOperations,
+} from "@/queries/portal-operations"
 import { useGetCurrentUser } from "@/queries/users"
 import RequestDetails from "./operation-request-details"
 import RequestAudit, { AuditSelect } from "./request-audit"
@@ -204,9 +207,9 @@ export default function OperationsPage({
   )
   const { settings } = controls
   const query = useQuery({
-    queryKey: ["portal-operations", config.id, me?.id],
-    queryFn: async ({ signal }) =>
-      snapshot.parse(await client.readPortalOperations(signal)),
+    queryKey: portalOperationsKey(me?.id),
+    queryFn: readPortalOperations,
+    select: (data) => snapshot.parse(data),
     enabled: !config.isDemo && !!me,
     gcTime: 0,
     retry: false,

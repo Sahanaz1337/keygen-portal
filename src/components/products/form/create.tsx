@@ -16,9 +16,10 @@ import { toast } from "@/lib/toast"
 
 import * as Forms from "@/components/forms"
 import * as Products from "@/components/products"
-import config from "@/keygen/config"
-import { useGetCurrentUser } from "@/queries/users"
-import { UserRole } from "@/types/users"
+import {
+  bridgeProductMetadataKey,
+  useBridgeProductAccess,
+} from "@/queries/portal-operations"
 import DocumentationLink from "@/components/documentation-link"
 import { BadgeGroup, BadgeGroupItem } from "@/components/badge-group"
 import BridgeOption from "./bridge-option"
@@ -53,11 +54,7 @@ export default function CreateProductForm({
   })
 
   const createProduct = useCreateProduct()
-  const { data: currentUser } = useGetCurrentUser()
-  const showBridge =
-    import.meta.env.VITE_PORTAL_BRIDGE_PRODUCTS === "true" &&
-    config.isCE &&
-    (bridgeManagedDefault || currentUser?.attributes.role === UserRole.Admin)
+  const showBridge = useBridgeProductAccess(open, "product.create")
   const [bridgeManaged, setBridgeManaged] = useState(bridgeManagedDefault)
   const navigateToResource = useResourceNavigate()
 
@@ -68,15 +65,18 @@ export default function CreateProductForm({
 
   const handleSubmit = useCallback(
     async (values: Schemas.Products.CreateValues) => {
+      if (bridgeManagedDefault && !showBridge) {
+        throw new Error("Bridge 产品数据暂不可用，请刷新后重试。")
+      }
       const product = await createProduct.mutateAsync(
         showBridge &&
           (bridgeManaged ||
-            Object.hasOwn(values.metadata ?? {}, "portalBridgeManaged"))
+            Object.hasOwn(values.metadata ?? {}, bridgeProductMetadataKey))
           ? {
               ...values,
               metadata: {
                 ...values.metadata,
-                portalBridgeManaged: bridgeManaged,
+                [bridgeProductMetadataKey]: bridgeManaged,
               },
             }
           : values,
@@ -84,7 +84,13 @@ export default function CreateProductForm({
       toast({ message: "已创建产品", variant: "success" })
       await navigateToResource(product)
     },
-    [bridgeManaged, createProduct, navigateToResource, showBridge],
+    [
+      bridgeManaged,
+      bridgeManagedDefault,
+      createProduct,
+      navigateToResource,
+      showBridge,
+    ],
   )
 
   return (
@@ -135,12 +141,6 @@ export default function CreateProductForm({
               />
             </Forms.Field.CardSelector>
 
-            {showBridge && (
-              <BridgeOption
-                managed={bridgeManaged}
-                onChange={setBridgeManaged}
-              />
-            )}
             <DocumentationLink page="products" />
           </Forms.Section.Step>
 
@@ -177,6 +177,12 @@ export default function CreateProductForm({
               </Forms.Section.Columns>
             </Forms.Section.Card>
 
+            {showBridge && (
+              <BridgeOption
+                managed={bridgeManaged}
+                onChange={setBridgeManaged}
+              />
+            )}
             <DocumentationLink page="products" />
           </Forms.Section.Step>
 

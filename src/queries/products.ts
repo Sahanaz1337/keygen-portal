@@ -8,6 +8,7 @@ import { APIError } from "@/types/api"
 
 import * as keygen from "@/keygen"
 import { diff } from "@/lib/utils"
+import { updatePortalBridgeProduct } from "./portal-operations"
 
 export function useGetProduct(productId: string) {
   const { code } = useEnvironment()
@@ -94,7 +95,12 @@ export function useUpdateProduct(productId: string) {
   const queryClient = useQueryClient()
   const { code } = useEnvironment()
 
-  return useMutation<Product, APIError, Schemas.Products.UpdateValues>({
+  type Changes = Schemas.Products.UpdateValues
+  return useMutation<
+    Product,
+    APIError,
+    Changes | ((current: Product) => Changes)
+  >({
     mutationFn: (values) =>
       keygen.products.get({ id: productId }).then(async (response) => {
         if (response.errors) {
@@ -105,7 +111,7 @@ export function useUpdateProduct(productId: string) {
 
         const changes = diff(
           current.attributes,
-          values,
+          typeof values === "function" ? values(current) : values,
         ) as Schemas.Products.UpdateValues
         if (Object.keys(changes).length === 0) return current
 
@@ -122,6 +128,7 @@ export function useUpdateProduct(productId: string) {
       }),
 
     onSuccess: async (updated) => {
+      await updatePortalBridgeProduct(queryClient, updated)
       queryClient.setQueryData(
         ["products", productId, { environment: code }],
         updated,

@@ -16,8 +16,11 @@ import { recordToMetadataPairs } from "@/schemas/metadata"
 import * as keygen from "@/keygen"
 import * as Forms from "@/components/forms"
 import * as Products from "@/components/products"
-import { useGetCurrentUser } from "@/queries/users"
-import { UserRole } from "@/types/users"
+import {
+  bridgeProductMetadataKey,
+  isBridgeManaged,
+  useBridgeProductAccess,
+} from "@/queries/portal-operations"
 import BridgeOption from "./bridge-option"
 
 interface EditProductFormProps {
@@ -31,14 +34,9 @@ export default function EditProductForm({
 }: EditProductFormProps) {
   const { id } = useParams({ from: "/$accountId/app/products/$id" })
   const { data: product } = useGetProduct(id)
-  const { data: user } = useGetCurrentUser()
   const [bridgeOverride, setBridgeOverride] = useState<boolean | null>(null)
-  const showBridge =
-    product &&
-    keygen.config.isCE &&
-    import.meta.env.VITE_PORTAL_BRIDGE_PRODUCTS === "true" &&
-    user?.attributes.role === UserRole.Admin
-  const registered = product?.attributes.metadata?.portalBridgeManaged
+  const canManageBridge = useBridgeProductAccess(open, "product.update")
+  const showBridge = product && canManageBridge
 
   const updateProduct = useUpdateProduct(product?.id ?? "")
 
@@ -70,7 +68,7 @@ export default function EditProductForm({
               ...values,
               metadata: {
                 ...values.metadata,
-                portalBridgeManaged: bridgeOverride,
+                [bridgeProductMetadataKey]: bridgeOverride,
               },
             }
           : values,
@@ -118,9 +116,7 @@ export default function EditProductForm({
 
           {showBridge && (
             <BridgeOption
-              managed={
-                bridgeOverride ?? (registered === true || registered === "true")
-              }
+              managed={bridgeOverride ?? isBridgeManaged(product)}
               onChange={setBridgeOverride}
             />
           )}
