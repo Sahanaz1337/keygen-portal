@@ -12,6 +12,7 @@ import client from "@/keygen/client"
 import config from "@/keygen/config"
 import { useGetCurrentUser } from "@/queries/users"
 import RequestDetails from "./operation-request-details"
+import RequestAudit, { AuditSelect } from "./request-audit"
 import {
   BridgeOverview,
   PostgresOverview,
@@ -304,7 +305,10 @@ export default function OperationsPage({
           </div>
         )}
         {data && view === "diagnostics" && (
-          <Tabs defaultValue="overview" className="mx-auto w-full max-w-6xl">
+          <Tabs
+            defaultValue="overview"
+            className="mx-auto w-full max-w-[100rem]"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <TabsList
                 aria-label="诊断视图"
@@ -378,6 +382,7 @@ export default function OperationsPage({
             </TabsContent>
 
             <TabsContent value="requests" className="space-y-4">
+              {me && !config.isDemo && <RequestAudit userId={me.id} />}
               <section className={surface}>
                 <h2 className="font-semibold">最近 24 小时请求采样</h2>
                 <p className="mt-1 text-sm text-content-muted">
@@ -417,21 +422,19 @@ export default function OperationsPage({
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="font-semibold">最近请求</h2>
                   <div className="flex flex-wrap items-center gap-3 text-sm">
-                    <label className="flex items-center gap-2">
-                      来源
-                      <select
-                        className="rounded-md border border-accent bg-background px-2 py-1"
-                        value={source}
-                        onChange={(event) => setSource(event.target.value)}
-                      >
-                        <option value="">全部来源</option>
-                        {[
+                    <AuditSelect
+                      label="采样来源"
+                      value={source || "all"}
+                      onChange={(value) =>
+                        setSource(value === "all" ? "" : value)
+                      }
+                      choices={[
+                        ["all", "全部来源"],
+                        ...[
                           ...new Set(data.requests.map((item) => item.source)),
-                        ].map((label) => (
-                          <option key={label}>{label}</option>
-                        ))}
-                      </select>
-                    </label>
+                        ].map((value) => [value, value] as const),
+                      ]}
+                    />
                     <label className="flex items-center gap-1.5">
                       <input
                         type="checkbox"

@@ -97,6 +97,28 @@ export class Client {
   }
 
   async readPortalOperations(signal: AbortSignal): Promise<unknown> {
+    return this.portalRequest("/_portal/operations", signal)
+  }
+
+  async portalAudit(
+    action: "stats" | "query" | "export",
+    signal: AbortSignal,
+    filters?: Record<string, unknown>,
+  ): Promise<unknown> {
+    return this.portalRequest(
+      "/_portal/request-audit/" + action,
+      signal,
+      filters,
+      action === "export",
+    )
+  }
+
+  private async portalRequest(
+    path: string,
+    signal: AbortSignal,
+    filters?: Record<string, unknown>,
+    download = false,
+  ): Promise<unknown> {
     const { token, environment } = this.credentials({ root: true })
     if (
       config.isDemo ||
@@ -106,8 +128,14 @@ export class Client {
     ) {
       throw new Error("unavailable")
     }
-    const response = await fetch("/_portal/operations", {
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+    const response = await fetch(path, {
+      method: filters ? "POST" : "GET",
+      body: filters ? JSON.stringify(filters) : undefined,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json",
+        ...(filters ? { "Content-Type": "application/json" } : {}),
+      },
       credentials: "omit",
       cache: "no-store",
       redirect: "error",
@@ -115,8 +143,9 @@ export class Client {
     })
     if (response.status === 401) throw new Error("signed-out")
     if (response.status === 403) throw new Error("forbidden")
+    if (response.status === 400) throw new Error("invalid-filter")
     if (!response.ok) throw new Error("unavailable")
-    return response.json()
+    return download ? response.blob() : response.json()
   }
 
   async request<T = unknown>(

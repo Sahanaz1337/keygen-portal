@@ -10,11 +10,14 @@ import math
 import os
 from pathlib import Path
 import re
+import sqlite3
 import subprocess
 import tempfile
 from threading import BoundedSemaphore
 from time import time
 from uuid import UUID
+
+import request_audit
 
 MAX_TAIL_BYTES = 8 * 1024 * 1024
 WINDOW_SECONDS = 86400
@@ -196,11 +199,11 @@ SELECT json_build_object(
     ), '[]'::json),
     'events', COALESCE((
         SELECT json_agg(m) FROM (
-            SELECT 'activation' AS operation, extract(epoch FROM created_at)::bigint AS "issuedAt",
+            SELECT 'activation' AS operation, id, extract(epoch FROM created_at)::bigint AS "issuedAt",
                    license_id AS "licenseId", id AS "machineId"
             FROM machines
             WHERE account_id = :'tenant'::uuid AND created_at >= to_timestamp(:'since'::bigint)
-            ORDER BY created_at DESC LIMIT 24
+            ORDER BY created_at DESC LIMIT :'history_limit'::integer
         ) m
     ), '[]'::json)
 );
@@ -228,21 +231,21 @@ SELECT json_build_object(
     ), '{}'::json),
     'events', COALESCE((
         SELECT json_agg(e ORDER BY e."issuedAt" DESC) FROM (
-    (SELECT 'challenge' AS operation, issued_unix AS "issuedAt", license_id AS "licenseId",
+    (SELECT 'challenge' AS operation, id, issued_unix AS "issuedAt", license_id AS "licenseId",
             encode(sha256(device_public_key), 'hex') AS "deviceFingerprint", NULL::uuid AS "assetId"
      FROM slc_challenges WHERE product_id = ANY(string_to_array(:'products', ',')::uuid[])
        AND issued_unix >= :'since'::bigint
-     ORDER BY issued_unix DESC, id DESC LIMIT 24)
+     ORDER BY issued_unix DESC, id DESC LIMIT :'history_limit'::integer)
     UNION ALL
-    (SELECT 'lease', issued_unix, license_id, encode(device_key_hash, 'hex'), NULL::uuid
+    (SELECT 'lease', id, issued_unix, license_id, encode(device_key_hash, 'hex'), NULL::uuid
      FROM slc_leases WHERE product_id = ANY(string_to_array(:'products', ',')::uuid[])
        AND issued_unix >= :'since'::bigint
-     ORDER BY issued_unix DESC, id DESC LIMIT 24)
+     ORDER BY issued_unix DESC, id DESC LIMIT :'history_limit'::integer)
     UNION ALL
-    (SELECT 'asset', issued_unix, license_id, encode(device_key_hash, 'hex'), asset_id
+    (SELECT 'asset', grant_id, issued_unix, license_id, encode(device_key_hash, 'hex'), asset_id
      FROM slc_asset_grant_ledger WHERE product_id = ANY(string_to_array(:'products', ',')::uuid[])
        AND issued_unix >= :'since'::bigint
-     ORDER BY issued_unix DESC, grant_id DESC LIMIT 24)
+     ORDER BY issued_unix DESC, grant_id DESC LIMIT :'history_limit'::integer)
         ) e
     ), '[]'::json)
 );
@@ -270,15 +273,27 @@ def authorization_history(config, now):
         return None
     since = int(now - WINDOW_SECONDS)
     try:
-        keygen = read_history(history["keygenDatabase"], KEYGEN_HISTORY, tenant=config["tenant"], since=since)
+        limit = 2000 if config.get("requestAudit") else 24
+        keygen = read_history(history["keygenDatabase"], KEYGEN_HISTORY, tenant=config["tenant"],
+                              since=since, history_limit=limit)
         products = ",".join(str(UUID(product["id"])) for product in keygen["products"])
-        bridge = read_history(history["bridgeDatabase"], BRIDGE_HISTORY, products=products, since=since)
+        bridge = read_history(history["bridgeDatabase"], BRIDGE_HISTORY, products=products,
+                              since=since, history_limit=limit)
         events = keygen["events"] + bridge["events"]
+        if config.get("requestAudit"):
+            try:
+                request_audit.write_business(config["requestAudit"], events, now)
+            except (OSError, sqlite3.Error, TypeError, ValueError):
+                pass
         result = []
+        operation_counts = Counter()
         for event in events:
             operation, when = event["operation"], event["issuedAt"]
             if operation not in {"activation", "challenge", "lease", "asset"} or not since <= when <= now + 10:
                 continue
+            if operation_counts[operation] >= 24:
+                continue
+            operation_counts[operation] += 1
             row = {"at": timestamp(when), "operation": operation, "licenseId": str(UUID(event["licenseId"]))}
             for key in ("machineId", "assetId"):
                 if event.get(key):
@@ -383,6 +398,49 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_args):
         pass
 
+    def authorized(self):
+        tokens = self.headers.get_all("Authorization") or []
+        status = check_token(self.server.config, tokens[0] if len(tokens) == 1 else None)
+        if status != 200:
+            self.reply(status)
+        return status == 200
+
+    def json_reply(self, data):
+        self.reply(200, json.dumps(data, ensure_ascii=False).encode())
+
+    def do_POST(self):
+        if self.path not in {"/_portal/request-audit/query", "/_portal/request-audit/export"}:
+            self.reply(404)
+            return
+        if not self.authorized():
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 1 <= length <= 4096:
+                raise ValueError("Invalid query size")
+            value = json.loads(self.rfile.read(length))
+            monitor = self.server.config["requestAudit"]
+            with request_audit.closing(request_audit.connection(monitor)) as db:
+                if self.path.endswith("/query"):
+                    self.json_reply(request_audit.query(db, value))
+                else:
+                    rows = request_audit.query(db, value, export=True)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Disposition", "attachment; filename=portal-requests.json")
+                    self.send_header("Cache-Control", "private, no-store")
+                    self.send_header("X-Content-Type-Options", "nosniff")
+                    self.end_headers()
+                    self.wfile.write(b"[")
+                    for index, row in enumerate(rows):
+                        data = json.dumps(request_audit.row_json(row), ensure_ascii=False).encode()
+                        self.wfile.write((b"," if index else b"") + data)
+                    self.wfile.write(b"]")
+        except (ValueError, AttributeError, TypeError, IndexError):
+            self.reply(400)
+        except (OSError, sqlite3.Error, KeyError):
+            self.reply(503)
+
     def reply(self, status, payload=b"{}"):
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -393,13 +451,18 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self):
+        if self.path == "/_portal/request-audit/stats":
+            if self.authorized():
+                try:
+                    with request_audit.closing(request_audit.connection(self.server.config["requestAudit"])) as db:
+                        self.json_reply(request_audit.stats(db))
+                except (OSError, sqlite3.Error, KeyError):
+                    self.reply(503)
+            return
         if self.path != "/_portal/operations":
             self.reply(404)
             return
-        tokens = self.headers.get_all("Authorization") or []
-        status = check_token(self.server.config, tokens[0] if len(tokens) == 1 else None)
-        if status != 200:
-            self.reply(status)
+        if not self.authorized():
             return
         try:
             with SNAPSHOT.open("rb") as stream:
@@ -418,13 +481,15 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["collect", "serve"])
+    parser.add_argument("command", choices=["collect", "collect-audit", "serve"])
     parser.add_argument("--config", type=Path, default=CONFIG)
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8"))
     config["tenant"] = str(UUID(config["tenant"]))
     if args.command == "collect":
         collect(config)
+    elif args.command == "collect-audit":
+        request_audit.collect(config["tenant"], config["requestAudit"])
     else:
         with OperationsServer(("127.0.0.1", config["listenPort"]), Handler) as server:
             server.config = config

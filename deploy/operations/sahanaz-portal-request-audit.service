@@ -1,0 +1,17 @@
+[Unit]
+Description=Collect sanitized API request metadata for the Portal
+
+[Service]
+Type=oneshot
+Group=sahanaz-portal-operations
+ExecStart=/usr/bin/python3 -B /opt/sahanaz-portal-operations/portal_operations.py collect-audit
+StateDirectory=sahanaz-portal-operations
+StateDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX
+TimeoutStartSec=14s

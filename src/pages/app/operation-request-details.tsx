@@ -21,6 +21,9 @@ type RequestDetail = {
   machineId?: string
   deviceFingerprint?: string
   assetId?: string
+  requestId?: string
+  clientIp?: string | null
+  bridgeIp?: string | null
 }
 
 function DetailField({
@@ -118,6 +121,21 @@ export default function RequestDetails({ detail }: { detail: RequestDetail }) {
         <dl className="space-y-2 text-sm">
           <DetailField label="操作">{detail.operation}</DetailField>
           <DetailField label="来源">{detail.source}</DetailField>
+          {detail.requestId && (
+            <DetailField label="Request ID">
+              <code>{detail.requestId}</code>
+            </DetailField>
+          )}
+          {detail.clientIp && (
+            <DetailField label="客户端 IP">
+              <code>{detail.clientIp}</code>
+            </DetailField>
+          )}
+          {detail.bridgeIp && (
+            <DetailField label="Bridge 来源 IP">
+              <code>{detail.bridgeIp}</code>
+            </DetailField>
+          )}
           <DetailField label="时间">
             <time dateTime={detail.at}>
               {new Date(detail.at).toLocaleString("zh-CN")}

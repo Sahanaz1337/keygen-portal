@@ -1,0 +1,12 @@
+/var/log/sahanaz-request-audit/requests.log {
+    daily
+    maxsize 128M
+    rotate 1
+    missingok
+    notifempty
+    create 0640 root sahanaz-portal-operations
+    sharedscripts
+    postrotate
+        /usr/bin/systemctl kill --kill-who=main --signal=USR1 nginx.service
+    endscript
+}
