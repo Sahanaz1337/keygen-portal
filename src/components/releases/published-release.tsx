@@ -1,8 +1,5 @@
 import { ExternalLink } from "lucide-react"
 import { useQuery } from "@tanstack/react-query"
-import { z } from "zod"
-
-import { Button } from "@/components/ui/button"
 import ReleaseDisplayEditor from "./release-display-editor"
 import { useEnvironment } from "@/hooks/use-environment"
 import client from "@/keygen/client"
@@ -10,6 +7,7 @@ import config from "@/keygen/config"
 import {
   githubReleaseLink,
   githubRepository,
+  observedRelease,
   releaseDisplayKey,
   releaseDisplayPreference,
 } from "@/lib/github-release"
@@ -19,15 +17,6 @@ import { UserRole } from "@/types/users"
 const serverRepository = githubRepository(
   import.meta.env.VITE_PORTAL_RELEASE_REPOSITORY ?? "",
 )
-
-const observedRelease = z.object({
-  release: z
-    .object({
-      tag: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._+-]{0,63}$/),
-      observedAt: z.string().datetime(),
-    })
-    .nullable(),
-})
 
 export default function PublishedRelease() {
   const { code } = useEnvironment()
@@ -52,7 +41,6 @@ export default function PublishedRelease() {
 
   const release = pinned ?? query.data
   const repository = pinned?.repository ?? serverRepository
-  const history = repository && `https://github.com/${repository}/releases`
   const releaseLink =
     release && repository && githubReleaseLink(repository, release.tag)
 
@@ -95,20 +83,12 @@ export default function PublishedRelease() {
             </p>
           )}
         </div>
-        <div className="flex flex-wrap gap-2">
-          <ReleaseDisplayEditor
-            currentRepository={repository}
-            currentTag={release?.tag ?? ""}
-            pinned={!!pinned}
-          />
-          {history && (
-            <Button variant="outline" size="sm" asChild>
-              <a href={history} target="_blank" rel="noreferrer">
-                查看发行历史
-              </a>
-            </Button>
-          )}
-        </div>
+        <ReleaseDisplayEditor
+          currentRepository={repository}
+          currentTag={release?.tag ?? ""}
+          monitoredRepository={serverRepository}
+          pinned={!!pinned}
+        />
       </div>
     </section>
   )
